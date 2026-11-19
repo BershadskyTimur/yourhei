@@ -1,5 +1,7 @@
 # Доступ к Search Console через API: подробная инструкция для владельца
 
+> **Статус: настроено 19.11.2026 (Claude через Chrome владельца, по его разрешению).** Проект Google Cloud `yourhei-seo`, служебный аккаунт `yourhei-seo@yourhei-seo.iam.gserviceaccount.com` («Полный доступ» к ресурсу `sc-domain:yourhei.com`), ключ лежит в `~/.config/claude-seo/service_account.json`. Работа: `node scripts/gsc-export.mjs sites | sitemaps | perf | inspect <адрес>`. Ниже инструкция остаётся на случай, если понадобится сделать то же заново или отозвать доступ (раздел «Безопасность»).
+
 Составлено 18.11.2026, расширено по просьбе владельца. Время: 15–20 минут, один раз. Деньги и банковская карта не нужны: Search Console API бесплатный.
 
 ## Зачем это нужно (коротко)
