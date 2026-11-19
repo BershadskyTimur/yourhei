@@ -42,11 +42,12 @@ async function getToken() {
 
 async function api(method, url, body) {
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url, {
+    let res;
+    try { res = await fetch(url, {
       method,
       headers: { Authorization: `Bearer ${await getToken()}`, 'Content-Type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
-    });
+    }); } catch (e) { if (attempt < 4) { await sleep(2000 * attempt); continue; } throw e; } // network hiccup (ECONNRESET and the like)
     if ((res.status === 429 || res.status >= 500) && attempt < 4) { await sleep(2000 * attempt); continue; }
     const json = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(`${method} ${url.split('?')[0]} -> ${res.status} ${json.error?.message || ''}`);
