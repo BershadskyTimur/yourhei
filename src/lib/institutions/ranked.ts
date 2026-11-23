@@ -1,5 +1,5 @@
 import data from '../../../data/generated/ranked-institutions.json';
-import { isListedThin } from '@/lib/seo/thin-institutions';
+import { isListedOutOfIndex } from '@/lib/seo/institution-index';
 import type { LocalizedText } from './types';
 
 // The institutions with a place in a world ranking (QS, THE or Shanghai ARWU; Wikidata CC0) and published programmes, worked out
@@ -44,4 +44,11 @@ export function mixed(items: readonly RankedInstitution[], limit: number, perCou
 }
 
 /** The ranked institutions offered to search engines, best first. */
-export const RANKED: readonly RankedInstitution[] = offered(data.items as RankedInstitution[], isListedThin);
+export const RANKED: readonly RankedInstitution[] = offered(data.items as RankedInstitution[], isListedOutOfIndex);
+
+const RANKED_IDS = new Set((data.items as RankedInstitution[]).map((i) => `${i.c}/${i.s}`));
+
+/** Whether the institution (country code in any case, address slug) has a place in a world ranking, whether or not its page is offered. */
+export function isRanked(country: string, slug: string): boolean {
+  return RANKED_IDS.has(`${country.toLowerCase()}/${slug}`);
+}

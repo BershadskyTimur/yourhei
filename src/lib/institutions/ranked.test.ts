@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RANKED, mixed, ofCountry, offered, type RankedInstitution } from './ranked';
-import { isListedThin } from '@/lib/seo/thin-institutions';
+import { isListedOutOfIndex } from '@/lib/seo/institution-index';
 
 const r = (c: string, s: string, best: number): RankedInstitution => ({ c, s, best, names: { en: s } });
 
@@ -26,10 +26,10 @@ describe('mixed', () => {
 });
 
 describe('the generated list', () => {
-  it('has no thin page and every entry has an English or original name', () => {
+  it('has no page kept out of search and every entry has an English or original name', () => {
     expect(RANKED.length).toBeGreaterThan(100);
     for (const i of RANKED) {
-      expect(isListedThin(i.c, i.s)).toBe(false);
+      expect(isListedOutOfIndex(i.c, i.s)).toBe(false);
       expect(i.names.en ?? i.names.original).toBeTruthy();
     }
   });
