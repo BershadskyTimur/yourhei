@@ -1328,6 +1328,11 @@
   "Seo": {
     "institutionTitleFee": "{name}: czesne {year} i rekrutacja",
     "institutionTitleFeeShort": "{name}: czesne {year}",
+    "institutionTitleFeeDeadlines": "{name}: czesne {price}/rok i terminy",
+    "institutionTitleFeePrice": "{name}: czesne {price}/rok",
+    "institutionTitleDeadlines": "{name}: rekrutacja i terminy",
+    "institutionTitleFree": "{name}: bezpłatne studia i rekrutacja",
+    "priceFrom": "od {price}",
     "institutionTitleProgrammes": "{name}, {place}: kierunki i rekrutacja",
     "institutionTitleProgrammesShort": "{name}: kierunki i rekrutacja",
     "institutionTitleProgrammesShortest": "{name}: kierunki",

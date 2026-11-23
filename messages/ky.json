@@ -1328,6 +1328,11 @@
   "Seo": {
     "institutionTitleFee": "{name}: окуу акысы {year} жана тапшыруу",
     "institutionTitleFeeShort": "{name}: акысы {year}",
+    "institutionTitleFeeDeadlines": "{name}: окуу акысы {price}/жыл жана мөөнөттөр",
+    "institutionTitleFeePrice": "{name}: окуу акысы {price}/жыл",
+    "institutionTitleDeadlines": "{name}: тапшыруу жана мөөнөттөр",
+    "institutionTitleFree": "{name}: акысыз окуу жана тапшыруу",
+    "priceFrom": "{price} баштап",
     "institutionTitleProgrammes": "{name}, {place}: программалар жана тапшыруу",
     "institutionTitleProgrammesShort": "{name}: программалар жана тапшыруу",
     "institutionTitleProgrammesShortest": "{name}: программалар",

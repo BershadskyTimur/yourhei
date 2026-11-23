@@ -1328,6 +1328,11 @@
   "Seo": {
     "institutionTitleFee": "{name}: {year} öğrenim ücreti ve kabul",
     "institutionTitleFeeShort": "{name}: {year} ücretler",
+    "institutionTitleFeeDeadlines": "{name}: öğrenim ücreti {price}/yıl ve son tarihler",
+    "institutionTitleFeePrice": "{name}: öğrenim ücreti {price}/yıl",
+    "institutionTitleDeadlines": "{name}: kabul ve son tarihler",
+    "institutionTitleFree": "{name}: ücretsiz eğitim ve kabul",
+    "priceFrom": "{price} ve üzeri",
     "institutionTitleProgrammes": "{name}, {place}: programlar ve başvuru",
     "institutionTitleProgrammesShort": "{name}: programlar ve başvuru",
     "institutionTitleProgrammesShortest": "{name}: programlar",

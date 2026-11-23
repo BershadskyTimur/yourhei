@@ -1328,6 +1328,11 @@
   "Seo": {
     "institutionTitleFee": "{name}: стоимость обучения {year}",
     "institutionTitleFeeShort": "{name}: стоимость {year}",
+    "institutionTitleFeeDeadlines": "{name}: стоимость обучения {price}/год, дедлайны",
+    "institutionTitleFeePrice": "{name}: стоимость обучения {price}/год",
+    "institutionTitleDeadlines": "{name}: поступление и дедлайны",
+    "institutionTitleFree": "{name}: бесплатное обучение и поступление",
+    "priceFrom": "от {price}",
     "institutionTitleProgrammes": "{name}, {place}: программы и поступление",
     "institutionTitleProgrammesShort": "{name}: программы и поступление",
     "institutionTitleProgrammesShortest": "{name}: программы",

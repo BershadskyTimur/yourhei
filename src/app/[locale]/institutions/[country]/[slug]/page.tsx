@@ -25,7 +25,7 @@ import { fitTitle, seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { hasPrices, institutionFacts, levelRows } from '@/lib/seo/institution-faq';
 import { countryLabel, placeIn, seoCity } from '@/lib/seo/place';
 import { getListCountries } from '@/lib/institutions/country-list';
-import { formatTuitionRange, tuitionYear } from '@/lib/seo/tuition-range';
+import { formatTuitionForTitle, formatTuitionRange, tuitionYear } from '@/lib/seo/tuition-range';
 import { composeDescription, institutionTitleCandidates } from '@/lib/seo/institution-meta';
 import { isIndexableInstitution } from '@/lib/seo/institution-index';
 import { isRanked } from '@/lib/institutions/ranked';
@@ -86,7 +86,20 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     locale,
     path: `/institutions/${country}/${slug}`,
     // people search "<institution> стоимость / fees": the title names the year of the prices, and without prices does not promise them
-    title: fitTitle(institutionTitleCandidates((key, values) => t(key as 'institutionTitleFee', values), { name, original: institution.names.original, place: city || countryText, fee: info.tuition !== null, year })),
+    title: fitTitle(
+      institutionTitleCandidates((key, values) => t(key as 'institutionTitleFee', values), {
+        name,
+        original: institution.names.original,
+        place: city || countryText,
+        fee: info.tuition !== null,
+        year,
+        country: countryText,
+        // the lowest yearly price ("от 29 480 AUD"), or the one price; the title says only what the page shows
+        price: info.tuition ? formatTuitionForTitle(locale, info.tuition, (price) => t('priceFrom', { price })) : null,
+        hasDeadline: info.deadlines.length > 0,
+        free: allFree,
+      }),
+    ),
     description: trimDescription(description),
     // A page without programmes, a school for children (K-12), or a page without any price, free programme or upcoming deadline is
     // kept out of the search results (visitors can still open it). See isIndexableInstitution.

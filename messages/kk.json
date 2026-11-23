@@ -1328,6 +1328,11 @@
   "Seo": {
     "institutionTitleFee": "{name}: оқу ақысы {year} және түсу",
     "institutionTitleFeeShort": "{name}: ақысы {year}",
+    "institutionTitleFeeDeadlines": "{name}: оқу ақысы {price}/жыл және мерзімдер",
+    "institutionTitleFeePrice": "{name}: оқу ақысы {price}/жыл",
+    "institutionTitleDeadlines": "{name}: түсу және мерзімдер",
+    "institutionTitleFree": "{name}: тегін оқу және түсу",
+    "priceFrom": "{price}-нан бастап",
     "institutionTitleProgrammes": "{name}, {place}: бағдарламалар және түсу",
     "institutionTitleProgrammesShort": "{name}: бағдарламалар және түсу",
     "institutionTitleProgrammesShortest": "{name}: бағдарламалар",

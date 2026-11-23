@@ -1328,6 +1328,11 @@
   "Seo": {
     "institutionTitleFee": "{name}: o'qish narxi {year} va qabul",
     "institutionTitleFeeShort": "{name}: narx {year}",
+    "institutionTitleFeeDeadlines": "{name}: o'qish narxi {price}/yil va muddatlar",
+    "institutionTitleFeePrice": "{name}: o'qish narxi {price}/yil",
+    "institutionTitleDeadlines": "{name}: qabul va muddatlar",
+    "institutionTitleFree": "{name}: bepul ta'lim va qabul",
+    "priceFrom": "{price} dan",
     "institutionTitleProgrammes": "{name}, {place}: dasturlar va qabul",
     "institutionTitleProgrammesShort": "{name}: dasturlar va qabul",
     "institutionTitleProgrammesShortest": "{name}: dasturlar",

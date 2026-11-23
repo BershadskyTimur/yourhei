@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { formatTuitionRange, shortAcademicYear, tuitionRange, tuitionYear } from './tuition-range';
+import { formatTuitionForTitle, formatTuitionRange, shortAcademicYear, tuitionRange, tuitionYear } from './tuition-range';
+
+describe('formatTuitionForTitle', () => {
+  const from = (price: string) => `from ${price}`;
+  it('one price when both ends are equal', () => {
+    expect(formatTuitionForTitle('en', { min: 8000, max: 8000, currency: 'EUR' }, from)).toBe('€8,000');
+  });
+  it('the lowest price with "from" when they differ: the title never claims more than the page shows', () => {
+    expect(formatTuitionForTitle('en', { min: 8000, max: 12000, currency: 'EUR' }, from)).toBe('from €8,000');
+  });
+});
 
 describe('formatTuitionRange', () => {
   it('writes both ends, or one price when they are equal', () => {
