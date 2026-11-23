@@ -35,10 +35,11 @@ export interface TitleInput {
 
 /**
  * The titles to try, the most complete first; `fitTitle` keeps the first that fits in 60 characters. The name with the original
- * name (people search both) in the full and the short form, then the name alone. With a price: "стоимость обучения {price}/год" with
- * "дедлайны" when a date is known and with the country first (23.11.2026: people search "<institution> стоимость", and a figure
- * and a date in the title are what they compare); then the older forms with the year of the prices, "стоимость обучения {year}"
- * and "стоимость {year}". Without a price: "бесплатное обучение" (everything free), "поступление и дедлайны" (a date is known),
+ * name (people search both) in the full and the short form, then the name alone. With a price (23.11.2026: people search
+ * "<institution> стоимость", and a figure and a date in the title are what they compare): "стоимость {price}/год, дедлайны" when
+ * a date is known, then "стоимость обучения {price}/год", then "стоимость {price}/год", the country first and dropped first when
+ * the title is too long; then the older forms with the year of the prices, "стоимость обучения {year}" and "стоимость {year}".
+ * Without a price: "бесплатное обучение" (everything free), "поступление и дедлайны" (a date is known),
  * "программы и поступление" with the place, then without it, at last "{name}: программы". A title never promises what the page
  * does not have (SEO audit of 9 Nov 2026).
  */
@@ -57,6 +58,8 @@ export function institutionTitleCandidates(t: SeoText, input: TitleInput): strin
       ? [
           ...(input.hasDeadline ? [...(withCountry ? [text('institutionTitleFeeDeadlines', { name: withCountry, price })] : []), text('institutionTitleFeeDeadlines', { name: input.name, price })] : []),
           ...subjects.map((name) => text('institutionTitleFeePrice', { name, price })),
+          // for a long name: "стоимость" instead of "стоимость обучения"
+          ...names.map((name) => text('institutionTitleFeePriceShort', { name, price })),
         ]
       : [];
     return [...rich, ...names.flatMap((name) => [text('institutionTitleFee', { name, year }), text('institutionTitleFeeShort', { name, year })])];

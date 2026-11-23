@@ -1330,6 +1330,7 @@
     "institutionTitleFeeShort": "{name}: الرسوم {year}",
     "institutionTitleFeeDeadlines": "{name}: الرسوم الدراسية {price}/سنة والمواعيد النهائية",
     "institutionTitleFeePrice": "{name}: الرسوم الدراسية {price}/سنة",
+    "institutionTitleFeePriceShort": "{name}: الرسوم {price}/سنة",
     "institutionTitleDeadlines": "{name}: القبول والمواعيد النهائية",
     "institutionTitleFree": "{name}: دراسة مجانية والقبول",
     "priceFrom": "من {price}",

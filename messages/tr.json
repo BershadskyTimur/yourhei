@@ -1330,6 +1330,7 @@
     "institutionTitleFeeShort": "{name}: {year} ücretler",
     "institutionTitleFeeDeadlines": "{name}: öğrenim ücreti {price}/yıl ve son tarihler",
     "institutionTitleFeePrice": "{name}: öğrenim ücreti {price}/yıl",
+    "institutionTitleFeePriceShort": "{name}: ücret {price}/yıl",
     "institutionTitleDeadlines": "{name}: kabul ve son tarihler",
     "institutionTitleFree": "{name}: ücretsiz eğitim ve kabul",
     "priceFrom": "{price} ve üzeri",

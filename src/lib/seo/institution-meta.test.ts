@@ -6,8 +6,9 @@ import { fitTitle } from './metadata';
 const RU: Record<string, string> = {
   institutionTitleFee: '{name}: стоимость обучения {year}',
   institutionTitleFeeShort: '{name}: стоимость {year}',
-  institutionTitleFeeDeadlines: '{name}: стоимость обучения {price}/год, дедлайны',
+  institutionTitleFeeDeadlines: '{name}: стоимость {price}/год, дедлайны',
   institutionTitleFeePrice: '{name}: стоимость обучения {price}/год',
+  institutionTitleFeePriceShort: '{name}: стоимость {price}/год',
   institutionTitleDeadlines: '{name}: поступление и дедлайны',
   institutionTitleFree: '{name}: бесплатное обучение и поступление',
   institutionTitleProgrammes: '{name}, {place}: программы и поступление',
@@ -54,16 +55,23 @@ describe('institutionTitleCandidates with the country, the price and the deadlin
   const base = { original: null, place: 'Кембридж', fee: true, year: '2025/26' };
   const title = (input: Parameters<typeof institutionTitleCandidates>[1]) => fitTitle(institutionTitleCandidates(t, input));
 
-  it('a price and an upcoming date: the price and "дедлайны" when they fit in 60 characters', () => {
-    expect(title({ ...base, name: 'Университет Лунда', country: 'Швеция', price: '5 000 €', hasDeadline: true })).toBe('Университет Лунда: стоимость обучения 5 000 €/год, дедлайны');
+  it('a price and an upcoming date: the country, the price and "дедлайны" when they fit in 60 characters', () => {
+    expect(title({ ...base, name: 'Университет Лунда', country: 'Швеция', price: '5 000 €', hasDeadline: true })).toBe('Университет Лунда (Швеция): стоимость 5 000 €/год, дедлайны');
+    expect(title({ ...base, name: 'Дьюкский университет', country: 'США', price: '63 450 $', hasDeadline: true })).toBe('Дьюкский университет (США): стоимость 63 450 $/год, дедлайны');
   });
-  it('the country comes first when it fits, then the date drops out, then the country', () => {
-    expect(title({ ...base, name: 'Дьюкский университет', country: 'США', price: '63 450 $' })).toBe('Дьюкский университет (США): стоимость обучения 63 450 $/год');
-    // with the date and the country it is 68 characters: the date is dropped before the name
-    expect(title({ ...base, name: 'Дьюкский университет', country: 'США', price: '63 450 $', hasDeadline: true })).toBe('Дьюкский университет (США): стоимость обучения 63 450 $/год');
+  it('what does not fit drops out in turn: first the country, then the date, then "обучения"', () => {
     const harvard = title({ ...base, name: 'Гарвардский университет', country: 'США', price: '61 676 $', hasDeadline: true });
-    expect(harvard).toBe('Гарвардский университет: стоимость обучения 61 676 $/год');
-    expect(harvard.length).toBeLessThanOrEqual(60);
+    expect(harvard).toBe('Гарвардский университет: стоимость 61 676 $/год, дедлайны');
+    expect(title({ ...base, name: 'Гарвардский университет', country: 'США', price: '61 676 $' })).toBe('Гарвардский университет: стоимость обучения 61 676 $/год');
+    expect(title({ ...base, name: 'Гётеборгский университет', country: 'Швеция', price: 'от 97 000 SEK' })).toBe('Гётеборгский университет: стоимость от 97 000 SEK/год');
+  });
+  it('every title that carries a price fits in 60 characters', () => {
+    for (const name of ['Дьюкский университет', 'Университет Твенте', 'Массачусетский технологический институт']) {
+      for (const hasDeadline of [true, false]) {
+        const s = title({ ...base, name, country: 'Нидерланды', price: 'от 16 900 €', hasDeadline });
+        if (s.includes('€')) expect(s.length).toBeLessThanOrEqual(60);
+      }
+    }
   });
   it('a price without a date never says "дедлайны"', () => {
     const list = institutionTitleCandidates(t, { ...base, name: 'X College', country: 'США', price: '10 000 $', hasDeadline: false });

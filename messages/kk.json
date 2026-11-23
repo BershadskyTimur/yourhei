@@ -1330,6 +1330,7 @@
     "institutionTitleFeeShort": "{name}: ақысы {year}",
     "institutionTitleFeeDeadlines": "{name}: оқу ақысы {price}/жыл және мерзімдер",
     "institutionTitleFeePrice": "{name}: оқу ақысы {price}/жыл",
+    "institutionTitleFeePriceShort": "{name}: ақы {price}/жыл",
     "institutionTitleDeadlines": "{name}: түсу және мерзімдер",
     "institutionTitleFree": "{name}: тегін оқу және түсу",
     "priceFrom": "{price}-нан бастап",

@@ -1330,6 +1330,7 @@
     "institutionTitleFeeShort": "{name}: Gebühren {year}",
     "institutionTitleFeeDeadlines": "{name}: Studiengebühren {price}/Jahr und Fristen",
     "institutionTitleFeePrice": "{name}: Studiengebühren {price}/Jahr",
+    "institutionTitleFeePriceShort": "{name}: Gebühren {price}/Jahr",
     "institutionTitleDeadlines": "{name}: Zulassung und Fristen",
     "institutionTitleFree": "{name}: gebührenfreies Studium und Zulassung",
     "priceFrom": "ab {price}",

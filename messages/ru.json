@@ -1328,8 +1328,9 @@
   "Seo": {
     "institutionTitleFee": "{name}: стоимость обучения {year}",
     "institutionTitleFeeShort": "{name}: стоимость {year}",
-    "institutionTitleFeeDeadlines": "{name}: стоимость обучения {price}/год, дедлайны",
+    "institutionTitleFeeDeadlines": "{name}: стоимость {price}/год, дедлайны",
     "institutionTitleFeePrice": "{name}: стоимость обучения {price}/год",
+    "institutionTitleFeePriceShort": "{name}: стоимость {price}/год",
     "institutionTitleDeadlines": "{name}: поступление и дедлайны",
     "institutionTitleFree": "{name}: бесплатное обучение и поступление",
     "priceFrom": "от {price}",

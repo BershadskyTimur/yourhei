@@ -1330,6 +1330,7 @@
     "institutionTitleFeeShort": "{name}：{year} 学费",
     "institutionTitleFeeDeadlines": "{name}：学费 {price}/年，申请截止日期",
     "institutionTitleFeePrice": "{name}：学费 {price}/年",
+    "institutionTitleFeePriceShort": "{name}：学费 {price}/年",
     "institutionTitleDeadlines": "{name}：录取与申请截止日期",
     "institutionTitleFree": "{name}：免学费与录取",
     "priceFrom": "{price}起",

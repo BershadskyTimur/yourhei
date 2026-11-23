@@ -1330,6 +1330,7 @@
     "institutionTitleFeeShort": "{name}: вартість {year}",
     "institutionTitleFeeDeadlines": "{name}: вартість навчання {price}/рік, дедлайни",
     "institutionTitleFeePrice": "{name}: вартість навчання {price}/рік",
+    "institutionTitleFeePriceShort": "{name}: вартість {price}/рік",
     "institutionTitleDeadlines": "{name}: вступ і дедлайни",
     "institutionTitleFree": "{name}: безкоштовне навчання і вступ",
     "priceFrom": "від {price}",

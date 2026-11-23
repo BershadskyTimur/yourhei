@@ -1330,6 +1330,7 @@
     "institutionTitleFeeShort": "{name}: czesne {year}",
     "institutionTitleFeeDeadlines": "{name}: czesne {price}/rok i terminy",
     "institutionTitleFeePrice": "{name}: czesne {price}/rok",
+    "institutionTitleFeePriceShort": "{name}: czesne {price}/rok",
     "institutionTitleDeadlines": "{name}: rekrutacja i terminy",
     "institutionTitleFree": "{name}: bezpłatne studia i rekrutacja",
     "priceFrom": "od {price}",

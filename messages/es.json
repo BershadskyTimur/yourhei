@@ -1330,6 +1330,7 @@
     "institutionTitleFeeShort": "{name}: precios {year}",
     "institutionTitleFeeDeadlines": "{name}: matrícula {price}/año y plazos",
     "institutionTitleFeePrice": "{name}: matrícula {price}/año",
+    "institutionTitleFeePriceShort": "{name}: matrícula {price}/año",
     "institutionTitleDeadlines": "{name}: admisión y plazos",
     "institutionTitleFree": "{name}: matrícula gratuita y admisión",
     "priceFrom": "desde {price}",

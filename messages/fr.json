@@ -1330,6 +1330,7 @@
     "institutionTitleFeeShort": "{name} : frais {year}",
     "institutionTitleFeeDeadlines": "{name} : frais de scolarité {price}/an et dates limites",
     "institutionTitleFeePrice": "{name} : frais de scolarité {price}/an",
+    "institutionTitleFeePriceShort": "{name} : frais {price}/an",
     "institutionTitleDeadlines": "{name} : admission et dates limites",
     "institutionTitleFree": "{name} : études gratuites et admission",
     "priceFrom": "dès {price}",
