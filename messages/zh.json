@@ -230,7 +230,33 @@
   "Pages": {
     "about": {
       "title": "关于项目",
-      "body": "YourHEI 帮助考生及其家人选择求学去向：大学、学院和学校的互动地图，关于目标、成绩和预算的简短问卷，以及说明为何适合你的匹配结果。该服务对考生免费。"
+      "body": "YourHEI 是一项免费服务，帮助你选择去哪里留学。网站上有大学、学院和学校的地图，一份关于你的目标、成绩和预算的简短问卷，以及说明每个选项为何适合你的匹配结果。网站自 2026 年 10 月起上线。",
+      "whyTitle": "我为什么做这个网站",
+      "why": "关于出国留学的信息分散在几十个不同语言的官方网站上。国际学生的学费、申请截止日期和要求都得手动收集，而国家之间的比较几乎无法进行。对来自俄罗斯、高加索和中亚的申请人来说尤其困难：大部分信息只有英文或该国语言版本。YourHEI 把这些数据集中在一个地方，用通俗的语言呈现，并标明每个数字的出处。",
+      "whoTitle": "谁在做这个网站",
+      "who": "我叫 Timur Bershadsky（Тимур Бершадский）。我是 YourHEI 的创始人，对网站上发布的所有内容负责。我独自维护这个网站。代码编写和数据收集借助 AI 工具完成，结果由我检查，并决定发布哪些内容。",
+      "authorLink": "作者页面及其文章",
+      "dataTitle": "数据来源",
+      "dataIntro": "我们只从官方来源和院校本身获取数据。如果来源中没有某项信息，页面上会写明“未注明”。我们不做任何猜测。",
+      "colSource": "来源",
+      "colCountry": "国家",
+      "colProgrammes": "网站上的专业数",
+      "officialSites": "大学官方网站",
+      "officialSitesWhere": "波兰、匈牙利、土耳其、高加索、中亚等",
+      "rankings": "Wikidata（QS、THE、ARWU 排名）",
+      "rankingsWhere": "{count} 所大学的排名",
+      "totals": "网站共有 {institutions} 所院校和 {programmes} 个专业（截至 {date}）。",
+      "dataCheck": "个别大学的数据（波兰、匈牙利、高加索、中亚）借助 AI 从其官方网站收集，并在发布前人工核对。每个专业都注明来源，每个页面都注明核对日期。",
+      "methodologyLink": "详细了解：我们的数据来源",
+      "errorsTitle": "如何纠正错误",
+      "errors": "学费和截止日期每年都会变化，因此在提交申请前务必核对大学官方网站。如果发现错误，请在院校页面点击“报告本页错误”，或写信至 <mail>{email}</mail>。经确认的错误我们会予以纠正。",
+      "errorsCabinet": "院校可以通过院校账户自行更新数据，这类数据标有“由院校本身填写”。",
+      "moneyTitle": "网站如何盈利",
+      "money": "网站对申请人免费，并将一直免费。目前网站没有任何收入。以后可能会出现广告：广告将始终标明为广告。匹配结果中的位置无法购买：匹配只根据你的回答和专业数据生成。",
+      "contactTitle": "联系方式",
+      "contactEmail": "邮箱：<mail>{email}</mail>",
+      "contactPage": "联系页面",
+      "machineNotice": "本文为机器翻译，尚未经人工审阅。"
     },
     "contact": {
       "title": "联系与支持",
@@ -1357,7 +1383,7 @@
     "readArticle": "阅读",
     "published": "发布于 {date}",
     "updated": "更新于 {date}",
-    "author": "YourHEI 编辑部",
+    "author": "Timur Bershadsky",
     "toc": "目录",
     "related": "继续阅读",
     "backToList": "全部文章",
@@ -1431,5 +1457,15 @@
     "rankedTitle": "世界排名中的大学",
     "rankedIntro": "根据 Wikidata，列入 QS、THE 或上海软科（ARWU）世界大学排名。",
     "allTitle": "所有院校（按字母顺序）"
+  },
+  "Author": {
+    "name": "Timur Bershadsky",
+    "seoTitle": "Timur Bershadsky，YourHEI 创始人",
+    "role": "YourHEI 创始人兼编辑",
+    "bio": "创建了 YourHEI：一项将大学、国际学生学费和申请截止日期等官方数据集中在一处的服务。负责选择数据来源、核对数据以及撰写博客文章。",
+    "bioWork": "独自维护网站：借助 AI 工具编写代码和收集数据，并人工核对结果。",
+    "articlesTitle": "文章",
+    "contact": "联系：<mail>{email}</mail>",
+    "aboutLink": "关于 YourHEI"
   }
 }

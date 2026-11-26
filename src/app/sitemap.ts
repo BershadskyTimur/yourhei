@@ -10,6 +10,7 @@ import { COMBOS, fieldSlug, studyCountries } from '@/lib/study/combos';
 import { countriesWithDeadlines, monthsOfCountry } from '@/lib/deadlines/deadlines';
 import { publishedArticles } from '@/lib/blog/posts';
 import { siteUrl } from '@/lib/site-url';
+import { AUTHOR_PATH } from '@/lib/about/author';
 import { listCountries, pagesOf } from '@/lib/institutions/country-list';
 import { isListedThin } from '@/lib/seo/thin-institutions';
 
@@ -18,7 +19,7 @@ export const revalidate = 86400;
 // A sitemap file may hold at most 50 000 addresses (and about 50 MB). Every institution has one address per
 // indexed language (see config/seo.ts), so the institutions are split into files of SITEMAP_CHUNK institutions (/sitemap/0.xml, /sitemap/1.xml ...).
 // Only institutions that have programmes are listed (see lib/institutions/sitemap.ts).
-const STATIC_PAGES = ['', '/catalog', '/scholarships', '/countries', '/for-institutions', '/methodology', '/about', '/contact', '/privacy', '/terms'];
+const STATIC_PAGES = ['', '/catalog', '/scholarships', '/countries', '/for-institutions', '/methodology', '/about', AUTHOR_PATH, '/contact', '/privacy', '/terms'];
 
 /** The lists "institutions of a country": /institutions/<country>, then /institutions/<country>/p/2 … */
 function listPages(items: { slug: string; country: string }[]): string[] {

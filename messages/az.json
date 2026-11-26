@@ -230,7 +230,33 @@
   "Pages": {
     "about": {
       "title": "Layihə haqqında",
-      "body": "YourHEI abituriyentlərə və ailələrinə harada oxuyacaqlarını seçməkdə kömək edir: universitetlərin, kolleclərin və məktəblərin interaktiv xəritəsi, məqsədlərin, nəticələrin və büdcən barədə qısa sorğu və nə üçün uyğun olduğunu izah edən uyğunluqlar. Xidmət abituriyentlər üçün pulsuzdur."
+      "body": "YourHEI xaricdə harada oxumağı seçməyə kömək edən pulsuz xidmətdir. Saytda universitetlərin, kolleclərin və məktəblərin xəritəsi, məqsədləriniz, qiymətləriniz və büdcəniz haqqında qısa sorğu və hər variantın sizə niyə uyğun olduğunu izah edən seçim var. Sayt 2026-cı ilin oktyabrından işləyir.",
+      "whyTitle": "Bunu niyə etdim",
+      "why": "Xaricdə təhsil haqqında məlumat müxtəlif dillərdə onlarla rəsmi sayta səpələnib. Əcnəbilər üçün təhsil haqları, müraciət müddətləri və tələblər əl ilə toplanmalıdır, ölkələri müqayisə etmək isə demək olar ki, mümkün deyil. Xüsusilə Rusiya, Qafqaz və Mərkəzi Asiyadan olan abituriyentlər üçün çətindir: məlumatın böyük hissəsi yalnız ingilis dilində və ya ölkənin dilindədir. YourHEI bu məlumatları bir yerdə, aydın dildə toplayır və hər rəqəmin haradan götürüldüyünü göstərir.",
+      "whoTitle": "Saytı kim edir",
+      "who": "Mənim adım Timur Bershadsky-dir (Тимур Бершадский). Mən YourHEI-nin təsisçisiyəm və saytda dərc olunan hər şeyə görə məsuliyyət daşıyıram. Sayt üzərində tək işləyirəm. Kodu və məlumat toplanmasını süni intellekt alətlərinin köməyi ilə edirəm, nəticəni isə yoxlayıb nəyin dərc ediləcəyinə qərar verirəm.",
+      "authorLink": "Müəllifin səhifəsi və məqalələri",
+      "dataTitle": "Məlumatlar haradan gəlir",
+      "dataIntro": "Məlumatları yalnız rəsmi mənbələrdən və müəssisələrin özlərindən götürürük. Mənbədə nəsə yoxdursa, səhifədə belə yazılır: «göstərilməyib». Biz heç nəyi təxmin etmirik.",
+      "colSource": "Mənbə",
+      "colCountry": "Ölkə",
+      "colProgrammes": "Saytdakı proqramlar",
+      "officialSites": "Universitetlərin rəsmi saytları",
+      "officialSitesWhere": "Polşa, Macarıstan, Türkiyə, Qafqaz, Mərkəzi Asiya və digərləri",
+      "rankings": "Wikidata (QS, THE, ARWU reytinqləri)",
+      "rankingsWhere": "{count} universitet üçün reytinqlər",
+      "totals": "Saytda cəmi {institutions} müəssisə və {programmes} proqram var ({date} tarixinə).",
+      "dataCheck": "Ayrı-ayrı universitetlər üzrə məlumatlar (Polşa, Macarıstan, Qafqaz, Mərkəzi Asiya) rəsmi saytlarından süni intellektin köməyi ilə toplanır və dərcdən əvvəl əl ilə yoxlanılır. Hər proqramın mənbəyi, hər səhifənin yoxlama tarixi göstərilir.",
+      "methodologyLink": "Ətraflı: məlumatlarımız haradan gəlir",
+      "errorsTitle": "Səhvlər necə düzəldilir",
+      "errors": "Təhsil haqları və müddətlər hər il dəyişir, ona görə müraciətdən əvvəl həmişə universitetin rəsmi saytını yoxlayın. Səhv tapsanız, müəssisənin səhifəsində «Bu səhifədəki səhvi bildir» düyməsini basın və ya <mail>{email}</mail> ünvanına yazın. Təsdiqlənmiş səhvləri düzəldirik.",
+      "errorsCabinet": "Müəssisələr öz məlumatlarını müəssisə kabinetində özləri yeniləyə bilər; belə məlumatlar «Müəssisənin özü tərəfindən daxil edilib» kimi işarələnir.",
+      "moneyTitle": "Sayt necə qazanır",
+      "money": "Sayt abituriyentlər üçün pulsuzdur və pulsuz qalacaq. Hazırda sayt heç nə qazanmır. Sonra reklam görünə bilər: o, həmişə reklam kimi işarələnəcək. Seçimdə yer satın almaq olmaz: seçim yalnız sizin cavablarınız və proqramların məlumatları əsasında qurulur.",
+      "contactTitle": "Əlaqə",
+      "contactEmail": "E-poçt: <mail>{email}</mail>",
+      "contactPage": "Əlaqə səhifəsi",
+      "machineNotice": "Bu mətn maşın tərcüməsidir və hələ insan tərəfindən oxunmayıb."
     },
     "contact": {
       "title": "Əlaqə və dəstək",
@@ -1357,7 +1383,7 @@
     "readArticle": "Oxu",
     "published": "{date} tarixində dərc olunub",
     "updated": "{date} tarixində yenilənib",
-    "author": "YourHEI redaksiyası",
+    "author": "Timur Bershadsky",
     "toc": "Mündəricat",
     "related": "Həmçinin oxuyun",
     "backToList": "Bütün məqalələr",
@@ -1431,5 +1457,15 @@
     "rankedTitle": "Dünya reytinqlərindəki universitetlər",
     "rankedIntro": "Wikidata məlumatlarına görə QS, THE və ya Şanxay (ARWU) dünya reytinqlərinə daxildir.",
     "allTitle": "Bütün təhsil müəssisələri əlifba sırası ilə"
+  },
+  "Author": {
+    "name": "Timur Bershadsky",
+    "seoTitle": "Timur Bershadsky, YourHEI-nin təsisçisi",
+    "role": "YourHEI-nin təsisçisi və redaktoru",
+    "bio": "Universitetlər, əcnəbilər üçün təhsil haqları və müraciət müddətləri haqqında rəsmi məlumatları bir yerdə toplayan YourHEI xidmətini yaradır. Mənbələrin seçilməsinə, məlumatların yoxlanılmasına və bloq məqalələrinə cavabdehdir.",
+    "bioWork": "Sayt üzərində tək işləyir: kodu yazır və məlumatları süni intellekt alətlərinin köməyi ilə toplayır, nəticəni isə əl ilə yoxlayır.",
+    "articlesTitle": "Məqalələr",
+    "contact": "Əlaqə: <mail>{email}</mail>",
+    "aboutLink": "YourHEI haqqında"
   }
 }

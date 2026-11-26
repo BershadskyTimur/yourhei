@@ -230,7 +230,33 @@
   "Pages": {
     "about": {
       "title": "Über das Projekt",
-      "body": "YourHEI hilft Studieninteressierten und ihren Familien bei der Wahl des Studienorts: eine interaktive Karte von Universitäten, Colleges und Schulen, ein kurzer Fragebogen zu deinen Zielen, Ergebnissen und deinem Budget sowie Treffer, die erklären, warum sie passen. Der Dienst ist für Studieninteressierte kostenlos."
+      "body": "YourHEI ist ein kostenloser Dienst, der dir hilft zu entscheiden, wo du im Ausland studierst. Die Seite bietet eine Karte von Universitäten, Colleges und Schulen, einen kurzen Fragebogen zu deinen Zielen, Noten und deinem Budget sowie Treffer, die erklären, warum jede Option zu dir passt. Die Seite ist seit Oktober 2026 online.",
+      "whyTitle": "Warum ich das gemacht habe",
+      "why": "Informationen über ein Studium im Ausland sind über Dutzende offizieller Websites in verschiedenen Sprachen verstreut. Gebühren für internationale Studierende, Fristen und Anforderungen müssen von Hand zusammengesucht werden, und Länder zu vergleichen ist fast unmöglich. Besonders schwer ist es für Bewerber aus Russland, dem Kaukasus und Zentralasien: Die meisten Informationen gibt es nur auf Englisch oder in der Landessprache. YourHEI bündelt diese Daten an einem Ort, in verständlicher Sprache, und zeigt, woher jede Zahl stammt.",
+      "whoTitle": "Wer die Seite macht",
+      "who": "Ich heiße Timur Bershadsky (Тимур Бершадский). Ich bin der Gründer von YourHEI und verantwortlich für alles, was auf der Seite veröffentlicht wird. Ich arbeite allein an der Seite. Den Code und die Datensammlung mache ich mit Hilfe von KI-Werkzeugen, das Ergebnis prüfe ich und entscheide, was veröffentlicht wird.",
+      "authorLink": "Autorenseite und Artikel",
+      "dataTitle": "Woher die Daten stammen",
+      "dataIntro": "Wir übernehmen Daten nur aus offiziellen Quellen und von den Einrichtungen selbst. Steht etwas nicht in der Quelle, sagt die Seite das: „nicht angegeben“. Wir raten nichts.",
+      "colSource": "Quelle",
+      "colCountry": "Land",
+      "colProgrammes": "Studiengänge auf der Seite",
+      "officialSites": "Websites der Universitäten",
+      "officialSitesWhere": "Polen, Ungarn, Türkei, Kaukasus, Zentralasien und weitere",
+      "rankings": "Wikidata (Rankings QS, THE, ARWU)",
+      "rankingsWhere": "Rankings für {count} Universitäten",
+      "totals": "Insgesamt hat die Seite {institutions} Einrichtungen und {programmes} Studiengänge (Stand {date}).",
+      "dataCheck": "Daten zu einzelnen Universitäten (Polen, Ungarn, Kaukasus, Zentralasien) werden mit Hilfe von KI von ihren offiziellen Websites gesammelt und vor der Veröffentlichung von Hand geprüft. Jeder Studiengang nennt seine Quelle, jede Seite das Datum der Prüfung.",
+      "methodologyLink": "Mehr: woher unsere Daten stammen",
+      "errorsTitle": "Wie Fehler korrigiert werden",
+      "errors": "Gebühren und Fristen ändern sich jedes Jahr, prüfe deshalb vor der Bewerbung immer die offizielle Website der Universität. Wenn du einen Fehler findest, klicke auf der Seite der Einrichtung auf „Einen Fehler auf dieser Seite melden“ oder schreib an <mail>{email}</mail>. Bestätigte Fehler korrigieren wir.",
+      "errorsCabinet": "Einrichtungen können ihre Daten im Einrichtungskonto selbst aktualisieren; solche Daten sind als „Von der Einrichtung selbst eingetragen“ markiert.",
+      "moneyTitle": "Wie die Seite Geld verdient",
+      "money": "Für Bewerber ist die Seite kostenlos und bleibt es. Derzeit verdient die Seite nichts. Später kann Werbung erscheinen: Sie wird immer als Werbung gekennzeichnet. Einen Platz in den Treffern kann man nicht kaufen: Die Treffer beruhen nur auf deinen Antworten und den Daten der Studiengänge.",
+      "contactTitle": "Kontakt",
+      "contactEmail": "E-Mail: <mail>{email}</mail>",
+      "contactPage": "Kontaktseite",
+      "machineNotice": "Dieser Text ist eine maschinelle Übersetzung und wurde noch nicht von einem Menschen gelesen."
     },
     "contact": {
       "title": "Kontakt & Support",
@@ -1357,7 +1383,7 @@
     "readArticle": "Lesen",
     "published": "Veröffentlicht am {date}",
     "updated": "Aktualisiert am {date}",
-    "author": "Redaktion YourHEI",
+    "author": "Timur Bershadsky",
     "toc": "Inhalt",
     "related": "Weiterlesen",
     "backToList": "Alle Artikel",
@@ -1431,5 +1457,15 @@
     "rankedTitle": "Universitäten in Weltrankings",
     "rankedIntro": "In den Weltrankings von QS, THE oder Shanghai (ARWU) gelistet, laut Wikidata.",
     "allTitle": "Alle Einrichtungen von A bis Z"
+  },
+  "Author": {
+    "name": "Timur Bershadsky",
+    "seoTitle": "Timur Bershadsky, Gründer von YourHEI",
+    "role": "Gründer und Redakteur von YourHEI",
+    "bio": "Macht YourHEI, einen Dienst, der offizielle Daten zu Universitäten, Gebühren für internationale Studierende und Bewerbungsfristen an einem Ort bündelt. Verantwortlich für die Auswahl der Quellen, die Prüfung der Daten und die Blogartikel.",
+    "bioWork": "Arbeitet allein an der Seite: schreibt den Code und sammelt die Daten mit Hilfe von KI-Werkzeugen und prüft das Ergebnis von Hand.",
+    "articlesTitle": "Artikel",
+    "contact": "Kontakt: <mail>{email}</mail>",
+    "aboutLink": "Über YourHEI"
   }
 }

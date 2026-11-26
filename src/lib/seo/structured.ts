@@ -1,3 +1,4 @@
+import { AUTHOR_CYRILLIC_NAME, AUTHOR_LATIN_NAME, AUTHOR_PATH } from '@/lib/about/author';
 import { siteUrl } from '@/lib/site-url';
 import { seoCity } from './place';
 
@@ -36,6 +37,32 @@ export function organizationLd(email?: string | null) {
     url: base,
     logo: { '@type': 'ImageObject', url: `${base}/apple-icon.png`, width: 180, height: 180 },
     ...(email ? { email, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email } } : {}),
+    founder: { '@id': authorId() },
+  };
+}
+
+/** The one id of the founder, who signs the articles (the same person on every page). */
+export const authorId = () => `${siteUrl()}/#founder`;
+
+/** A short reference to the founder (the author of an article). */
+export function authorRef(locale: string, name: string) {
+  return { '@type': 'Person', '@id': authorId(), name, url: `${siteUrl()}/${locale}${AUTHOR_PATH}` };
+}
+
+/** The founder: the person responsible for the site and its articles (his author page and the about page). */
+export function personLd(locale: string, name: string, jobTitle: string, description: string, email?: string | null) {
+  const base = siteUrl();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': authorId(),
+    name,
+    alternateName: [AUTHOR_LATIN_NAME, AUTHOR_CYRILLIC_NAME].filter((n) => n !== name),
+    url: `${base}/${locale}${AUTHOR_PATH}`,
+    jobTitle,
+    description,
+    worksFor: { '@id': organizationId() },
+    ...(email ? { email } : {}),
   };
 }
 
@@ -82,9 +109,11 @@ export interface ArticleLdInput {
   description: string;
   published: string;
   modified: string;
+  /** the author's name in the page's language */
+  author: string;
 }
 
-/** A blog article: who wrote it (the editorial team of the site), when, and in which language. */
+/** A blog article: who wrote it (the founder of the site), when, and in which language. */
 export function articleLd(a: ArticleLdInput) {
   const base = siteUrl();
   const url = `${base}/${a.locale}${a.path}`;
@@ -98,7 +127,7 @@ export function articleLd(a: ArticleLdInput) {
     dateModified: a.modified,
     mainEntityOfPage: url,
     image: `${base}/og.png`,
-    author: { '@type': 'Organization', name: 'YourHEI', url: base },
+    author: authorRef(a.locale, a.author),
     // the same organisation as on the home page, with the square logo search engines ask for
     publisher: { '@type': 'Organization', '@id': organizationId(), name: 'YourHEI', url: base, logo: { '@type': 'ImageObject', url: `${base}/apple-icon.png`, width: 180, height: 180 } },
   };

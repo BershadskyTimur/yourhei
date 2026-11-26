@@ -14,6 +14,7 @@ import { countryLabel, placeIn } from '@/lib/seo/place';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { studyCountries } from '@/lib/study/combos';
 import { articleLd, breadcrumbList } from '@/lib/seo/structured';
+import { AUTHOR_PATH } from '@/lib/about/author';
 
 // Articles appear on their publication day: a page is built on the first visit and rebuilt every hour.
 export const revalidate = 3600;
@@ -67,7 +68,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
-      <JsonLd data={articleLd({ locale, path: `/blog/${slug}`, title: body.title, description: body.description, published: article.published, modified: article.updated })} />
+      <JsonLd data={articleLd({ locale, path: `/blog/${slug}`, title: body.title, description: body.description, published: article.published, modified: article.updated, author: t('author') })} />
       <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name: t('title'), path: '/blog' }, { name: body.title, path: `/blog/${slug}` }])} />
 
       <p className="text-sm">
@@ -75,7 +76,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
       </p>
       <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl">{body.title}</h1>
       <p className="mt-4 text-sm text-muted">
-        {t('author')}
+        <Link href={AUTHOR_PATH} rel="author" className="font-medium text-text underline underline-offset-4">{t('author')}</Link>
         <span aria-hidden="true"> · </span>
         <time dateTime={article.published}>{t('published', { date: day(article.published) })}</time>
         {article.updated !== article.published && (

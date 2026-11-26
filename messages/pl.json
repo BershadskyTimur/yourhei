@@ -230,7 +230,33 @@
   "Pages": {
     "about": {
       "title": "O projekcie",
-      "body": "YourHEI pomaga kandydatom i ich rodzinom wybrać, gdzie studiować: interaktywna mapa uniwersytetów, collegeów i szkół, krótka ankieta o Twoich celach, wynikach i budżecie oraz dopasowania, które wyjaśniają, dlaczego pasują. Serwis jest bezpłatny dla kandydatów."
+      "body": "YourHEI to bezpłatny serwis, który pomaga wybrać, gdzie studiować za granicą. Na stronie jest mapa uczelni, college’ów i szkół, krótka ankieta o twoich celach, ocenach i budżecie oraz dopasowania z wyjaśnieniem, dlaczego każda opcja do ciebie pasuje. Strona działa od października 2026 roku.",
+      "whyTitle": "Dlaczego to zrobiłem",
+      "why": "Informacje o studiach za granicą są rozproszone po dziesiątkach oficjalnych stron w różnych językach. Opłaty dla cudzoziemców, terminy i wymagania trzeba zbierać ręcznie, a porównanie krajów jest prawie niemożliwe. Szczególnie trudno mają kandydaci z Rosji, Kaukazu i Azji Środkowej: większość informacji jest tylko po angielsku lub w języku danego kraju. YourHEI zbiera te dane w jednym miejscu, prostym językiem, i pokazuje, skąd pochodzi każda liczba.",
+      "whoTitle": "Kto tworzy stronę",
+      "who": "Nazywam się Timur Bershadsky (Тимур Бершадский). Jestem założycielem YourHEI i odpowiadam za wszystko, co jest opublikowane na stronie. Pracuję nad stroną sam. Kod i zbieranie danych robię z pomocą narzędzi AI, a wynik sprawdzam i decyduję, co publikować.",
+      "authorLink": "Strona autora i jego artykuły",
+      "dataTitle": "Skąd pochodzą dane",
+      "dataIntro": "Bierzemy dane tylko z oficjalnych źródeł i od samych placówek. Jeśli czegoś nie ma w źródle, strona to mówi: „nie podano”. Niczego nie zgadujemy.",
+      "colSource": "Źródło",
+      "colCountry": "Kraj",
+      "colProgrammes": "Programów na stronie",
+      "officialSites": "Oficjalne strony uczelni",
+      "officialSitesWhere": "Polska, Węgry, Turcja, Kaukaz, Azja Środkowa i inne",
+      "rankings": "Wikidata (rankingi QS, THE, ARWU)",
+      "rankingsWhere": "Rankingi dla uczelni: {count}",
+      "totals": "Łącznie na stronie jest {institutions} placówek i {programmes} programów (stan na {date}).",
+      "dataCheck": "Dane o poszczególnych uczelniach (Polska, Węgry, Kaukaz, Azja Środkowa) są zbierane z ich oficjalnych stron z pomocą AI i sprawdzane ręcznie przed publikacją. Każdy program ma podane źródło, każda strona datę sprawdzenia.",
+      "methodologyLink": "Więcej: skąd pochodzą nasze dane",
+      "errorsTitle": "Jak poprawiamy błędy",
+      "errors": "Opłaty i terminy zmieniają się co roku, dlatego przed złożeniem dokumentów zawsze sprawdź oficjalną stronę uczelni. Jeśli znajdziesz błąd, kliknij „Zgłoś błąd na tej stronie” na stronie placówki lub napisz na <mail>{email}</mail>. Potwierdzone błędy poprawiamy.",
+      "errorsCabinet": "Placówki mogą same aktualizować swoje dane w panelu placówki; takie dane są oznaczone „Wprowadzone przez samą placówkę”.",
+      "moneyTitle": "Jak strona zarabia",
+      "money": "Dla kandydatów strona jest bezpłatna i taka zostanie. Obecnie strona nic nie zarabia. Później mogą pojawić się reklamy: zawsze będą oznaczone jako reklama. Miejsca w dopasowaniach nie można kupić: dopasowania powstają wyłącznie na podstawie twoich odpowiedzi i danych programów.",
+      "contactTitle": "Kontakt",
+      "contactEmail": "E-mail: <mail>{email}</mail>",
+      "contactPage": "Strona kontaktowa",
+      "machineNotice": "Ten tekst jest tłumaczeniem maszynowym i nie przeczytał go jeszcze człowiek."
     },
     "contact": {
       "title": "Kontakt i pomoc",
@@ -1357,7 +1383,7 @@
     "readArticle": "Czytaj",
     "published": "Opublikowano {date}",
     "updated": "Zaktualizowano {date}",
-    "author": "Redakcja YourHEI",
+    "author": "Timur Bershadsky",
     "toc": "Spis treści",
     "related": "Czytaj dalej",
     "backToList": "Wszystkie artykuły",
@@ -1431,5 +1457,15 @@
     "rankedTitle": "Uczelnie w światowych rankingach",
     "rankedIntro": "Obecne w światowych rankingach QS, THE lub szanghajskim (ARWU), według Wikidata.",
     "allTitle": "Wszystkie uczelnie alfabetycznie"
+  },
+  "Author": {
+    "name": "Timur Bershadsky",
+    "seoTitle": "Timur Bershadsky, założyciel YourHEI",
+    "role": "Założyciel i redaktor YourHEI",
+    "bio": "Tworzy YourHEI, serwis, który zbiera w jednym miejscu oficjalne dane o uczelniach, opłatach dla cudzoziemców i terminach rekrutacji. Odpowiada za wybór źródeł, sprawdzanie danych i artykuły na blogu.",
+    "bioWork": "Pracuje nad stroną sam: pisze kod i zbiera dane z pomocą narzędzi AI, a wynik sprawdza ręcznie.",
+    "articlesTitle": "Artykuły",
+    "contact": "Kontakt: <mail>{email}</mail>",
+    "aboutLink": "O projekcie YourHEI"
   }
 }

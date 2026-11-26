@@ -230,7 +230,33 @@
   "Pages": {
     "about": {
       "title": "Loyiha haqida",
-      "body": "YourHEI abituriyentlar va ularning oilalariga qayerda o‘qishni tanlashda yordam beradi: universitetlar, kollejlar va maktablarning interaktiv xaritasi, maqsadlaringiz, natijalaringiz va byudjetingiz haqida qisqa so‘rovnoma hamda nega mos kelishini tushuntiradigan natijalar. Xizmat abituriyentlar uchun bepul."
+      "body": "YourHEI — chet elda qayerda o‘qishni tanlashga yordam beradigan bepul xizmat. Saytda universitetlar, kollejlar va maktablar xaritasi, maqsadlaringiz, baholaringiz va byudjetingiz haqida qisqa so‘rovnoma hamda har bir variant sizga nega mos kelishini tushuntiradigan tanlov bor. Sayt 2026-yil oktabridan beri ishlaydi.",
+      "whyTitle": "Buni nega qildim",
+      "why": "Chet elda o‘qish haqidagi ma’lumotlar turli tillardagi o‘nlab rasmiy saytlarga tarqalib ketgan. Chet elliklar uchun to‘lovlar, hujjat topshirish muddatlari va talablarni qo‘lda yig‘ishga to‘g‘ri keladi, mamlakatlarni bir-biri bilan solishtirish esa deyarli imkonsiz. Ayniqsa Rossiya, Kavkaz va Markaziy Osiyodan bo‘lgan abituriyentlarga qiyin: ma’lumotlarning katta qismi faqat ingliz tilida yoki o‘sha mamlakat tilida. YourHEI bu ma’lumotlarni bir joyga, tushunarli tilda yig‘adi va har bir raqam qayerdan olinganini ko‘rsatadi.",
+      "whoTitle": "Saytni kim qiladi",
+      "who": "Mening ismim Timur Bershadsky (Тимур Бершадский). Men YourHEI asoschisiman va saytda e’lon qilingan hamma narsa uchun javobgarman. Sayt ustida yolg‘iz ishlayman. Kod yozish va ma’lumot yig‘ishni sun’iy intellekt vositalari yordamida qilaman, natijani esa o‘zim tekshirib, nimani e’lon qilishni hal qilaman.",
+      "authorLink": "Muallif sahifasi va uning maqolalari",
+      "dataTitle": "Ma’lumotlar qayerdan olinadi",
+      "dataIntro": "Ma’lumotlarni faqat rasmiy manbalardan va muassasalarning o‘zidan olamiz. Agar manbada biror narsa bo‘lmasa, sahifada shunday yoziladi: «ko‘rsatilmagan». Biz hech narsani taxmin qilmaymiz.",
+      "colSource": "Manba",
+      "colCountry": "Mamlakat",
+      "colProgrammes": "Saytdagi dasturlar",
+      "officialSites": "Universitetlarning rasmiy saytlari",
+      "officialSitesWhere": "Polsha, Vengriya, Turkiya, Kavkaz, Markaziy Osiyo va boshqalar",
+      "rankings": "Wikidata (QS, THE, ARWU reytinglari)",
+      "rankingsWhere": "{count} ta universitet uchun reytinglar",
+      "totals": "Saytda jami {institutions} ta muassasa va {programmes} ta dastur bor ({date} holatiga ko‘ra).",
+      "dataCheck": "Ayrim universitetlar bo‘yicha ma’lumotlar (Polsha, Vengriya, Kavkaz, Markaziy Osiyo) ularning rasmiy saytlaridan sun’iy intellekt yordamida yig‘iladi va e’lon qilishdan oldin qo‘lda tekshiriladi. Har bir dasturning manbasi, har bir sahifaning tekshirilgan sanasi ko‘rsatilgan.",
+      "methodologyLink": "Batafsil: ma’lumotlarimiz qayerdan olinadi",
+      "errorsTitle": "Xatolar qanday tuzatiladi",
+      "errors": "To‘lovlar va muddatlar har yili o‘zgaradi, shuning uchun hujjat topshirishdan oldin doim universitetning rasmiy saytini tekshiring. Xato topsangiz, muassasa sahifasida «Ushbu sahifadagi xato haqida xabar berish» tugmasini bosing yoki <mail>{email}</mail> manziliga yozing. Tasdiqlangan xatolarni tuzatamiz.",
+      "errorsCabinet": "Muassasalar o‘z ma’lumotlarini muassasa kabineti orqali o‘zlari yangilashi mumkin; bunday ma’lumotlar «Muassasaning o‘zi kiritgan» deb belgilanadi.",
+      "moneyTitle": "Sayt qanday daromad topadi",
+      "money": "Abituriyentlar uchun sayt bepul va bepul bo‘lib qoladi. Hozir sayt hech narsa topmaydi. Keyinroq reklama paydo bo‘lishi mumkin: u doim reklama sifatida belgilanadi. Tanlovdagi o‘rinni sotib olib bo‘lmaydi: tanlov faqat sizning javoblaringiz va dasturlar ma’lumotlari asosida tuziladi.",
+      "contactTitle": "Aloqa",
+      "contactEmail": "Pochta: <mail>{email}</mail>",
+      "contactPage": "«Aloqa» sahifasi",
+      "machineNotice": "Bu matn mashina tarjimasi va uni hali inson o‘qimagan."
     },
     "contact": {
       "title": "Aloqa va yordam",
@@ -1357,7 +1383,7 @@
     "readArticle": "O‘qish",
     "published": "{date} da e’lon qilingan",
     "updated": "{date} da yangilangan",
-    "author": "YourHEI tahririyati",
+    "author": "Timur Bershadsky",
     "toc": "Mundarija",
     "related": "Yana o‘qing",
     "backToList": "Barcha maqolalar",
@@ -1431,5 +1457,15 @@
     "rankedTitle": "Jahon reytinglaridagi universitetlar",
     "rankedIntro": "Wikidata maʼlumotlariga koʻra, QS, THE yoki Shanxay (ARWU) jahon reytinglariga kiradi.",
     "allTitle": "Barcha oʻquv yurtlari alifbo tartibida"
+  },
+  "Author": {
+    "name": "Timur Bershadsky",
+    "seoTitle": "Timur Bershadsky, YourHEI asoschisi",
+    "role": "YourHEI asoschisi va muharriri",
+    "bio": "YourHEI’ni yaratadi: universitetlar, chet elliklar uchun to‘lovlar va hujjat topshirish muddatlari haqidagi rasmiy ma’lumotlarni bir joyga yig‘adigan xizmat. Manbalarni tanlash, ma’lumotlarni tekshirish va blogdagi maqolalar uchun javobgar.",
+    "bioWork": "Sayt ustida yolg‘iz ishlaydi: kodni yozadi va ma’lumotlarni sun’iy intellekt vositalari yordamida yig‘adi, natijani esa qo‘lda tekshiradi.",
+    "articlesTitle": "Maqolalar",
+    "contact": "Aloqa: <mail>{email}</mail>",
+    "aboutLink": "YourHEI haqida"
   }
 }

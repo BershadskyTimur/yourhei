@@ -230,7 +230,33 @@
   "Pages": {
     "about": {
       "title": "About the project",
-      "body": "YourHEI helps applicants and their families choose where to study: an interactive map of universities, colleges and schools, a short survey about your goals, results and budget, and matches that explain why they fit. The service is free for applicants."
+      "body": "YourHEI is a free service that helps you choose where to study abroad. The site has a map of universities, colleges and schools, a short survey about your goals, grades and budget, and matches that explain why each option fits you. The site has been live since October 2026.",
+      "whyTitle": "Why I made it",
+      "why": "Information about studying abroad is scattered across dozens of official websites in different languages. Fees for international students, deadlines and requirements have to be collected by hand, and comparing countries is almost impossible. It is especially hard for applicants from Russia, the Caucasus and Central Asia: most of the information exists only in English or in the language of the country. YourHEI brings this data together in one place, in plain language, and shows where every number comes from.",
+      "whoTitle": "Who runs the site",
+      "who": "My name is Timur Bershadsky (Тимур Бершадский). I am the founder of YourHEI and I am responsible for everything published on the site. I work on the site on my own. I write the code and collect the data with the help of AI tools, and I check the result and decide what gets published.",
+      "authorLink": "Author page and articles",
+      "dataTitle": "Where the data comes from",
+      "dataIntro": "We take data only from official sources and from the institutions themselves. If something is not in the source, the page says so: “not specified”. We do not guess.",
+      "colSource": "Source",
+      "colCountry": "Country",
+      "colProgrammes": "Programmes on the site",
+      "officialSites": "Universities’ own websites",
+      "officialSitesWhere": "Poland, Hungary, Türkiye, the Caucasus, Central Asia and others",
+      "rankings": "Wikidata (QS, THE and ARWU rankings)",
+      "rankingsWhere": "Rankings for {count} universities",
+      "totals": "In total the site has {institutions} institutions and {programmes} programmes (as of {date}).",
+      "dataCheck": "Data on individual universities (Poland, Hungary, the Caucasus, Central Asia) is collected from their official websites with the help of AI and checked by hand before publication. Every programme shows its source, and every page shows the date it was checked.",
+      "methodologyLink": "More: where our data comes from",
+      "errorsTitle": "How errors are fixed",
+      "errors": "Fees and deadlines change every year, so always check the university’s official website before you apply. If you find an error, click “Report an error on this page” on the institution’s page or write to <mail>{email}</mail>. We fix confirmed errors.",
+      "errorsCabinet": "Institutions can update their own data in the institution account; such data is marked “Entered by the institution”.",
+      "moneyTitle": "How the site makes money",
+      "money": "The site is free for applicants and will stay free. Right now the site earns nothing. Ads may appear later: they will always be marked as ads. A place in the matches cannot be bought: matches are built only from your answers and the programme data.",
+      "contactTitle": "Contact",
+      "contactEmail": "Email: <mail>{email}</mail>",
+      "contactPage": "Contact page",
+      "machineNotice": "This text is a machine translation and has not been read by a person yet."
     },
     "contact": {
       "title": "Contact & support",
@@ -1357,7 +1383,7 @@
     "readArticle": "Read",
     "published": "Published {date}",
     "updated": "Updated {date}",
-    "author": "YourHEI editorial team",
+    "author": "Timur Bershadsky",
     "toc": "Contents",
     "related": "Read next",
     "backToList": "All articles",
@@ -1431,5 +1457,15 @@
     "rankedTitle": "Universities in world rankings",
     "rankedIntro": "Listed in the QS, THE or Shanghai (ARWU) world rankings, according to Wikidata.",
     "allTitle": "All institutions A–Z"
+  },
+  "Author": {
+    "name": "Timur Bershadsky",
+    "seoTitle": "Timur Bershadsky, founder of YourHEI",
+    "role": "Founder and editor of YourHEI",
+    "bio": "Builds YourHEI, a service that brings official data on universities, fees for international students and application deadlines together in one place. Responsible for the choice of sources, data checks and the blog articles.",
+    "bioWork": "Works on the site alone: writes the code and collects the data with the help of AI tools, and checks the result by hand.",
+    "articlesTitle": "Articles",
+    "contact": "Contact: <mail>{email}</mail>",
+    "aboutLink": "About YourHEI"
   }
 }
