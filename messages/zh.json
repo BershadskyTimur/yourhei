@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}：签证、工作与生活成本",
     "countryStudyLink": "{country}：项目与高校",
     "deadlinesTitle": "即将到来的申请截止日期",
-    "institutionsTitle": "YourHEI 上{place}的院校"
+    "institutionsTitle": "YourHEI 上{place}的院校",
+    "factsInstitution": "大学",
+    "factsProgramme": "项目",
+    "factsCountry": "国家",
+    "facts_programmes": "英语授课项目",
+    "facts_bachelor": "本科",
+    "facts_master": "硕士",
+    "facts_tuition": "非欧盟学生每年费用（典型）",
+    "facts_deadline": "最近的申请截止日期",
+    "factsNoData": "无数据",
+    "factsNote": "YourHEI 数据库，{date}；价格为该校有价格的项目中非欧盟学生的典型（中位数）年学费；截止日期为至少一个项目最近的截止日期。申请前请在项目页面核实。",
+    "factsNoteProgrammes": "YourHEI 数据库，{date}：官方名称中包含 Erasmus Mundus 的项目。完整项目目录见 Erasmus+ 官方页面。"
   },
   "Deadlines": {
     "title": "申请截止日期",

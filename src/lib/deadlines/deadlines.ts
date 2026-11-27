@@ -97,3 +97,11 @@ export function yearsOf(dates: readonly string[]): string {
   const last = years[years.length - 1];
   return first === last ? first : `${first}–${last}`;
 }
+
+/** The nearest deadline of one institution that is open to students from outside the EU (a date only for EU students left out), or null. */
+export function nextDeadlineOf(country: string, slug: string, rows: readonly DeadlineRow[] = ROWS, today: Date = new Date()): string | null {
+  const cc = country.toUpperCase();
+  let best: string | null = null;
+  for (const r of upcoming(rows, today)) if (r.c === cc && r.s === slug && r.a !== 'eu' && (best === null || r.d < best)) best = r.d;
+  return best;
+}

@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: Visum, Arbeit und Lebenshaltungskosten",
     "countryStudyLink": "{country}: Programme und Hochschulen",
     "deadlinesTitle": "Nächste Bewerbungsfristen",
-    "institutionsTitle": "Hochschulen in {place} auf YourHEI"
+    "institutionsTitle": "Hochschulen in {place} auf YourHEI",
+    "factsInstitution": "Hochschule",
+    "factsProgramme": "Studiengang",
+    "factsCountry": "Land",
+    "facts_programmes": "Studiengänge auf Englisch",
+    "facts_bachelor": "Bachelor",
+    "facts_master": "Master",
+    "facts_tuition": "Ein Jahr für Studierende außerhalb der EU (typisch)",
+    "facts_deadline": "Nächste Bewerbungsfrist",
+    "factsNoData": "keine Daten",
+    "factsNote": "YourHEI-Datenbank, {date}; der Preis ist die typische (mittlere) Jahresgebühr für Studierende außerhalb der EU über die Studiengänge der Hochschule mit bekanntem Preis; die Frist ist die nächste von mindestens einem Studiengang. Prüfen Sie beides vor der Bewerbung auf der Seite des Studiengangs.",
+    "factsNoteProgrammes": "YourHEI-Datenbank, {date}: die Studiengänge, deren offizieller Name Erasmus Mundus nennt. Der vollständige Katalog steht auf der offiziellen Erasmus+-Seite."
   },
   "Deadlines": {
     "title": "Bewerbungsfristen",

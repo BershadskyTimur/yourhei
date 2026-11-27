@@ -278,6 +278,8 @@ export const az: Translations = {
       h2('late', 'Gecikdirsəniz nə olacaq'),
       p('Qəbul tələblərinə uyğun gəlib 1 maya qədər müraciət etsəniz, qəbul olunmaq hüququnuz var. Bu tarixdən sonra təhsil müəssisəsi qeydiyyatdan imtina edə bilər, lakin yalnız onun tədris və imtahan qaydasında bu aydın nəzərdə tutulubsa. Proqramınızda təhsil seçiminin yoxlanılması (study choice check) tətbiq olunursa və əsaslı səbəb olmadan buraxsanız, qəbul olunmaq hüququnu itirirsiniz.'),
       p('Study in NL bunların ümumi müddətlər olduğunu və dəqiq tarixin seçilmiş təhsil müəssisəsindən yoxlanılması lazım olduğunu vurğulayır, çünki o, təhsil müəssisəsinə və proqrama görə dəyişə bilər.'),
+      { t: 'h2', id: 'numbers', text: "Rəqəmlərlə Niderland universitetləri" },
+      { t: 'facts', table: 'nl' },
       h2('plan', 'Müraciəti necə planlaşdırmaq lazımdır'),
       ol(
         '2–3 proqram seçib hər birini təhsil müəssisəsinin saytında açın: müddəti və müraciət üsulunu yoxlayın.',
@@ -319,6 +321,8 @@ export const az: Translations = {
       ),
       h2('costs', 'Pul və viza'),
       p('Almaniyada təhsil hər yerdə pulsuz deyil: nəyin pulsuz olduğu və istisnaların harada olduğu [Almaniya, Çexiya və Finlandiyada təhsil pulsuzdurmu?](/blog/free-tuition-germany-czechia-finland) məqaləsindədir. Viza üçün yaşayış vəsaitini təsdiq etmək lazımdır: ölkələr üzrə məbləğlər [Tələbə vizası üçün nə qədər pul göstərmək lazımdır](/blog/proof-of-funds-student-visa) məqaləsindədir.'),
+      { t: 'h2', id: 'numbers', text: "Rəqəmlərlə Almaniya universitetləri" },
+      { t: 'facts', table: 'de' },
       h2('plan', 'Necə planlaşdırmaq lazımdır'),
       ol(
         '[Kataloqdan](/catalog) proqramları seçib hər səhifəni açın: orada müddət və rəsmi səhifəyə keçid var.',
@@ -354,6 +358,8 @@ export const az: Translations = {
       ),
       h2('fee', 'Ödənişlər'),
       p('Aİ/AİƏ və İsveçrədən kənar müraciətçilər 100 avro müraciət haqqı ödəyir (Study in Finland məlumatlarına görə). Onlar üçün ingilis dilli proqramlarda təhsil haqqı da adətən var, fin və isveç dilli proqramlar isə pulsuzdur: [Almaniya, Çexiya və Finlandiyada təhsil pulsuzdurmu?](/blog/free-tuition-germany-czechia-finland) məqaləsinə baxın.'),
+      { t: 'h2', id: 'numbers', text: "Rəqəmlərlə Finlandiya universitetləri" },
+      { t: 'facts', table: 'fi' },
       h2('plan', 'Necə planlaşdırmaq lazımdır'),
       ol(
         '[Kataloqdan](/catalog) proqramları tapıb hər səhifəni açın: orada müddət və rəsmi proqram səhifəsinə keçid var.',

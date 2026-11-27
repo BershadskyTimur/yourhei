@@ -37,9 +37,14 @@ import { ucasApplication } from '@/content/blog/ucas-application';
 import { commonAppApplication } from '@/content/blog/common-app-application';
 import { czechiaNostrification } from '@/content/blog/czechia-nostrification';
 import { polandBanachPolishCard } from '@/content/blog/poland-banach-polish-card';
+import { finlandTuition } from '@/content/blog/finland-tuition';
+import { januaryDeadlines } from '@/content/blog/january-deadlines';
+import { germanyTuition } from '@/content/blog/germany-tuition';
+import { czechiaEnglishProgrammes } from '@/content/blog/czechia-english-programmes';
+import { usPublicUniversities } from '@/content/blog/us-public-universities';
 
 // The list of articles, in the order they were planned. To add an article: write src/content/blog/<name>.ts and add it here.
-export const ARTICLES: Article[] = [workDuringStudies, proofOfFunds, afterGraduation, fullyFundedScholarships, scholarshipsByCitizenship, chooseCountry, freeTuition, turkiyeScholarshipsApply, netherlandsApplication, germanyApplication, finlandApplication, czechiaApplication, stipendiumHungaricumApply, daadScholarshipsApply, polandRecognitionNawa, erasmusMundusApply, cheveningApply, swissExcellenceScholarshipsApply, eiffelApply, visegradApply, mextApply, fulbrightApply, nlScholarshipApply, tuitionByCountry, ivyLeagueTuition, swedenTuition, australiaTuition, netherlandsTuition, swedenApplication, germanyDocuments, commonAppApplication, ucasApplication, czechiaNostrification, polandBanachPolishCard];
+export const ARTICLES: Article[] = [workDuringStudies, proofOfFunds, afterGraduation, fullyFundedScholarships, scholarshipsByCitizenship, chooseCountry, freeTuition, turkiyeScholarshipsApply, netherlandsApplication, germanyApplication, finlandApplication, czechiaApplication, stipendiumHungaricumApply, daadScholarshipsApply, polandRecognitionNawa, erasmusMundusApply, cheveningApply, swissExcellenceScholarshipsApply, eiffelApply, visegradApply, mextApply, fulbrightApply, nlScholarshipApply, tuitionByCountry, ivyLeagueTuition, swedenTuition, australiaTuition, netherlandsTuition, swedenApplication, germanyDocuments, commonAppApplication, ucasApplication, czechiaNostrification, polandBanachPolishCard, finlandTuition, januaryDeadlines, germanyTuition, czechiaEnglishProgrammes, usPublicUniversities];
 
 /** The language of the text shown for a site language: Russian and English are written by hand, the translated ones have their own text, the rest read English. */
 export function blogLang(locale: string): BlogLang {

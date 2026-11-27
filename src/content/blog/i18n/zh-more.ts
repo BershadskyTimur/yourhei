@@ -74,6 +74,8 @@ export const zhMore: Translations = {
           "全日制本科和硕士学生要学习两个学期的必修匈牙利语作为外语课程，免费。"
         ]
       },
+      { t: 'h2', id: 'numbers', text: "我们数据库中的匈牙利大学" },
+      { t: 'facts', table: 'hu' },
       {
         "t": "h2",
         "id": "plan",
@@ -461,6 +463,8 @@ export const zhMore: Translations = {
           "额外要求（语言、成绩、动机信、推荐信）因项目而异，见其网站。"
         ]
       },
+      { t: 'h2', id: 'numbers', text: "我们数据库中的 Erasmus Mundus 项目" },
+      { t: 'facts', table: 'erasmus-mundus' },
       {
         "t": "h2",
         "id": "plan",

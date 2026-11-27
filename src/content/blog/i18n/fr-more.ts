@@ -74,6 +74,8 @@ export const frMore: Translations = {
           "Les étudiants de licence et de master à temps plein suivent deux semestres de hongrois obligatoire comme langue étrangère, gratuitement."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Les universités hongroises dans notre base" },
+      { t: 'facts', table: 'hu' },
       {
         "t": "h2",
         "id": "plan",
@@ -461,6 +463,8 @@ export const frMore: Translations = {
           "Les exigences supplémentaires (langue, notes, lettre de motivation, références) varient selon le programme et se trouvent sur son site."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Les programmes Erasmus Mundus dans notre base" },
+      { t: 'facts', table: 'erasmus-mundus' },
       {
         "t": "h2",
         "id": "plan",

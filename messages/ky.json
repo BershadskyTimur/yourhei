@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: виза, жумуш жана жашоонун баасы",
     "countryStudyLink": "{country}: программалар жана университеттер",
     "deadlinesTitle": "Жакынкы арыз мөөнөттөрү",
-    "institutionsTitle": "YourHEI'деги окуу жайлары: {place}"
+    "institutionsTitle": "YourHEI'деги окуу жайлары: {place}",
+    "factsInstitution": "ЖОЖ",
+    "factsProgramme": "Программа",
+    "factsCountry": "Өлкө",
+    "facts_programmes": "Англис тилиндеги программалар",
+    "facts_bachelor": "Бакалавриат",
+    "facts_master": "Магистратура",
+    "facts_tuition": "ЕБдан тышкаркы студенттер үчүн бир жыл (адатта)",
+    "facts_deadline": "Эң жакынкы мөөнөт",
+    "factsNoData": "маалымат жок",
+    "factsNote": "YourHEI базасы, {date}; баа — ЖОЖдун баасы белгилүү программалары боюнча ЕБдан тышкаркы студенттер үчүн адаттагы (медиана) жылдык төлөм; мөөнөт — жок дегенде бир программанын эң жакынкы мөөнөтү. Арыз берүүдөн мурун экөөнү тең программанын барагынан текшериңиз.",
+    "factsNoteProgrammes": "YourHEI базасы, {date}: расмий аталышында Erasmus Mundus көрсөтүлгөн программалар. Программалардын толук каталогу расмий Erasmus+ барагында."
   },
   "Deadlines": {
     "title": "Документ тапшыруу мөөнөттөрү",

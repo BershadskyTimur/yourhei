@@ -74,6 +74,8 @@ export const deMore: Translations = {
           "Vollzeitstudierende im Bachelor und Master absolvieren zwei Semester Pflichtkurs Ungarisch als Fremdsprache, kostenlos."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Ungarische Hochschulen in unserer Datenbank" },
+      { t: 'facts', table: 'hu' },
       {
         "t": "h2",
         "id": "plan",
@@ -461,6 +463,8 @@ export const deMore: Translations = {
           "Zusätzliche Anforderungen (Sprache, Noten, Motivationsschreiben, Referenzen) unterscheiden sich je nach Programm und stehen auf dessen Website."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Erasmus-Mundus-Studiengänge in unserer Datenbank" },
+      { t: 'facts', table: 'erasmus-mundus' },
       {
         "t": "h2",
         "id": "plan",

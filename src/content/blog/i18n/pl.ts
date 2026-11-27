@@ -278,6 +278,8 @@ export const pl: Translations = {
       h2('late', 'Co się stanie, jeśli się spóźnisz'),
       p('Jeśli spełniasz wymagania rekrutacyjne i złożysz wniosek do 1 maja, masz prawo do przyjęcia. Po tej dacie uczelnia może odmówić rejestracji, ale tylko jeśli wyraźnie przewiduje to jej regulamin nauczania i egzaminów. Jeśli na Twoim programie obowiązuje sprawdzenie wyboru studiów (study choice check) i opuścisz je bez ważnego powodu, tracisz prawo do przyjęcia.'),
       p('Study in NL podkreśla, że są to terminy ogólne i dokładną datę trzeba sprawdzić na wybranej uczelni, bo może się ona różnić w zależności od uczelni i programu.'),
+      { t: 'h2', id: 'numbers', text: "Uczelnie w Holandii w liczbach" },
+      { t: 'facts', table: 'nl' },
       h2('plan', 'Jak zaplanować wniosek'),
       ol(
         'Wybierz 2–3 programy i otwórz każdy na stronie uczelni: sprawdź termin i sposób składania wniosku.',
@@ -319,6 +321,8 @@ export const pl: Translations = {
       ),
       h2('costs', 'Pieniądze i wiza'),
       p('Studia w Niemczech nie są wszędzie bezpłatne: co jest bezpłatne i gdzie są wyjątki, opisano w artykule [Czy studia w Niemczech, Czechach i Finlandii są bezpłatne?](/blog/free-tuition-germany-czechia-finland). Na wizę trzeba potwierdzić środki na życie: kwoty według krajów są w artykule [Ile pieniędzy trzeba wykazać na wizę studencką](/blog/proof-of-funds-student-visa).'),
+      { t: 'h2', id: 'numbers', text: "Uczelnie w Niemczech w liczbach" },
+      { t: 'facts', table: 'de' },
       h2('plan', 'Jak zaplanować'),
       ol(
         'Wybierz programy w [katalogu](/catalog) i otwórz każdą stronę: jest tam termin i link do oficjalnej strony.',
@@ -354,6 +358,8 @@ export const pl: Translations = {
       ),
       h2('fee', 'Opłaty'),
       p('Kandydaci spoza UE/EOG i Szwajcarii płacą 100 euro opłaty za wniosek (według Study in Finland). Dla nich na programach angielskojęzycznych zwykle jest też czesne, a programy fińskojęzyczne i szwedzkojęzyczne są bezpłatne: zobacz artykuł [Czy studia w Niemczech, Czechach i Finlandii są bezpłatne?](/blog/free-tuition-germany-czechia-finland).'),
+      { t: 'h2', id: 'numbers', text: "Uczelnie w Finlandii w liczbach" },
+      { t: 'facts', table: 'fi' },
       h2('plan', 'Jak zaplanować'),
       ol(
         'Znajdź programy w [katalogu](/catalog) i otwórz każdą stronę: jest tam termin i link do oficjalnej strony programu.',

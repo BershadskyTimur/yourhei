@@ -3,13 +3,13 @@ import type { Article } from '@/lib/blog/types';
 export const finlandApplication: Article = {
   slug: 'finland-how-to-apply-studyinfo',
   published: '2026-10-24',
-  updated: '2026-10-24',
+  updated: '2026-11-26',
   ru: {
     title: 'Как подать заявку в Финляндию: Studyinfo и совместный набор',
     seoTitle: 'Поступление в Финляндию через Studyinfo: сроки и сбор',
     description: 'Как поступить в финский вуз через Studyinfo: совместный набор в январе, набор на январский старт, требования и сбор 100 евро для студентов вне ЕС.',
     blocks: [
-      { t: 'p', text: 'В Финляндии заявки подают через единый официальный портал Studyinfo.fi. Ниже — что сказано на официальных страницах Study in Finland о периодах набора и требованиях (проверено 24 октября 2026 года). Точные даты и условия программы всегда проверяйте на Studyinfo и на сайте вуза.' },
+      { t: 'p', text: 'В Финляндии заявки подают через единый официальный портал Studyinfo.fi. Ниже — что сказано на официальных страницах Study in Finland о периодах набора и требованиях (проверено 24 октября 2026 года). Точные даты и условия программы всегда проверяйте на Studyinfo и на сайте вуза. В нашей базе 29 вузов Финляндии и 1 053 программы на английском (285 бакалаврских и 629 магистерских). У 852 из них есть плата для студентов не из ЕС, типичная — 12 000 евро в год. Крупнейшие вузы, их цены и ближайшие сроки — в таблице ниже.' },
       { t: 'h2', id: 'portal', text: 'Где подавать' },
       { t: 'p', text: '**Studyinfo.fi** — официальный портал заявок. Новости и результаты тоже приходят через него.' },
       { t: 'h2', id: 'periods', text: 'Когда подавать' },
@@ -34,6 +34,8 @@ export const finlandApplication: Article = {
       },
       { t: 'h2', id: 'fee', text: 'Сборы' },
       { t: 'p', text: 'Заявители из-за пределов ЕС/ЕЭЗ и Швейцарии платят вступительный сбор 100 евро (по данным Study in Finland). Плата за обучение в программах на английском для них обычно тоже есть, а на финском и шведском её нет: подробности в статье [Бесплатно ли учиться в Германии, Чехии и Финляндии](/blog/free-tuition-germany-czechia-finland).' },
+      { t: 'h2', id: 'numbers', text: 'Вузы Финляндии в цифрах' },
+      { t: 'facts', table: 'fi' },
       { t: 'h2', id: 'plan', text: 'Как спланировать' },
       {
         t: 'ol',
@@ -57,7 +59,7 @@ export const finlandApplication: Article = {
     seoTitle: 'Applying to Finland via Studyinfo: dates and fee',
     description: 'How to apply to a Finnish university through Studyinfo: the joint application in January, the autumn round, the requirements and the EUR 100 non-EU fee.',
     blocks: [
-      { t: 'p', text: 'In Finland applications go through one official portal, Studyinfo.fi. Below is what the official Study in Finland pages say about the application periods and the requirements (checked on 24 October 2026). Always confirm the exact dates and conditions of a programme on Studyinfo and on the university’s website.' },
+      { t: 'p', text: 'In Finland applications go through one official portal, Studyinfo.fi. Below is what the official Study in Finland pages say about the application periods and the requirements (checked on 24 October 2026). Always confirm the exact dates and conditions of a programme on Studyinfo and on the university’s website. Our database holds 29 Finnish institutions and 1,053 programmes in English (285 bachelor\'s and 629 master\'s). 852 of them charge students from outside the EU, typically EUR 12,000 a year. The largest universities, their prices and nearest deadlines are in the table below.' },
       { t: 'h2', id: 'portal', text: 'Where to apply' },
       { t: 'p', text: '**Studyinfo.fi** is the official application portal. Updates and results also come through it.' },
       { t: 'h2', id: 'periods', text: 'When to apply' },
@@ -82,6 +84,8 @@ export const finlandApplication: Article = {
       },
       { t: 'h2', id: 'fee', text: 'Fees' },
       { t: 'p', text: 'Applicants from outside the EU/EEA and Switzerland pay an application fee of EUR 100 (according to Study in Finland). For them tuition in English-taught programmes is usually charged too, while programmes in Finnish and Swedish are free: see [Is study free in Germany, Czechia and Finland?](/blog/free-tuition-germany-czechia-finland).' },
+      { t: 'h2', id: 'numbers', text: 'Finnish universities in numbers' },
+      { t: 'facts', table: 'fi' },
       { t: 'h2', id: 'plan', text: 'How to plan' },
       {
         t: 'ol',

@@ -278,6 +278,8 @@ export const de: Translations = {
       h2('late', 'Was passiert, wenn Sie zu spät sind'),
       p('Wenn Sie die Zulassungsvoraussetzungen erfüllen und sich bis zum 1. Mai bewerben, haben Sie Anspruch auf Zulassung. Nach diesem Datum kann die Hochschule die Registrierung ablehnen, aber nur, wenn dies in ihrer Lehr- und Prüfungsordnung ausdrücklich vorgesehen ist. Wenn für Ihr Programm die Studienwahlprüfung (study choice check) gilt und Sie sie ohne triftigen Grund versäumen, verlieren Sie den Anspruch auf Zulassung.'),
       p('Study in NL betont, dass dies allgemeine Fristen sind und das genaue Datum bei der gewählten Hochschule zu prüfen ist, da es je nach Hochschule und Programm abweichen kann.'),
+      { t: 'h2', id: 'numbers', text: "Niederländische Hochschulen in Zahlen" },
+      { t: 'facts', table: 'nl' },
       h2('plan', 'Wie Sie die Bewerbung planen'),
       ol(
         'Wählen Sie 2–3 Programme und öffnen Sie jedes auf der Website der Hochschule: Prüfen Sie die Frist und den Bewerbungsweg.',
@@ -319,6 +321,8 @@ export const de: Translations = {
       ),
       h2('costs', 'Geld und Visum'),
       p('Das Studium in Deutschland ist nicht überall kostenlos: Was kostenlos ist und wo die Ausnahmen liegen, steht im Artikel [Ist das Studium in Deutschland, Tschechien und Finnland kostenlos?](/blog/free-tuition-germany-czechia-finland). Für das Visum müssen die Mittel zum Lebensunterhalt nachgewiesen werden: Die Beträge nach Ländern stehen im Artikel [Wie viel Geld für das Studentenvisum nachweisen](/blog/proof-of-funds-student-visa).'),
+      { t: 'h2', id: 'numbers', text: "Deutsche Hochschulen in Zahlen" },
+      { t: 'facts', table: 'de' },
       h2('plan', 'Wie Sie planen'),
       ol(
         'Wählen Sie Programme im [Katalog](/catalog) und öffnen Sie jede Seite: Dort stehen die Frist und der Link zur offiziellen Seite.',
@@ -354,6 +358,8 @@ export const de: Translations = {
       ),
       h2('fee', 'Gebühren'),
       p('Bewerber von außerhalb der EU/des EWR und der Schweiz zahlen 100 Euro Bewerbungsgebühr (laut Study in Finland). Für sie gibt es bei englischsprachigen Programmen in der Regel auch Studiengebühren, finnisch- und schwedischsprachige Programme sind kostenlos: Siehe den Artikel [Ist das Studium in Deutschland, Tschechien und Finnland kostenlos?](/blog/free-tuition-germany-czechia-finland).'),
+      { t: 'h2', id: 'numbers', text: "Finnische Hochschulen in Zahlen" },
+      { t: 'facts', table: 'fi' },
       h2('plan', 'Wie Sie planen'),
       ol(
         'Finden Sie Programme im [Katalog](/catalog) und öffnen Sie jede Seite: Dort stehen die Frist und der Link zur offiziellen Programmseite.',

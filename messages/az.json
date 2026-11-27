@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: viza, iş və yaşayış xərcləri",
     "countryStudyLink": "{country}: proqramlar və universitetlər",
     "deadlinesTitle": "Yaxınlaşan müraciət müddətləri",
-    "institutionsTitle": "YourHEI-də təhsil müəssisələri: {place}"
+    "institutionsTitle": "YourHEI-də təhsil müəssisələri: {place}",
+    "factsInstitution": "Universitet",
+    "factsProgramme": "Proqram",
+    "factsCountry": "Ölkə",
+    "facts_programmes": "İngilis dilində proqramlar",
+    "facts_bachelor": "Bakalavr",
+    "facts_master": "Magistratura",
+    "facts_tuition": "AB-dən kənar tələbələr üçün bir il (tipik)",
+    "facts_deadline": "Ən yaxın müraciət tarixi",
+    "factsNoData": "məlumat yoxdur",
+    "factsNote": "YourHEI bazası, {date}; qiymət universitetin qiyməti məlum olan proqramları üzrə AB-dən kənar tələbələr üçün tipik (median) illik ödənişdir; son tarix ən azı bir proqramın ən yaxın tarixidir. Müraciətdən əvvəl hər ikisini proqram səhifəsində yoxlayın.",
+    "factsNoteProgrammes": "YourHEI bazası, {date}: rəsmi adında Erasmus Mundus olan proqramlar. Proqramların tam kataloqu rəsmi Erasmus+ səhifəsindədir."
   },
   "Deadlines": {
     "title": "Müraciət müddətləri",

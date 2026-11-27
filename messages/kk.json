@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: виза, жұмыс және тұрмыс құны",
     "countryStudyLink": "{country}: бағдарламалар мен университеттер",
     "deadlinesTitle": "Жақындағы өтінім мерзімдері",
-    "institutionsTitle": "YourHEI-дегі оқу орындары: {place}"
+    "institutionsTitle": "YourHEI-дегі оқу орындары: {place}",
+    "factsInstitution": "ЖОО",
+    "factsProgramme": "Бағдарлама",
+    "factsCountry": "Ел",
+    "facts_programmes": "Ағылшын тіліндегі бағдарламалар",
+    "facts_bachelor": "Бакалавриат",
+    "facts_master": "Магистратура",
+    "facts_tuition": "ЕО-дан тыс студенттерге бір жыл (әдетте)",
+    "facts_deadline": "Ең жақын өтінім мерзімі",
+    "factsNoData": "дерек жоқ",
+    "factsNote": "YourHEI базасы, {date}; баға — ЖОО-ның бағасы белгілі бағдарламалары бойынша ЕО-дан тыс студенттерге арналған әдеттегі (медиана) жылдық төлем; мерзім — кемінде бір бағдарламаның ең жақын мерзімі. Өтінім бермес бұрын екеуін де бағдарлама бетінде тексеріңіз.",
+    "factsNoteProgrammes": "YourHEI базасы, {date}: ресми атауында Erasmus Mundus көрсетілген бағдарламалар. Бағдарламалардың толық каталогы ресми Erasmus+ бетінде."
   },
   "Deadlines": {
     "title": "Құжат тапсыру мерзімдері",

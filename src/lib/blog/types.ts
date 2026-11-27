@@ -24,7 +24,9 @@ export type Block =
   /** national scholarships chosen by what they cover and the level (data/scholarships/national.json) */
   | { t: 'scholarships'; covers?: 'full'; level?: 'bachelor' | 'master' | 'phd' }
   /** scholarships whose official page lists these citizenships, one group per country */
-  | { t: 'scholarshipsFor'; countries: string[] };
+  | { t: 'scholarshipsFor'; countries: string[] }
+  /** a table of figures from the YourHEI database with links to the institution pages (src/lib/blog/facts.ts) */
+  | { t: 'facts'; table: string };
 
 export interface ArticleBody {
   title: string;

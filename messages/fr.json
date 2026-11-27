@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country} : visa, travail et coût de la vie",
     "countryStudyLink": "{country} : programmes et universités",
     "deadlinesTitle": "Prochaines dates limites",
-    "institutionsTitle": "Établissements {place} sur YourHEI"
+    "institutionsTitle": "Établissements {place} sur YourHEI",
+    "factsInstitution": "Université",
+    "factsProgramme": "Programme",
+    "factsCountry": "Pays",
+    "facts_programmes": "Programmes en anglais",
+    "facts_bachelor": "Licence",
+    "facts_master": "Master",
+    "facts_tuition": "Une année pour les étudiants hors UE (typique)",
+    "facts_deadline": "Date limite la plus proche",
+    "factsNoData": "pas de données",
+    "factsNote": "Base de données YourHEI, {date}; le prix est le tarif annuel typique (médiane) pour les étudiants hors UE parmi les programmes de l'université dont le prix est connu ; la date limite est la plus proche d'au moins un programme. Vérifiez les deux sur la page du programme avant de postuler.",
+    "factsNoteProgrammes": "Base de données YourHEI, {date} : les programmes dont le nom officiel indique Erasmus Mundus. Le catalogue complet est sur la page officielle d'Erasmus+."
   },
   "Deadlines": {
     "title": "Dates limites de candidature",

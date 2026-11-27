@@ -10,3 +10,4 @@ export const rules = (topic: 'work' | 'after'): Block => ({ t: 'rules', topic })
 export const funds: Block = { t: 'funds' };
 export const fullFunding = (level: 'bachelor' | 'master' | 'phd'): Block => ({ t: 'scholarships', covers: 'full', level });
 export const scholarshipsFor = (...countries: string[]): Block => ({ t: 'scholarshipsFor', countries });
+export const facts = (table: string): Block => ({ t: 'facts', table });

@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: віза, робота та вартість життя",
     "countryStudyLink": "{country}: програми та виші",
     "deadlinesTitle": "Найближчі терміни подання",
-    "institutionsTitle": "Виші на YourHEI: {place}"
+    "institutionsTitle": "Виші на YourHEI: {place}",
+    "factsInstitution": "Заклад",
+    "factsProgramme": "Програма",
+    "factsCountry": "Країна",
+    "facts_programmes": "Програм англійською",
+    "facts_bachelor": "Бакалаврат",
+    "facts_master": "Магістратура",
+    "facts_tuition": "Рік для студентів не з ЄС (типово)",
+    "facts_deadline": "Найближчий термін подачі",
+    "factsNoData": "немає даних",
+    "factsNote": "База YourHEI, {date}; ціна — типова (медіана) річна плата для студентів не з ЄС за програмами закладу, де вона відома; термін — найближчий хоча б однієї програми. Перед подачею перевірте обидва на сторінці програми.",
+    "factsNoteProgrammes": "База YourHEI, {date}: програми, в офіційній назві яких указано Erasmus Mundus. Повний каталог програм — на офіційній сторінці Erasmus+."
   },
   "Deadlines": {
     "title": "Строки подання документів",

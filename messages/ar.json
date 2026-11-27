@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: التأشيرة والعمل وتكلفة المعيشة",
     "countryStudyLink": "{country}: البرامج والجامعات",
     "deadlinesTitle": "مواعيد التقديم القادمة",
-    "institutionsTitle": "مؤسسات على YourHEI: {place}"
+    "institutionsTitle": "مؤسسات على YourHEI: {place}",
+    "factsInstitution": "الجامعة",
+    "factsProgramme": "البرنامج",
+    "factsCountry": "الدولة",
+    "facts_programmes": "برامج بالإنجليزية",
+    "facts_bachelor": "البكالوريوس",
+    "facts_master": "الماجستير",
+    "facts_tuition": "سنة لطلاب من خارج الاتحاد الأوروبي (نموذجي)",
+    "facts_deadline": "أقرب موعد نهائي",
+    "factsNoData": "لا توجد بيانات",
+    "factsNote": "قاعدة بيانات YourHEI، {date}؛ السعر هو الرسوم السنوية النموذجية (الوسيط) لطلاب من خارج الاتحاد الأوروبي في برامج الجامعة المعروف سعرها؛ والموعد هو أقرب موعد لبرنامج واحد على الأقل. تحقق من كليهما في صفحة البرنامج قبل التقديم.",
+    "factsNoteProgrammes": "قاعدة بيانات YourHEI، {date}: البرامج التي يذكر اسمها الرسمي Erasmus Mundus. الفهرس الكامل للبرامج في صفحة Erasmus+ الرسمية."
   },
   "Deadlines": {
     "title": "مواعيد التقديم",

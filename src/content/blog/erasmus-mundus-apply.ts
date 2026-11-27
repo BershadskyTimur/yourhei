@@ -3,13 +3,13 @@ import type { Article } from '@/lib/blog/types';
 export const erasmusMundusApply: Article = {
   slug: 'erasmus-mundus-joint-masters-how-to-apply',
   published: '2026-10-28',
-  updated: '2026-10-28',
+  updated: '2026-11-26',
   ru: {
     title: 'Erasmus Mundus Joint Masters: как поступить и получить стипендию',
     seoTitle: 'Erasmus Mundus: как поступить в магистратуру со стипендией',
     description: 'Erasmus Mundus Joint Masters: кто может подать заявку, как подавать прямо в программу и что покрывает стипендия. Приём обычно идёт с октября по январь.',
     blocks: [
-      { t: 'p', text: 'Erasmus Mundus Joint Masters (EMJM) — совместные магистерские программы нескольких университетов из разных стран. Их финансирует Европейский союз, а стипендии получают лучшие кандидаты со всего мира. Заявку здесь подают не в одно общее ведомство, а прямо в выбранную программу. Ниже то, что сказано на официальной странице программы Erasmus+ (проверено 26 октября 2026 года).' },
+      { t: 'p', text: 'Erasmus Mundus Joint Masters (EMJM) — совместные магистерские программы нескольких университетов из разных стран. Их финансирует Европейский союз, а стипендии получают лучшие кандидаты со всего мира. Заявку здесь подают не в одно общее ведомство, а прямо в выбранную программу. Ниже то, что сказано на официальной странице программы Erasmus+ (проверено 26 октября 2026 года). В нашей базе 24 программы Erasmus Mundus в 15 вузах Финляндии, Германии, Чехии и Швеции: список ниже.' },
       { t: 'h2', id: 'what', text: 'Что это за программы' },
       {
         t: 'ul',
@@ -48,6 +48,8 @@ export const erasmusMundusApply: Article = {
           'Дополнительные требования (язык, оценки, мотивационное письмо, рекомендации) у каждой программы свои, они на её сайте.',
         ],
       },
+      { t: 'h2', id: 'numbers', text: 'Программы Erasmus Mundus в нашей базе' },
+      { t: 'facts', table: 'erasmus-mundus' },
       { t: 'h2', id: 'plan', text: 'Как планировать' },
       {
         t: 'ol',
@@ -69,7 +71,7 @@ export const erasmusMundusApply: Article = {
     seoTitle: 'Erasmus Mundus Joint Masters: how to apply',
     description: 'Erasmus Mundus Joint Masters: who can apply, how to apply straight to the programme and what the scholarship covers. Applications usually run October–January.',
     blocks: [
-      { t: 'p', text: 'Erasmus Mundus Joint Masters (EMJM) are joint master\'s programmes run by several universities from different countries. The European Union funds them, and the scholarships go to the best applicants from all over the world. You do not apply to one common office here, but straight to the programme you choose. Below is what the official Erasmus+ page says (checked on 26 October 2026).' },
+      { t: 'p', text: 'Erasmus Mundus Joint Masters (EMJM) are joint master\'s programmes run by several universities from different countries. The European Union funds them, and the scholarships go to the best applicants from all over the world. You do not apply to one common office here, but straight to the programme you choose. Below is what the official Erasmus+ page says (checked on 26 October 2026). Our database holds 24 Erasmus Mundus programmes at 15 universities in Finland, Germany, Czechia and Sweden: see the list below.' },
       { t: 'h2', id: 'what', text: 'What these programmes are' },
       {
         t: 'ul',
@@ -108,6 +110,8 @@ export const erasmusMundusApply: Article = {
           'Extra requirements (language, grades, motivation letter, references) differ by programme and are on its website.',
         ],
       },
+      { t: 'h2', id: 'numbers', text: 'Erasmus Mundus programmes in our database' },
+      { t: 'facts', table: 'erasmus-mundus' },
       { t: 'h2', id: 'plan', text: 'How to plan' },
       {
         t: 'ol',

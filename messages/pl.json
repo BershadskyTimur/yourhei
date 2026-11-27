@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: wiza, praca i koszty życia",
     "countryStudyLink": "{country}: programy i uczelnie",
     "deadlinesTitle": "Najbliższe terminy składania wniosków",
-    "institutionsTitle": "Uczelnie w YourHEI: {place}"
+    "institutionsTitle": "Uczelnie w YourHEI: {place}",
+    "factsInstitution": "Uczelnia",
+    "factsProgramme": "Program",
+    "factsCountry": "Kraj",
+    "facts_programmes": "Programy po angielsku",
+    "facts_bachelor": "Licencjat",
+    "facts_master": "Magisterium",
+    "facts_tuition": "Rok dla studentów spoza UE (typowo)",
+    "facts_deadline": "Najbliższy termin",
+    "factsNoData": "brak danych",
+    "factsNote": "Baza YourHEI, {date}; cena to typowe (mediana) roczne czesne dla studentów spoza UE w programach uczelni o znanej cenie; termin to najbliższy termin co najmniej jednego programu. Przed złożeniem wniosku sprawdź oba na stronie programu.",
+    "factsNoteProgrammes": "Baza YourHEI, {date}: programy, których oficjalna nazwa zawiera Erasmus Mundus. Pełny katalog programów jest na oficjalnej stronie Erasmus+."
   },
   "Deadlines": {
     "title": "Terminy składania dokumentów",

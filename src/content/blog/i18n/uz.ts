@@ -278,6 +278,8 @@ export const uz: Translations = {
       h2('late', 'Kechiksangiz nima bo‘ladi'),
       p('Qabul talablariga mos kelib, 1-mayga qadar ariza topshirsangiz, qabul qilinish huquqingiz bor. Shu sanadan keyin o‘quv yurti ro‘yxatdan o‘tkazishni rad etishi mumkin, biroq faqat uning o‘qitish va imtihon qoidasida bu aniq nazarda tutilgan bo‘lsa. Dasturingizda o‘qishni tanlashni tekshirish (study choice check) qo‘llanilsa va asosli sababsiz o‘tkazib yuborsangiz, qabul qilinish huquqidan mahrum bo‘lasiz.'),
       p('Study in NL bu umumiy muddatlar ekanini va aniq sanani tanlangan o‘quv yurtidan tekshirish kerakligini ta’kidlaydi, chunki u o‘quv yurti va dasturga qarab o‘zgarishi mumkin.'),
+      { t: 'h2', id: 'numbers', text: "Niderlandiya OTMlari raqamlarda" },
+      { t: 'facts', table: 'nl' },
       h2('plan', 'Arizani qanday rejalashtirish kerak'),
       ol(
         '2–3 ta dastur tanlab, har birini o‘quv yurti saytida oching: muddatni va ariza topshirish usulini tekshiring.',
@@ -319,6 +321,8 @@ export const uz: Translations = {
       ),
       h2('costs', 'Pul va viza'),
       p('Germaniyada o‘qish hamma joyda bepul emas: nima bepulligi va istisnolar qayerdaligi [Germaniya, Chexiya va Finlyandiyada o‘qish bepulmi?](/blog/free-tuition-germany-czechia-finland) maqolasida. Viza uchun yashash mablag‘ini tasdiqlash kerak: davlatlar bo‘yicha summalar [Talaba vizasi uchun qancha pul ko‘rsatish kerak](/blog/proof-of-funds-student-visa) maqolasida.'),
+      { t: 'h2', id: 'numbers', text: "Germaniya OTMlari raqamlarda" },
+      { t: 'facts', table: 'de' },
       h2('plan', 'Qanday rejalashtirish kerak'),
       ol(
         '[Katalogdan](/catalog) dasturlarni tanlab, har bir sahifani oching: unda muddat va rasmiy sahifaga havola bor.',
@@ -354,6 +358,8 @@ export const uz: Translations = {
       ),
       h2('fee', 'Badallar'),
       p('YeI/YeIZ va Shveytsariyadan tashqari ariza beruvchilar 100 yevro ariza badalini to‘laydi (Study in Finland ma’lumotlariga ko‘ra). Ular uchun ingliz tilidagi dasturlarda o‘qish to‘lovi ham odatda bor, fin va shved tilidagi dasturlar esa bepul: [Germaniya, Chexiya va Finlyandiyada o‘qish bepulmi?](/blog/free-tuition-germany-czechia-finland) maqolasini ko‘ring.'),
+      { t: 'h2', id: 'numbers', text: "Finlandiya OTMlari raqamlarda" },
+      { t: 'facts', table: 'fi' },
       h2('plan', 'Qanday rejalashtirish kerak'),
       ol(
         '[Katalogdan](/catalog) dasturlarni topib, har bir sahifani oching: unda muddat va rasmiy dastur sahifasiga havola bor.',

@@ -278,6 +278,8 @@ export const fr: Translations = {
       h2('late', 'Que se passe-t-il si vous êtes en retard'),
       p('Vous avez le droit d’être admis si vous remplissez les conditions d’admission et candidatez avant le 1er mai. Après cette date, l’établissement peut refuser de vous inscrire, mais seulement si son règlement des études et des examens le prévoit clairement. Si un contrôle du choix d’études (study choice check) s’applique à votre programme et que vous le sautez sans motif valable, vous perdez votre droit à l’admission.'),
       p('Study in NL souligne qu’il s’agit de dates limites générales et qu’il faut vérifier la date exacte auprès de l’établissement choisi, car elle peut varier selon l’établissement et le programme.'),
+      { t: 'h2', id: 'numbers', text: "Les universités néerlandaises en chiffres" },
+      { t: 'facts', table: 'nl' },
       h2('plan', 'Comment planifier votre candidature'),
       ol(
         'Choisissez 2 à 3 programmes et ouvrez chacun sur le site de l’établissement : vérifiez la date limite et la façon de candidater.',
@@ -319,6 +321,8 @@ export const fr: Translations = {
       ),
       h2('costs', 'Argent et visa'),
       p('Les frais de scolarité en Allemagne ne sont pas gratuits partout : ce qui est gratuit et où sont les exceptions se trouve dans [Les études sont-elles gratuites en Allemagne, en Tchéquie et en Finlande ?](/blog/free-tuition-germany-czechia-finland). Pour le visa, vous devez prouver vos ressources de subsistance : les montants par pays sont dans [Combien d’argent faut-il prouver pour un visa étudiant](/blog/proof-of-funds-student-visa).'),
+      { t: 'h2', id: 'numbers', text: "Les universités allemandes en chiffres" },
+      { t: 'facts', table: 'de' },
       h2('plan', 'Comment planifier'),
       ol(
         'Choisissez des programmes dans le [catalogue](/catalog) et ouvrez chaque page : elle indique la date limite et le lien vers la page officielle.',
@@ -354,6 +358,8 @@ export const fr: Translations = {
       ),
       h2('fee', 'Frais'),
       p('Les candidats hors UE/EEE et Suisse paient des frais de candidature de 100 EUR (selon Study in Finland). Pour eux, les frais de scolarité des programmes en anglais sont aussi généralement facturés, tandis que les programmes en finnois et en suédois sont gratuits : voir [Les études sont-elles gratuites en Allemagne, en Tchéquie et en Finlande ?](/blog/free-tuition-germany-czechia-finland).'),
+      { t: 'h2', id: 'numbers', text: "Les universités finlandaises en chiffres" },
+      { t: 'facts', table: 'fi' },
       h2('plan', 'Comment planifier'),
       ol(
         'Trouvez des programmes dans le [catalogue](/catalog) et ouvrez chaque page : elle indique la date limite et le lien vers la page officielle du programme.',

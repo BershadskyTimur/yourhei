@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: viza, ish va yashash narxi",
     "countryStudyLink": "{country}: dasturlar va universitetlar",
     "deadlinesTitle": "Yaqinlashayotgan ariza muddatlari",
-    "institutionsTitle": "YourHEI'dagi ta'lim muassasalari: {place}"
+    "institutionsTitle": "YourHEI'dagi ta'lim muassasalari: {place}",
+    "factsInstitution": "OTM",
+    "factsProgramme": "Dastur",
+    "factsCountry": "Mamlakat",
+    "facts_programmes": "Ingliz tilidagi dasturlar",
+    "facts_bachelor": "Bakalavriat",
+    "facts_master": "Magistratura",
+    "facts_tuition": "YeIdan tashqaridagi talabalar uchun bir yil (odatda)",
+    "facts_deadline": "Eng yaqin muddat",
+    "factsNoData": "maʼlumot yoʻq",
+    "factsNote": "YourHEI bazasi, {date}; narx — OTMning narxi maʼlum dasturlari boʻyicha YeIdan tashqaridagi talabalar uchun odatiy (mediana) yillik toʻlov; muddat — kamida bitta dasturning eng yaqin muddati. Ariza berishdan oldin ikkalasini dastur sahifasida tekshiring.",
+    "factsNoteProgrammes": "YourHEI bazasi, {date}: rasmiy nomida Erasmus Mundus koʻrsatilgan dasturlar. Dasturlarning toʻliq katalogi rasmiy Erasmus+ sahifasida."
   },
   "Deadlines": {
     "title": "Hujjat topshirish muddatlari",

@@ -278,6 +278,8 @@ export const zh: Translations = {
       h2('late', '迟交会怎样'),
       p('如果您满足入学要求并在 5 月 1 日前提交申请，您有被录取的权利。过了这个日期，院校可以拒绝您的注册，但前提是其教学与考试规章明确作了规定。如果您的课程要求参加学习选择检查（study choice check），而您无正当理由缺席，您就会失去被录取的权利。'),
       p('Study in NL 强调，这些是通用截止日期，您应向所选院校核实确切日期，因为不同院校、不同课程可能有所不同。'),
+      { t: 'h2', id: 'numbers', text: "荷兰大学数据一览" },
+      { t: 'facts', table: 'nl' },
       h2('plan', '如何规划申请'),
       ol(
         '选 2–3 个课程，在院校网站上逐一打开：核对截止日期和申请方式。',
@@ -319,6 +321,8 @@ export const zh: Translations = {
       ),
       h2('costs', '资金和签证'),
       p('德国并非处处免学费：什么免费、有哪些例外，见 [在德国、捷克和芬兰学习是免费的吗？](/blog/free-tuition-germany-czechia-finland)。办理签证时您必须证明有足够的生活费：各国金额见 [办理学生签证需要证明多少资金](/blog/proof-of-funds-student-visa)。'),
+      { t: 'h2', id: 'numbers', text: "德国大学数据一览" },
+      { t: 'facts', table: 'de' },
       h2('plan', '如何规划'),
       ol(
         '在 [目录](/catalog) 中选择课程并打开每一页：上面有截止日期和官方页面链接。',
@@ -354,6 +358,8 @@ export const zh: Translations = {
       ),
       h2('fee', '费用'),
       p('来自欧盟/欧洲经济区和瑞士以外的申请者需缴纳 100 欧元申请费（据 Study in Finland）。对他们来说，英语授课课程通常也要缴学费，而芬兰语和瑞典语授课的课程免费：参见 [在德国、捷克和芬兰学习是免费的吗？](/blog/free-tuition-germany-czechia-finland)。'),
+      { t: 'h2', id: 'numbers', text: "芬兰大学数据一览" },
+      { t: 'facts', table: 'fi' },
       h2('plan', '如何规划'),
       ol(
         '在 [目录](/catalog) 中找到课程并打开每一页：上面有截止日期和官方课程页面链接。',

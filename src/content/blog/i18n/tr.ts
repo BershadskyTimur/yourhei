@@ -278,6 +278,8 @@ export const tr: Translations = {
       h2('late', 'Geç kalırsanız ne olur'),
       p('Kabul koşullarını karşılıyor ve 1 Mayıs’a kadar başvuruyorsanız kabul edilme hakkınız vardır. Bu tarihten sonra kurum kaydınızı reddedebilir, ancak yalnızca öğretim ve sınav yönetmeliği bunu açıkça öngörüyorsa. Programınızda bir öğrenim tercihi kontrolü (study choice check) uygulanıyorsa ve geçerli bir neden olmadan atlarsanız, kabul edilme hakkınızı kaybedersiniz.'),
       p('Study in NL, bunların genel son tarihler olduğunu ve kesin tarihi seçtiğiniz kurumdan doğrulamanız gerektiğini vurgular; çünkü kuruma ve programa göre değişebilir.'),
+      { t: 'h2', id: 'numbers', text: "Rakamlarla Hollanda üniversiteleri" },
+      { t: 'facts', table: 'nl' },
       h2('plan', 'Başvuru nasıl planlanır'),
       ol(
         '2–3 program seçin ve her birini kurumun web sitesinde açın: son tarihi ve başvuru yöntemini kontrol edin.',
@@ -319,6 +321,8 @@ export const tr: Translations = {
       ),
       h2('costs', 'Para ve vize'),
       p('Almanya’da öğrenim her yerde ücretsiz değildir: neyin ücretsiz olduğu ve istisnaların nerede olduğu [Almanya, Çekya ve Finlandiya’da eğitim ücretsiz mi?](/blog/free-tuition-germany-czechia-finland) yazısında. Vize için geçiminizi karşılayabileceğinizi kanıtlamanız gerekir: ülkelere göre tutarlar [Öğrenci vizesi için ne kadar para göstermelisiniz](/blog/proof-of-funds-student-visa) yazısında.'),
+      { t: 'h2', id: 'numbers', text: "Rakamlarla Alman üniversiteleri" },
+      { t: 'facts', table: 'de' },
       h2('plan', 'Nasıl planlanır'),
       ol(
         '[Katalogda](/catalog) programları seçin ve her sayfayı açın: son tarihi ve resmî sayfa bağlantısını gösterir.',
@@ -354,6 +358,8 @@ export const tr: Translations = {
       ),
       h2('fee', 'Ücretler'),
       p('AB/AEA ve İsviçre dışından gelen başvuranlar 100 euro başvuru ücreti öder (Study in Finland’a göre). Onlar için İngilizce programlarda öğrenim ücreti de genellikle alınır; Fince ve İsveççe programlar ise ücretsizdir: bkz. [Almanya, Çekya ve Finlandiya’da eğitim ücretsiz mi?](/blog/free-tuition-germany-czechia-finland).'),
+      { t: 'h2', id: 'numbers', text: "Rakamlarla Finlandiya üniversiteleri" },
+      { t: 'facts', table: 'fi' },
       h2('plan', 'Nasıl planlanır'),
       ol(
         '[Katalogda](/catalog) programları bulun ve her sayfayı açın: son tarihi ve resmî program sayfası bağlantısını içerir.',

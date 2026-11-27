@@ -74,6 +74,8 @@ export const uzMore: Translations = {
           "Kunduzgi bakalavriat va magistratura talabalari chet tili sifatida majburiy venger tilining ikki semestrini bepul o‘tadi."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Bazamizdagi Vengriya OTMlari" },
+      { t: 'facts', table: 'hu' },
       {
         "t": "h2",
         "id": "plan",
@@ -461,6 +463,8 @@ export const uzMore: Translations = {
           "Qo‘shimcha talablar (til, baholar, motivatsion xat, tavsiyanomalar) dasturlarga qarab farq qiladi va ularning saytida."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Bazamizdagi Erasmus Mundus dasturlari" },
+      { t: 'facts', table: 'erasmus-mundus' },
       {
         "t": "h2",
         "id": "plan",

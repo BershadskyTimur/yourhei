@@ -74,6 +74,8 @@ export const trMore: Translations = {
           "Tam zamanlı lisans ve yüksek lisans öğrencileri, yabancı dil olarak zorunlu Macarcanın iki yarıyılını ücretsiz alır."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Veritabanımızdaki Macar üniversiteleri" },
+      { t: 'facts', table: 'hu' },
       {
         "t": "h2",
         "id": "plan",
@@ -461,6 +463,8 @@ export const trMore: Translations = {
           "Ek gereklilikler (dil, notlar, motivasyon mektubu, referanslar) programa göre değişir ve sitesindedir."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Veritabanımızdaki Erasmus Mundus programları" },
+      { t: 'facts', table: 'erasmus-mundus' },
       {
         "t": "h2",
         "id": "plan",

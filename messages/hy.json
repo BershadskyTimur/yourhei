@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}. վիզա, աշխատանք և ապրելու արժեք",
     "countryStudyLink": "{country}. ծրագրեր և համալսարաններ",
     "deadlinesTitle": "Դիմելու մոտակա ժամկետները",
-    "institutionsTitle": "Հաստատություններ YourHEI-ում՝ {place}"
+    "institutionsTitle": "Հաստատություններ YourHEI-ում՝ {place}",
+    "factsInstitution": "Բուհ",
+    "factsProgramme": "Ծրագիր",
+    "factsCountry": "Երկիր",
+    "facts_programmes": "Անգլերեն ծրագրեր",
+    "facts_bachelor": "Բակալավրիատ",
+    "facts_master": "Մագիստրատուրա",
+    "facts_tuition": "Մեկ տարին ԵՄ-ից դուրս ուսանողների համար (բնորոշ)",
+    "facts_deadline": "Մոտակա վերջնաժամկետ",
+    "factsNoData": "տվյալներ չկան",
+    "factsNote": "YourHEI-ի տվյալների բազա, {date}; գինը ԵՄ-ից դուրս ուսանողների համար բնորոշ (միջին) տարեկան վարձն է բուհի այն ծրագրերով, որոնց գինը հայտնի է․ վերջնաժամկետը առնվազն մեկ ծրագրի մոտակա ժամկետն է։ Դիմելուց առաջ ստուգեք երկուսն էլ ծրագրի էջում։",
+    "factsNoteProgrammes": "YourHEI-ի տվյալների բազա, {date}․ ծրագրեր, որոնց պաշտոնական անվանման մեջ նշված է Erasmus Mundus։ Ծրագրերի ամբողջական ցանկը Erasmus+-ի պաշտոնական էջում է։"
   },
   "Deadlines": {
     "title": "Դիմումների վերջնաժամկետներ",

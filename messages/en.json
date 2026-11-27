@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: visa, work and cost of living",
     "countryStudyLink": "{country}: programmes and universities",
     "deadlinesTitle": "Upcoming application deadlines",
-    "institutionsTitle": "Institutions in {place} on YourHEI"
+    "institutionsTitle": "Institutions in {place} on YourHEI",
+    "factsInstitution": "University",
+    "factsProgramme": "Programme",
+    "factsCountry": "Country",
+    "facts_programmes": "Programmes in English",
+    "facts_bachelor": "Bachelor's",
+    "facts_master": "Master's",
+    "facts_tuition": "A year for non-EU students (typical)",
+    "facts_deadline": "Nearest deadline",
+    "factsNoData": "no data",
+    "factsNote": "YourHEI database, {date}; the price is the typical (median) yearly fee for students from outside the EU over the university's programmes with a price; the deadline is the nearest one of at least one programme. Check both on the programme page before you apply.",
+    "factsNoteProgrammes": "YourHEI database, {date}: the programmes whose official name says Erasmus Mundus. The full catalogue of the programmes is on the official Erasmus+ page."
   },
   "Deadlines": {
     "title": "Application deadlines",

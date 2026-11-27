@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: vize, çalışma ve yaşam maliyeti",
     "countryStudyLink": "{country}: programlar ve üniversiteler",
     "deadlinesTitle": "Yaklaşan başvuru tarihleri",
-    "institutionsTitle": "YourHEI'de kurumlar: {place}"
+    "institutionsTitle": "YourHEI'de kurumlar: {place}",
+    "factsInstitution": "Üniversite",
+    "factsProgramme": "Program",
+    "factsCountry": "Ülke",
+    "facts_programmes": "İngilizce programlar",
+    "facts_bachelor": "Lisans",
+    "facts_master": "Yüksek lisans",
+    "facts_tuition": "AB dışı öğrenciler için bir yıl (tipik)",
+    "facts_deadline": "En yakın başvuru tarihi",
+    "factsNoData": "veri yok",
+    "factsNote": "YourHEI veritabanı, {date}; fiyat, üniversitenin fiyatı bilinen programlarında AB dışından gelen öğrenciler için tipik (medyan) yıllık ücrettir; son tarih, en az bir programın en yakın tarihidir. Başvurmadan önce ikisini de program sayfasında kontrol edin.",
+    "factsNoteProgrammes": "YourHEI veritabanı, {date}: resmi adında Erasmus Mundus geçen programlar. Programların tam kataloğu resmi Erasmus+ sayfasındadır."
   },
   "Deadlines": {
     "title": "Başvuru son tarihleri",

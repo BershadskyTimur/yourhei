@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GUIDES } from '../countries-guide/guides';
 import { SCHOLARSHIPS, fundsRows, scholarshipsOpenTo, selectScholarships } from './data';
+import { FACT_TABLES } from './facts';
 import { buildFeed, rssDate } from './feed';
 import { linkKind, parseInline, plainText } from './inline';
 import { ARTICLES, blogLang, getArticle, publishedArticles, readingMinutes, relatedArticles, sectionsOf } from './posts';
@@ -41,7 +42,7 @@ describe('blog articles', () => {
         expect(a[lang].blocks.length).toBeGreaterThan(4);
       }
       // the same blocks in the same order: a data block or a section can not be missing in one language
-      const shape = (blocks: Block[]) => blocks.map((b) => (b.t === 'h2' ? `h2:${b.id}` : b.t === 'ul' || b.t === 'ol' ? `${b.t}:${b.items.length}` : b.t === 'cta' ? `cta:${b.href}` : JSON.stringify(b.t === 'rules' || b.t === 'scholarships' || b.t === 'scholarshipsFor' ? b : b.t)));
+      const shape = (blocks: Block[]) => blocks.map((b) => (b.t === 'h2' ? `h2:${b.id}` : b.t === 'ul' || b.t === 'ol' ? `${b.t}:${b.items.length}` : b.t === 'cta' ? `cta:${b.href}` : JSON.stringify(b.t === 'rules' || b.t === 'scholarships' || b.t === 'scholarshipsFor' || b.t === 'facts' ? b : b.t)));
       expect(shape(a.en.blocks), a.slug).toEqual(shape(a.ru.blocks));
     }
   });
@@ -57,7 +58,7 @@ describe('blog articles', () => {
 
   it('link only to real pages of the site or to https addresses', () => {
     const known = new Set(ARTICLES.map((a) => a.slug));
-    const pages = ['/catalog', '/scholarships', '/countries', '/register', '/deadlines', '/deadlines/nl', '/deadlines/de', '/deadlines/fi', '/deadlines/cz', '/checklist', '/study/us', '/study/au', '/study/nl', '/study/fi', '/study/se', '/deadlines/se', '/institutions/us', '/institutions/se', '/institutions/au', '/institutions/nl', '/study/gb', '/institutions/gb', '/institutions/pl'];
+    const pages = ['/catalog', '/scholarships', '/countries', '/register', '/deadlines', '/deadlines/nl', '/deadlines/de', '/deadlines/fi', '/deadlines/cz', '/checklist', '/study/us', '/study/au', '/study/nl', '/study/fi', '/study/se', '/deadlines/se', '/institutions/us', '/institutions/se', '/institutions/au', '/institutions/nl', '/study/gb', '/institutions/gb', '/institutions/pl', '/institutions/fi', '/institutions/de', '/institutions/cz', '/study/de', '/study/cz'];
     // pages of single institutions (checked on the live site when the article was written)
     const institutionPage = /^\/institutions\/[a-z]{2}\/[a-z0-9-]+$/;
     for (const a of ARTICLES) {
@@ -156,6 +157,35 @@ describe('the data under the articles', () => {
   });
 });
 
+describe('the tables of figures', () => {
+  it('every table an article names exists, and every table is used', () => {
+    const named = ARTICLES.flatMap((a) => a.en.blocks.flatMap((b) => (b.t === 'facts' ? [b.table] : [])));
+    for (const id of named) expect(FACT_TABLES[id], id).toBeDefined();
+    expect([...new Set(named)].sort()).toEqual(Object.keys(FACT_TABLES).sort());
+  });
+  it('have rows that link to institution pages and figures that add up', () => {
+    for (const [id, table] of Object.entries(FACT_TABLES)) {
+      expect(table.counted, id).toMatch(ISO);
+      expect(table.rows.length, id).toBeGreaterThan(0);
+      for (const r of table.rows) {
+        expect(r.country, id).toMatch(/^[A-Z]{2}$/);
+        expect(r.slug, id).toMatch(SLUG);
+        expect(r.names.en.length, id).toBeGreaterThan(2);
+        if ('programmes' in r) {
+          expect(r.bachelor + r.master, `${id} ${r.slug}`).toBeLessThanOrEqual(r.programmes);
+          if (r.tuition) expect(r.tuition.amount, `${id} ${r.slug}`).toBeGreaterThan(0);
+        }
+      }
+      if (table.kind === 'institutions') {
+        expect(new Set(table.rows.map((r) => r.slug)).size, id).toBe(table.rows.length);
+        // the institutions with the most programmes first
+        const counts = table.rows.map((r) => r.programmes);
+        expect(counts, id).toEqual([...counts].sort((a, b) => b - a));
+      }
+    }
+  });
+});
+
 describe('the RSS feed', () => {
   it('lists the published articles with absolute addresses and escapes the text', () => {
     const xml = buildFeed({ locale: 'en', base: 'https://example.org', title: 'A & B', description: '<d>', today: new Date('2100-01-01T00:00:00Z') });
@@ -173,12 +203,12 @@ describe('the RSS feed', () => {
   });
 });
 
-const shapeOf = (blocks: Block[]) => blocks.map((b) => (b.t === 'h2' ? `h2:${b.id}` : b.t === 'ul' || b.t === 'ol' ? `${b.t}:${b.items.length}` : b.t === 'cta' ? `cta:${b.href}` : b.t === 'rules' || b.t === 'scholarships' || b.t === 'scholarshipsFor' ? JSON.stringify(b) : b.t));
+const shapeOf = (blocks: Block[]) => blocks.map((b) => (b.t === 'h2' ? `h2:${b.id}` : b.t === 'ul' || b.t === 'ol' ? `${b.t}:${b.items.length}` : b.t === 'cta' ? `cta:${b.href}` : b.t === 'rules' || b.t === 'scholarships' || b.t === 'scholarshipsFor' || b.t === 'facts' ? JSON.stringify(b) : b.t));
 const linksOf = (blocks: Block[]) => blocks.flatMap((b) => (b.t === 'cta' ? [b.href] : texts([b]).flatMap((t) => parseInline(t).flatMap((x) => (x.kind === 'link' ? [x.href] : []))))).sort();
 
 // Articles whose machine translations are not written in every language yet: where a translation is missing they read English (with the notice).
 // A language may have some of them already. When an article is translated in all 14 languages, remove it from this list.
-const NOT_TRANSLATED_YET: string[] = ['sweden-how-to-apply-universityadmissions', 'germany-admission-documents-anabin-blocked-account', 'common-app-how-to-apply-us-universities', 'ucas-how-to-apply-uk-universities', 'czechia-nostrification-recognition-of-certificate-and-diploma', 'poland-banach-nawa-polish-card-scholarships'];
+const NOT_TRANSLATED_YET: string[] = ['sweden-how-to-apply-universityadmissions', 'germany-admission-documents-anabin-blocked-account', 'common-app-how-to-apply-us-universities', 'ucas-how-to-apply-uk-universities', 'czechia-nostrification-recognition-of-certificate-and-diploma', 'poland-banach-nawa-polish-card-scholarships', 'finland-tuition-fees-international-students', 'january-2027-application-deadlines', 'germany-tuition-fees-international-students', 'czechia-english-taught-programmes-tuition', 'affordable-public-universities-usa-international-students'];
 
 describe('machine translations of the articles', () => {
   it('cover every article in every translated language, and the menu knows the languages', () => {

@@ -278,6 +278,8 @@ export const es: Translations = {
       h2('late', 'Qué pasa si llegas tarde'),
       p('Tienes derecho a ser admitido si cumples los requisitos de admisión y solicitas antes del 1 de mayo. Después de esa fecha, la institución puede negarse a matricularte, pero solo si su Reglamento de Enseñanza y Exámenes lo prevé claramente. Si a tu programa se aplica una comprobación de elección de estudios (study choice check) y te la saltas sin motivo válido, pierdes el derecho a ser admitido.'),
       p('Study in NL subraya que estos son plazos generales y que debes comprobar la fecha exacta con la institución elegida, porque puede variar según la institución y el programa.'),
+      { t: 'h2', id: 'numbers', text: "Las universidades neerlandesas en cifras" },
+      { t: 'facts', table: 'nl' },
       h2('plan', 'Cómo planificar tu solicitud'),
       ol(
         'Elige 2-3 programas y abre cada uno en el sitio web de la institución: comprueba el plazo y la forma de solicitar.',
@@ -319,6 +321,8 @@ export const es: Translations = {
       ),
       h2('costs', 'Dinero y visado'),
       p('La matrícula en Alemania no es gratuita en todas partes: qué es gratuito y dónde están las excepciones está en [¿Es gratuito estudiar en Alemania, Chequia y Finlandia?](/blog/free-tuition-germany-czechia-finland). Para el visado debes demostrar fondos para tu manutención: las cantidades por país están en [Cuánto dinero debes demostrar para un visado de estudiante](/blog/proof-of-funds-student-visa).'),
+      { t: 'h2', id: 'numbers', text: "Las universidades alemanas en cifras" },
+      { t: 'facts', table: 'de' },
       h2('plan', 'Cómo planificar'),
       ol(
         'Elige programas en el [catálogo](/catalog) y abre cada página: muestra el plazo y el enlace a la página oficial.',
@@ -354,6 +358,8 @@ export const es: Translations = {
       ),
       h2('fee', 'Tasas'),
       p('Los candidatos de fuera de la UE/EEE y Suiza pagan una tasa de solicitud de 100 EUR (según Study in Finland). Para ellos, la matrícula en los programas en inglés también suele cobrarse, mientras que los programas en finés y sueco son gratuitos: consulta [¿Es gratuito estudiar en Alemania, Chequia y Finlandia?](/blog/free-tuition-germany-czechia-finland).'),
+      { t: 'h2', id: 'numbers', text: "Las universidades finlandesas en cifras" },
+      { t: 'facts', table: 'fi' },
       h2('plan', 'Cómo planificar'),
       ol(
         'Busca programas en el [catálogo](/catalog) y abre cada página: tiene el plazo y el enlace a la página oficial del programa.',

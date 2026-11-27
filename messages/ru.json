@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: виза, работа и стоимость жизни",
     "countryStudyLink": "{country}: программы и вузы",
     "deadlinesTitle": "Ближайшие сроки подачи",
-    "institutionsTitle": "Вузы {place} на YourHEI"
+    "institutionsTitle": "Вузы {place} на YourHEI",
+    "factsInstitution": "Вуз",
+    "factsProgramme": "Программа",
+    "factsCountry": "Страна",
+    "facts_programmes": "Программ на английском",
+    "facts_bachelor": "Бакалавриат",
+    "facts_master": "Магистратура",
+    "facts_tuition": "Год для студентов не из ЕС (типично)",
+    "facts_deadline": "Ближайший срок подачи",
+    "factsNoData": "нет данных",
+    "factsNote": "База YourHEI, {date}; цена — типичная (медиана) годовая плата для студентов не из ЕС по программам вуза, у которых она известна; срок — ближайший хотя бы у одной программы. Перед подачей сверяйте и то и другое на странице программы.",
+    "factsNoteProgrammes": "База YourHEI, {date}: программы, в официальном названии которых указано Erasmus Mundus. Полный каталог программ — на официальной странице Erasmus+."
   },
   "Deadlines": {
     "title": "Сроки подачи документов",

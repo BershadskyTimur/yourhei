@@ -3,12 +3,12 @@ import type { Article } from '@/lib/blog/types';
 export const germanyApplication: Article = {
   slug: 'germany-how-to-apply-uni-assist',
   published: '2026-10-24',
-  updated: '2026-10-24',
+  updated: '2026-11-26',
   ru: {
     title: 'Как подать заявку в университет Германии: сроки и uni-assist',
     description: 'Куда подавать документы в Германии: uni-assist, сам вуз или Stiftung für Hochschulzulassung. Сроки на зимний и летний семестр, сборы и требования к документам.',
     blocks: [
-      { t: 'p', text: 'В Германии нет единого окна для всех вузов: куда подавать заявку, зависит от вашей страны, аттестата и направления. Ниже — что сказано на официальной странице DAAD о порядке подачи, сроках и документах (проверено 24 октября 2026 года). Конкретные даты каждого вуза всегда уточняйте у самого вуза.' },
+      { t: 'p', text: 'В Германии нет единого окна для всех вузов: куда подавать заявку, зависит от вашей страны, аттестата и направления. Ниже — что сказано на официальной странице DAAD о порядке подачи, сроках и документах (проверено 24 октября 2026 года). Конкретные даты каждого вуза всегда уточняйте у самого вуза. В нашей базе 224 вуза Германии и 2 205 международных программ на английском из базы DAAD (340 бакалаврских и 1 718 магистерских). Вузы, где таких программ больше всего, и их ближайшие сроки — в таблице ниже.' },
       { t: 'h2', id: 'where', text: 'Куда подавать заявку' },
       {
         t: 'ul',
@@ -41,6 +41,8 @@ export const germanyApplication: Article = {
       },
       { t: 'h2', id: 'costs', text: 'Деньги и виза' },
       { t: 'p', text: 'Плата за обучение в Германии есть не везде: что бесплатно и где есть исключения, разобрано в статье [Бесплатно ли учиться в Германии, Чехии и Финляндии](/blog/free-tuition-germany-czechia-finland). Для визы нужно подтвердить средства на жизнь: суммы по странам собраны в статье [Сколько денег нужно показать для студенческой визы](/blog/proof-of-funds-student-visa).' },
+      { t: 'h2', id: 'numbers', text: 'Вузы Германии в цифрах' },
+      { t: 'facts', table: 'de' },
       { t: 'h2', id: 'plan', text: 'Как спланировать' },
       {
         t: 'ol',
@@ -64,7 +66,7 @@ export const germanyApplication: Article = {
     seoTitle: 'Applying to a German university: uni-assist and deadlines',
     description: 'How to apply to a German university: uni-assist, the university or the Stiftung für Hochschulzulassung. Deadlines: 15 July (winter), 15 January (summer).',
     blocks: [
-      { t: 'p', text: 'Germany has no single window for all universities: where you apply depends on your country, your qualification and the subject. Below is what the official DAAD page says about how to apply, the deadlines and the documents (checked on 24 October 2026). Always confirm the exact dates of each university with the university itself.' },
+      { t: 'p', text: 'Germany has no single window for all universities: where you apply depends on your country, your qualification and the subject. Below is what the official DAAD page says about how to apply, the deadlines and the documents (checked on 24 October 2026). Always confirm the exact dates of each university with the university itself. Our database holds 224 German institutions and 2,205 international programmes in English from the DAAD database (340 bachelor\'s and 1,718 master\'s). The universities with the most of them and their nearest deadlines are in the table below.' },
       { t: 'h2', id: 'where', text: 'Where to apply' },
       {
         t: 'ul',
@@ -97,6 +99,8 @@ export const germanyApplication: Article = {
       },
       { t: 'h2', id: 'costs', text: 'Money and the visa' },
       { t: 'p', text: 'Tuition in Germany is not free everywhere: what is free and where the exceptions are is in [Is study free in Germany, Czechia and Finland?](/blog/free-tuition-germany-czechia-finland). For the visa you must prove funds for your living: the amounts by country are in [How much money you must show for a student visa](/blog/proof-of-funds-student-visa).' },
+      { t: 'h2', id: 'numbers', text: 'German universities in numbers' },
+      { t: 'facts', table: 'de' },
       { t: 'h2', id: 'plan', text: 'How to plan' },
       {
         t: 'ol',

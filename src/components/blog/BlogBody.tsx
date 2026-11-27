@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { FUNDS_CHECKED, RULES_CHECKED, SCHOLARSHIPS_CHECKED, fundsRows, ruleRows, scholarshipsOpenTo, selectScholarships, type ScholarshipRow } from '@/lib/blog/data';
+import { FACT_TABLES, type FactsName } from '@/lib/blog/facts';
 import { parseInline } from '@/lib/blog/inline';
+import { nextDeadlineOf } from '@/lib/deadlines/deadlines';
 import type { Block, BlogLang } from '@/lib/blog/types';
 import { pickText } from '@/lib/institutions/localized';
 import { safeHttpUrl } from '@/lib/safe-url';
@@ -12,6 +14,8 @@ import { safeHttpUrl } from '@/lib/safe-url';
 
 const linkClass = 'font-semibold text-accent-text underline underline-offset-4';
 const card = 'rounded-lg border border-line bg-surface p-5';
+const th = 'border-b border-line px-3 py-2 text-left text-sm font-semibold text-muted';
+const td = 'border-b border-line px-3 py-2 align-top text-base';
 
 function formatDate(day: string, lang: BlogLang): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
@@ -207,6 +211,74 @@ export async function BlogBody({ blocks, lang, published }: { blocks: Block[]; l
             )}
             {checked(SCHOLARSHIPS_CHECKED)}
           </div>,
+        );
+        break;
+      }
+      case 'facts': {
+        const table = FACT_TABLES[b.table];
+        if (!table) break;
+        const name = (n: FactsName) => (lang === 'ru' && n.ru) || n.en;
+        const num = new Intl.NumberFormat(lang);
+        const place = (row: { country: string; slug: string; names: FactsName }) => (
+          <Link href={`/institutions/${row.country.toLowerCase()}/${row.slug}`} className={linkClass}>{name(row.names)}</Link>
+        );
+        const noData = <span className="text-muted">{t('factsNoData')}</span>;
+        out.push(
+          <figure key={key} className="space-y-2">
+            <div className="overflow-x-auto rounded-lg border border-line bg-surface">
+              {table.kind === 'institutions' ? (
+                <table className="w-full min-w-[36rem] border-collapse">
+                  <thead>
+                    <tr>
+                      <th scope="col" className={th}>{t('factsInstitution')}</th>
+                      {table.columns.map((c) => (
+                        <th key={c} scope="col" className={th}>{t(`facts_${c}`)}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((r) => {
+                      const deadline = table.columns.includes('deadline') ? nextDeadlineOf(r.country, r.slug) : null;
+                      return (
+                        <tr key={r.slug}>
+                          <th scope="row" className={`${td} min-w-48 text-left font-normal`}>{place(r)}</th>
+                          {table.columns.map((c) => (
+                            <td key={c} className={`${td} whitespace-nowrap`}>
+                              {c === 'programmes' ? num.format(r.programmes)
+                                : c === 'bachelor' ? num.format(r.bachelor)
+                                : c === 'master' ? num.format(r.master)
+                                : c === 'tuition' ? (r.tuition ? formatMoney(r.tuition.amount, r.tuition.currency, lang) : noData)
+                                : deadline ? formatDate(deadline, lang) : noData}
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              ) : (
+                <table className="w-full min-w-[36rem] border-collapse">
+                  <thead>
+                    <tr>
+                      <th scope="col" className={th}>{t('factsProgramme')}</th>
+                      <th scope="col" className={th}>{t('factsInstitution')}</th>
+                      <th scope="col" className={th}>{t('factsCountry')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((r, n) => (
+                      <tr key={n}>
+                        <th scope="row" className={`${td} text-left font-normal`}>{r.programme}</th>
+                        <td className={td}>{place(r)}</td>
+                        <td className={td}>{country(r.country)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+            <figcaption className="text-sm text-muted">{t(table.kind === 'institutions' ? 'factsNote' : 'factsNoteProgrammes', { date: formatDate(table.counted, lang) })}</figcaption>
+          </figure>,
         );
         break;
       }

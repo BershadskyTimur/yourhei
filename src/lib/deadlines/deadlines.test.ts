@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ROWS, byMonth, closingSoon, countriesWithDeadlines, monthsOfCountry, nextPerInstitution, ofCountry, ofMonth, upcoming, yearsOf, type DeadlineRow } from './deadlines';
+import { ROWS, byMonth, closingSoon, countriesWithDeadlines, monthsOfCountry, nextDeadlineOf, nextPerInstitution, ofCountry, ofMonth, upcoming, yearsOf, type DeadlineRow } from './deadlines';
 
 const row = (c: string, d: string, s = 'x'): DeadlineRow => ({ c, s, n: s, d, i: null, a: 'all', l: ['master'], p: 1 });
 const rows = [row('DE', '2026-10-01'), row('DE', '2026-11-01', 'a'), row('NL', '2026-11-20', 'b'), row('DE', '2027-03-15', 'c'), row('DE', '2027-03-20', 'd')];
@@ -73,5 +73,19 @@ describe('yearsOf', () => {
     expect(yearsOf(['2026-11-10', '2026-12-01'])).toBe('2026');
     expect(yearsOf(['2027-03-01', '2026-11-10', '2027-09-01'])).toBe('2026–2027');
     expect(yearsOf([])).toBe('');
+  });
+});
+
+describe('the nearest deadline of one institution', () => {
+  const rows: DeadlineRow[] = [
+    { c: 'NL', s: 'x', n: 'X', d: '2027-01-01', i: null, a: 'eu', l: [], p: 1 },
+    { c: 'NL', s: 'x', n: 'X', d: '2027-02-01', i: null, a: 'international', l: [], p: 1 },
+    { c: 'NL', s: 'x', n: 'X', d: '2026-12-01', i: null, a: 'all', l: [], p: 1 },
+    { c: 'NL', s: 'y', n: 'Y', d: '2027-01-15', i: null, a: 'all', l: [], p: 1 },
+  ];
+  it('skips dates that passed and dates only for EU students', () => {
+    expect(nextDeadlineOf('nl', 'x', rows, new Date('2026-12-10T10:00:00Z'))).toBe('2027-02-01');
+    expect(nextDeadlineOf('NL', 'x', rows, new Date('2026-11-10T10:00:00Z'))).toBe('2026-12-01');
+    expect(nextDeadlineOf('NL', 'z', rows, new Date('2026-11-10T10:00:00Z'))).toBeNull();
   });
 });

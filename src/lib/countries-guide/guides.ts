@@ -38,11 +38,11 @@ export function livingMinimum(country: string): LivingMinimum | null {
 
 /** Blog articles about one country (shown on its guide page when published), besides the ones for every country. */
 const ARTICLES_OF: Record<string, string[]> = {
-  DE: ['germany-how-to-apply-uni-assist', 'germany-admission-documents-anabin-blocked-account', 'daad-scholarships-how-to-apply', 'free-tuition-germany-czechia-finland'],
+  DE: ['germany-how-to-apply-uni-assist', 'germany-admission-documents-anabin-blocked-account', 'daad-scholarships-how-to-apply', 'free-tuition-germany-czechia-finland', 'germany-tuition-fees-international-students', 'january-2027-application-deadlines'],
   GB: ['ucas-how-to-apply-uk-universities', 'chevening-scholarship-how-to-apply'],
   NL: ['netherlands-application-deadlines-studielink', 'nl-scholarship-netherlands-how-to-apply', 'netherlands-tuition-fees-international-students'],
-  FI: ['finland-how-to-apply-studyinfo', 'free-tuition-germany-czechia-finland'],
-  CZ: ['czechia-how-to-apply-universities', 'czechia-nostrification-recognition-of-certificate-and-diploma', 'free-tuition-germany-czechia-finland'],
+  FI: ['finland-how-to-apply-studyinfo', 'finland-tuition-fees-international-students', 'free-tuition-germany-czechia-finland', 'january-2027-application-deadlines'],
+  CZ: ['czechia-how-to-apply-universities', 'czechia-english-taught-programmes-tuition', 'czechia-nostrification-recognition-of-certificate-and-diploma', 'free-tuition-germany-czechia-finland'],
   PL: ['poland-recognition-of-certificate-and-diploma-nawa', 'poland-banach-nawa-polish-card-scholarships', 'visegrad-scholarship-how-to-apply'],
   TR: ['turkiye-scholarships-how-to-apply'],
 };

@@ -3,13 +3,13 @@ import type { Article } from '@/lib/blog/types';
 export const stipendiumHungaricumApply: Article = {
   slug: 'stipendium-hungaricum-how-to-apply',
   published: '2026-10-27',
-  updated: '2026-10-27',
+  updated: '2026-11-26',
   ru: {
     title: 'Stipendium Hungaricum: как подать заявку на стипендию Венгрии',
     seoTitle: 'Stipendium Hungaricum: как получить стипендию Венгрии',
     description: 'Как получить Stipendium Hungaricum: шаги подачи, срок (в наборе 2026/2027 — 15 января), номинация и экзамены. По официальным страницам программы.',
     blocks: [
-      { t: 'p', text: 'Stipendium Hungaricum — государственная стипендия Венгрии для иностранных студентов. Она устроена иначе, чем многие другие программы: заявку подают не только на сайте программы, но и через ответственный орган вашей страны. Ниже порядок подачи и сроки по официальным страницам программы (проверено 26 октября 2026 года). Даты в статье относятся к набору 2026/2027, а даты следующего набора смотрите в объявлении на сайте программы.' },
+      { t: 'p', text: 'Stipendium Hungaricum — государственная стипендия Венгрии для иностранных студентов. Она устроена иначе, чем многие другие программы: заявку подают не только на сайте программы, но и через ответственный орган вашей страны. Ниже порядок подачи и сроки по официальным страницам программы (проверено 26 октября 2026 года). Даты в статье относятся к набору 2026/2027, а даты следующего набора смотрите в объявлении на сайте программы. В нашей базе 4 венгерских вуза и 89 программ на английском (26 бакалаврских и 63 магистерских). Стипендиат за обучение не платит, а платному студенту не из ЕС год в них обычно стоит около 7 000 евро: таблица ниже.' },
       { t: 'h2', id: 'what', text: 'Что это за программа' },
       {
         t: 'ul',
@@ -55,6 +55,8 @@ export const stipendiumHungaricumApply: Article = {
           'Студенты очных бакалавриата и магистратуры проходят два семестра обязательного венгерского как иностранного, бесплатно.',
         ],
       },
+      { t: 'h2', id: 'numbers', text: 'Венгерские вузы в нашей базе' },
+      { t: 'facts', table: 'hu' },
       { t: 'h2', id: 'plan', text: 'Как планировать' },
       {
         t: 'ol',
@@ -76,7 +78,7 @@ export const stipendiumHungaricumApply: Article = {
     seoTitle: 'Stipendium Hungaricum: how to apply, step by step',
     description: 'How to apply for Stipendium Hungaricum: the steps, the deadline (15 January in the 2026/2027 round), nomination and entrance exams, from the official pages.',
     blocks: [
-      { t: 'p', text: 'Stipendium Hungaricum is the Hungarian government scholarship for international students. It works differently from many other programmes: you do not only apply on the programme website, but also to the responsible authority of your own country. Below are the steps and the dates from the official pages of the programme (checked on 26 October 2026). The dates in this article belong to the 2026/2027 call; check the announcement on the programme site for the next one.' },
+      { t: 'p', text: 'Stipendium Hungaricum is the Hungarian government scholarship for international students. It works differently from many other programmes: you do not only apply on the programme website, but also to the responsible authority of your own country. Below are the steps and the dates from the official pages of the programme (checked on 26 October 2026). The dates in this article belong to the 2026/2027 call; check the announcement on the programme site for the next one. Our database holds 4 Hungarian institutions and 89 programmes in English (26 bachelor\'s and 63 master\'s). A scholarship holder pays no tuition, while a fee-paying student from outside the EU usually pays about EUR 7,000 a year there: see the table below.' },
       { t: 'h2', id: 'what', text: 'What this programme is' },
       {
         t: 'ul',
@@ -122,6 +124,8 @@ export const stipendiumHungaricumApply: Article = {
           'Full-time bachelor\'s and master\'s students take two semesters of compulsory Hungarian as a foreign language, free of charge.',
         ],
       },
+      { t: 'h2', id: 'numbers', text: 'Hungarian universities in our database' },
+      { t: 'facts', table: 'hu' },
       { t: 'h2', id: 'plan', text: 'How to plan' },
       {
         t: 'ol',

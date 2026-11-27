@@ -74,6 +74,8 @@ export const azMore: Translations = {
           "Əyani bakalavr və magistr tələbələri xarici dil kimi məcburi macar dilinin iki semestrini pulsuz keçir."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Bazamızdakı Macarıstan universitetləri" },
+      { t: 'facts', table: 'hu' },
       {
         "t": "h2",
         "id": "plan",
@@ -461,6 +463,8 @@ export const azMore: Translations = {
           "Əlavə tələblər (dil, qiymətlər, motivasiya məktubu, tövsiyələr) proqramdan asılı olaraq fərqlənir və onun saytındadır."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Bazamızdakı Erasmus Mundus proqramları" },
+      { t: 'facts', table: 'erasmus-mundus' },
       {
         "t": "h2",
         "id": "plan",

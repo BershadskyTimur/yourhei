@@ -74,6 +74,8 @@ export const plMore: Translations = {
           "Studenci studiów stacjonarnych licencjackich i magisterskich odbywają dwa semestry obowiązkowego węgierskiego jako obcego, bezpłatnie."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Węgierskie uczelnie w naszej bazie" },
+      { t: 'facts', table: 'hu' },
       {
         "t": "h2",
         "id": "plan",
@@ -461,6 +463,8 @@ export const plMore: Translations = {
           "Dodatkowe wymagania (język, oceny, list motywacyjny, referencje) różnią się w zależności od programu i są na jego stronie."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Programy Erasmus Mundus w naszej bazie" },
+      { t: 'facts', table: 'erasmus-mundus' },
       {
         "t": "h2",
         "id": "plan",

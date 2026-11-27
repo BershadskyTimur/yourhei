@@ -74,6 +74,8 @@ export const esMore: Translations = {
           "Los estudiantes de grado y máster a tiempo completo cursan dos semestres de húngaro obligatorio como lengua extranjera, gratis."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Universidades húngaras en nuestra base de datos" },
+      { t: 'facts', table: 'hu' },
       {
         "t": "h2",
         "id": "plan",
@@ -461,6 +463,8 @@ export const esMore: Translations = {
           "Los requisitos adicionales (idioma, notas, carta de motivación, referencias) varían según el programa y están en su sitio web."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "Programas Erasmus Mundus en nuestra base de datos" },
+      { t: 'facts', table: 'erasmus-mundus' },
       {
         "t": "h2",
         "id": "plan",

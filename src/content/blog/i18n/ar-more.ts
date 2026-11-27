@@ -74,6 +74,8 @@ export const arMore: Translations = {
           "يدرس طلاب البكالوريوس والماجستير بدوام كامل فصلين من اللغة المجرية الإلزامية كلغة أجنبية، مجانًا."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "الجامعات المجرية في قاعدة بياناتنا" },
+      { t: 'facts', table: 'hu' },
       {
         "t": "h2",
         "id": "plan",
@@ -461,6 +463,8 @@ export const arMore: Translations = {
           "تختلف المتطلبات الإضافية (اللغة والدرجات وخطاب الدافع والمراجع) باختلاف البرنامج وهي على موقعه."
         ]
       },
+      { t: 'h2', id: 'numbers', text: "برامج Erasmus Mundus في قاعدة بياناتنا" },
+      { t: 'facts', table: 'erasmus-mundus' },
       {
         "t": "h2",
         "id": "plan",

@@ -1403,7 +1403,18 @@
     "countryGuideLink": "{country}: visado, trabajo y coste de vida",
     "countryStudyLink": "{country}: programas y universidades",
     "deadlinesTitle": "Próximos plazos de solicitud",
-    "institutionsTitle": "Instituciones en {place} en YourHEI"
+    "institutionsTitle": "Instituciones en {place} en YourHEI",
+    "factsInstitution": "Universidad",
+    "factsProgramme": "Programa",
+    "factsCountry": "País",
+    "facts_programmes": "Programas en inglés",
+    "facts_bachelor": "Grado",
+    "facts_master": "Máster",
+    "facts_tuition": "Un año para estudiantes de fuera de la UE (típico)",
+    "facts_deadline": "Plazo más cercano",
+    "factsNoData": "sin datos",
+    "factsNote": "Base de datos de YourHEI, {date}; el precio es la matrícula anual típica (mediana) para estudiantes de fuera de la UE en los programas de la universidad con precio; el plazo es el más cercano de al menos un programa. Compruebe ambos en la página del programa antes de solicitar.",
+    "factsNoteProgrammes": "Base de datos de YourHEI, {date}: los programas cuyo nombre oficial indica Erasmus Mundus. El catálogo completo está en la página oficial de Erasmus+."
   },
   "Deadlines": {
     "title": "Plazos de solicitud",
