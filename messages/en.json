@@ -252,7 +252,7 @@
       "errors": "Fees and deadlines change every year, so always check the university’s official website before you apply. If you find an error, click “Report an error on this page” on the institution’s page or write to <mail>{email}</mail>. We fix confirmed errors.",
       "errorsCabinet": "Institutions can update their own data in the institution account; such data is marked “Entered by the institution”.",
       "moneyTitle": "How the site makes money",
-      "money": "The site is free for applicants and will stay free. Right now the site earns nothing. Ads may appear later: they will always be marked as ads. A place in the matches cannot be bought: matches are built only from your answers and the programme data.",
+      "money": "The site is free for applicants and will stay free. The plan is to pay for it with advertising: the pages already have reserved ad spaces (at the sides of the page and between sections). No ads are connected yet, so the site earns nothing right now. When ads appear, they will always be labelled “Advertisement”. Ad spaces never change the order of institutions in the matches and lists, nor their prices, deadlines or other data: a place cannot be bought, and matches are built only from your answers and the programme data.",
       "contactTitle": "Contact",
       "contactEmail": "Email: <mail>{email}</mail>",
       "contactPage": "Contact page",

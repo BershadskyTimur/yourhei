@@ -22,7 +22,7 @@ const query = `SELECT ?u ?method ?pos ?y ?part WHERE {
 }`;
 
 const res = await fetch(`https://query.wikidata.org/sparql?query=${encodeURIComponent(query)}`, {
-  headers: { Accept: 'application/sparql-results+json', 'User-Agent': 'YourHEI-dev/0.1 (student project; yourheisupp@gmail.com)' },
+  headers: { Accept: 'application/sparql-results+json', 'User-Agent': `YourHEI-dev/0.1 (https://www.yourhei.com; ${process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'support@yourhei.com'})` },
   signal: AbortSignal.timeout(170_000),
 });
 if (!res.ok) throw new Error(`Wikidata answered ${res.status}`);
