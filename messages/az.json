@@ -1354,6 +1354,12 @@
   "Seo": {
     "institutionTitleFee": "{name}: təhsil haqqı {year} və qəbul",
     "institutionTitleFeeShort": "{name}: haqq {year}",
+    "institutionTitleFeeDeadlines": "{name}: təhsil haqqı {price}/il və son tarixlər",
+    "institutionTitleFeePrice": "{name}: təhsil haqqı {price}/il",
+    "institutionTitleFeePriceShort": "{name}: haqq {price}/il",
+    "institutionTitleDeadlines": "{name}: qəbul və son tarixlər",
+    "institutionTitleFree": "{name}: pulsuz təhsil və qəbul",
+    "priceFrom": "{price}-dən",
     "institutionTitleProgrammes": "{name}, {place}: proqramlar və qəbul",
     "institutionTitleProgrammesShort": "{name}: proqramlar və qəbul",
     "institutionTitleProgrammesShortest": "{name}: proqramlar",

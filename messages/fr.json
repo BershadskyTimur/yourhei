@@ -1354,6 +1354,12 @@
   "Seo": {
     "institutionTitleFee": "{name} : frais de scolarité {year} et admission",
     "institutionTitleFeeShort": "{name} : frais {year}",
+    "institutionTitleFeeDeadlines": "{name} : frais de scolarité {price}/an et dates limites",
+    "institutionTitleFeePrice": "{name} : frais de scolarité {price}/an",
+    "institutionTitleFeePriceShort": "{name} : frais {price}/an",
+    "institutionTitleDeadlines": "{name} : admission et dates limites",
+    "institutionTitleFree": "{name} : études gratuites et admission",
+    "priceFrom": "dès {price}",
     "institutionTitleProgrammes": "{name}, {place} : programmes et admission",
     "institutionTitleProgrammesShort": "{name} : programmes et admission",
     "institutionTitleProgrammesShortest": "{name} : programmes",

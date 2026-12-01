@@ -1354,6 +1354,12 @@
   "Seo": {
     "institutionTitleFee": "{name}՝ ուսման վարձ {year} և ընդունելություն",
     "institutionTitleFeeShort": "{name}՝ վարձ {year}",
+    "institutionTitleFeeDeadlines": "{name}՝ ուսման վարձ {price}/տարի և վերջնաժամկետներ",
+    "institutionTitleFeePrice": "{name}՝ ուսման վարձ {price}/տարի",
+    "institutionTitleFeePriceShort": "{name}՝ վարձ {price}/տարի",
+    "institutionTitleDeadlines": "{name}՝ ընդունելություն և վերջնաժամկետներ",
+    "institutionTitleFree": "{name}՝ անվճար ուսուցում և ընդունելություն",
+    "priceFrom": "սկսած {price}-ից",
     "institutionTitleProgrammes": "{name}, {place}՝ ծրագրեր և ընդունելություն",
     "institutionTitleProgrammesShort": "{name}՝ ծրագրեր և ընդունելություն",
     "institutionTitleProgrammesShortest": "{name}՝ ծրագրեր",

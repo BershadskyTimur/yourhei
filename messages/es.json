@@ -1354,6 +1354,12 @@
   "Seo": {
     "institutionTitleFee": "{name}: matrícula {year} y admisión",
     "institutionTitleFeeShort": "{name}: precios {year}",
+    "institutionTitleFeeDeadlines": "{name}: matrícula {price}/año y plazos",
+    "institutionTitleFeePrice": "{name}: matrícula {price}/año",
+    "institutionTitleFeePriceShort": "{name}: matrícula {price}/año",
+    "institutionTitleDeadlines": "{name}: admisión y plazos",
+    "institutionTitleFree": "{name}: matrícula gratuita y admisión",
+    "priceFrom": "desde {price}",
     "institutionTitleProgrammes": "{name}, {place}: programas y admisión",
     "institutionTitleProgrammesShort": "{name}: programas y admisión",
     "institutionTitleProgrammesShortest": "{name}: programas",

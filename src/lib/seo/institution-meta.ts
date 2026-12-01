@@ -23,23 +23,50 @@ export interface TitleInput {
   fee: boolean;
   /** the short academic year of the prices ("2025/26"); null when the programmes do not say it */
   year: string | null;
+  /** the country as the page writes it ("США"): the first titles are "{name} ({country}): …"; left out when empty or missing */
+  country?: string;
+  /** the yearly price for the title ("61 676 $", "от 29 480 AUD"); only given when `fee` is true. Without it the titles carry the year only */
+  price?: string | null;
+  /** an upcoming application date is known (the page shows it): the title may say "дедлайны" */
+  hasDeadline?: boolean;
+  /** every programme is free: the title may say "бесплатное обучение" */
+  free?: boolean;
 }
 
 /**
  * The titles to try, the most complete first; `fitTitle` keeps the first that fits in 60 characters. The name with the original
- * name (people search both) in the full and the short form, then the name alone. With a price: "стоимость обучения {year}", then
- * "стоимость {year}". Without a price: "программы и поступление" with the place, then without it, at last "{name}: программы".
+ * name (people search both) in the full and the short form, then the name alone. With a price (23.11.2026: people search
+ * "<institution> стоимость", and a figure and a date in the title are what they compare): "стоимость {price}/год, дедлайны" when
+ * a date is known, then "стоимость обучения {price}/год", then "стоимость {price}/год", the country first and dropped first when
+ * the title is too long; then the older forms with the year of the prices, "стоимость обучения {year}" and "стоимость {year}".
+ * Without a price: "бесплатное обучение" (everything free), "поступление и дедлайны" (a date is known),
+ * "программы и поступление" with the place, then without it, at last "{name}: программы". A title never promises what the page
+ * does not have (SEO audit of 9 Nov 2026).
  */
 export function institutionTitleCandidates(t: SeoText, input: TitleInput): string[] {
   const full = nameWithOriginal(input.name, input.original);
   const names = full ? [full, input.name] : [input.name];
+  const withCountry = input.country ? `${input.name} (${input.country})` : null;
+  // the name with the country first, then the name with its original, then the name alone
+  const subjects = [...(withCountry ? [withCountry] : []), ...names];
   // a missing year leaves no gap ("стоимость обучения" instead of "стоимость обучения ")
   const text = (key: string, values: Record<string, string>) => t(key, values).replace(/\s+/g, ' ').trim();
   if (input.fee) {
     const year = input.year ?? '';
-    return names.flatMap((name) => [text('institutionTitleFee', { name, year }), text('institutionTitleFeeShort', { name, year })]);
+    const price = input.price ?? '';
+    const rich = price
+      ? [
+          ...(input.hasDeadline ? [...(withCountry ? [text('institutionTitleFeeDeadlines', { name: withCountry, price })] : []), text('institutionTitleFeeDeadlines', { name: input.name, price })] : []),
+          ...subjects.map((name) => text('institutionTitleFeePrice', { name, price })),
+          // for a long name: "стоимость" instead of "стоимость обучения"
+          ...names.map((name) => text('institutionTitleFeePriceShort', { name, price })),
+        ]
+      : [];
+    return [...rich, ...names.flatMap((name) => [text('institutionTitleFee', { name, year }), text('institutionTitleFeeShort', { name, year })])];
   }
+  const own = input.free ? 'institutionTitleFree' : input.hasDeadline ? 'institutionTitleDeadlines' : null;
   return [
+    ...(own ? subjects.map((name) => text(own, { name })) : []),
     ...names.flatMap((name) => [...(input.place ? [text('institutionTitleProgrammes', { name, place: input.place })] : []), text('institutionTitleProgrammesShort', { name })]),
     text('institutionTitleProgrammesShortest', { name: input.name }),
   ];

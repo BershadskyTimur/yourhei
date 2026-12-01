@@ -1354,6 +1354,12 @@
   "Seo": {
     "institutionTitleFee": "{name}: Tuition Fees {year} & Admission",
     "institutionTitleFeeShort": "{name}: Fees {year}",
+    "institutionTitleFeeDeadlines": "{name}: Tuition {price}/Year & Deadlines",
+    "institutionTitleFeePrice": "{name}: Tuition Fees {price}/Year",
+    "institutionTitleFeePriceShort": "{name}: Fees {price}/Year",
+    "institutionTitleDeadlines": "{name}: Admission & Deadlines",
+    "institutionTitleFree": "{name}: Free Tuition & Admission",
+    "priceFrom": "from {price}",
     "institutionTitleProgrammes": "{name}, {place}: Programmes & How to Apply",
     "institutionTitleProgrammesShort": "{name}: Programmes & How to Apply",
     "institutionTitleProgrammesShortest": "{name}: Programmes",

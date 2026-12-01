@@ -13,16 +13,27 @@ interface Item {
   academicYear?: string | null;
 }
 
+/** An amount in the way the language of the page writes money ("8 000 €", "€8,000"). */
+function formatMoney(locale: string, amount: number, currency: string): string {
+  try {
+    return new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
+  } catch {
+    return `${amount} ${currency}`;
+  }
+}
+
 /** "€8,000 – €12,000", or "€8,000" when both ends are equal, written the way the language of the page writes money. */
 export function formatTuitionRange(locale: string, r: TuitionRange): string {
-  const money = (n: number) => {
-    try {
-      return new Intl.NumberFormat(locale, { style: 'currency', currency: r.currency, maximumFractionDigits: 0 }).format(n);
-    } catch {
-      return `${n} ${r.currency}`;
-    }
-  };
-  return r.min === r.max ? money(r.min) : `${money(r.min)} – ${money(r.max)}`;
+  return r.min === r.max ? formatMoney(locale, r.min, r.currency) : `${formatMoney(locale, r.min, r.currency)} – ${formatMoney(locale, r.max, r.currency)}`;
+}
+
+/**
+ * The yearly price for a page title, short: the one price when both ends are equal, else the lowest with `from` ("from {price}":
+ * the text of the language, given by the page), so that the title never claims a price the page does not show.
+ */
+export function formatTuitionForTitle(locale: string, r: TuitionRange, from: (price: string) => string): string {
+  const low = formatMoney(locale, r.min, r.currency);
+  return r.min === r.max ? low : from(low);
 }
 
 /**

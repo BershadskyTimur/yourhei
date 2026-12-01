@@ -1354,6 +1354,12 @@
   "Seo": {
     "institutionTitleFee": "{name}: სწავლის საფასური {year}",
     "institutionTitleFeeShort": "{name}: საფასური {year}",
+    "institutionTitleFeeDeadlines": "{name}: სწავლის საფასური {price}/წელი, ვადები",
+    "institutionTitleFeePrice": "{name}: სწავლის საფასური {price}/წელი",
+    "institutionTitleFeePriceShort": "{name}: საფასური {price}/წელი",
+    "institutionTitleDeadlines": "{name}: მიღება და ვადები",
+    "institutionTitleFree": "{name}: უფასო სწავლა და მიღება",
+    "priceFrom": "{price}-დან",
     "institutionTitleProgrammes": "{name}, {place}: პროგრამები და მიღება",
     "institutionTitleProgrammesShort": "{name}: პროგრამები და მიღება",
     "institutionTitleProgrammesShortest": "{name}: პროგრამები",
