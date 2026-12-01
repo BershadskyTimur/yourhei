@@ -9,13 +9,14 @@ import { routing } from '@/i18n/routing';
 
 type Namespace = 'Login' | 'Register' | 'Forgot' | 'Reset' | 'Survey' | 'Matches' | 'Favorites' | 'Compare' | 'Profile';
 
-export async function privatePageMetadata(params: Promise<{ locale: string }>, namespace: Namespace, path: string): Promise<Metadata> {
+/** ollow: false for the sign-in page: its addresses /login?next=<page> were 243 duplicates in Search Console (01.12.2026). */
+export async function privatePageMetadata(params: Promise<{ locale: string }>, namespace: Namespace, path: string, follow = true): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace });
   return {
     title: `${t('title')} — YourHEI`,
     alternates: { canonical: `/${locale}${path}` },
-    robots: { index: false, follow: true },
+    robots: { index: false, follow },
   };
 }

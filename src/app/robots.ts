@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITEMAP_CHUNK } from '@/lib/institutions/sitemap';
-import { getSitemapPoints } from '@/lib/institutions/summaries';
+import { SITEMAP_IDS } from '@/lib/institutions/sitemap';
 import { siteUrl } from '@/lib/site-url';
 
 export const revalidate = 86400;
@@ -31,13 +30,12 @@ const GREEDY_BOTS = [
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const base = siteUrl();
-  const items = await getSitemapPoints();
-  const files = Math.max(1, Math.ceil(items.length / SITEMAP_CHUNK));
   return {
     rules: [
       { userAgent: GREEDY_BOTS, disallow: '/' },
       { userAgent: '*', allow: '/', disallow: PRIVATE },
     ],
-    sitemap: Array.from({ length: files }, (_, i) => `${base}/sitemap/${i}.xml`),
+    // the three sitemaps of src/app/sitemap.ts (editorial and hubs, Russian institutions, English institutions)
+    sitemap: Object.values(SITEMAP_IDS).map((i) => `${base}/sitemap/${i}.xml`),
   };
 }

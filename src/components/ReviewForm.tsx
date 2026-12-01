@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { inputClass, primaryButton } from '@/components/forms/ui';
-import { Link, usePathname } from '@/i18n/navigation';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import { getSupabaseBrowser } from '@/lib/supabase/client';
 
 const RELATIONS = ['student', 'graduate', 'applicant'] as const;
@@ -18,6 +18,7 @@ export function ReviewForm({ institutionId }: { institutionId: string | null }) 
   const t = useTranslations('Reviews');
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
   const [state, setState] = useState<State>({ kind: 'loading' });
   const [rating, setRating] = useState(0);
   const [relation, setRelation] = useState<(typeof RELATIONS)[number]>('student');
@@ -47,7 +48,8 @@ export function ReviewForm({ institutionId }: { institutionId: string | null }) 
   if (state.kind === 'guest') {
     return (
       <p className="mt-4 text-sm">
-        <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="font-semibold text-accent-text underline underline-offset-4">{t('loginToWrite')}</Link>
+        {/* a button, not a link: addresses /login?next=<page> must not be found by crawlers (243 duplicates in Search Console, 01.12.2026) */}
+        <button type="button" onClick={() => router.push(`/login?next=${encodeURIComponent(pathname)}`)} className="font-semibold text-accent-text underline underline-offset-4">{t('loginToWrite')}</button>
       </p>
     );
   }

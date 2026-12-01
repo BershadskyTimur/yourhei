@@ -3,7 +3,6 @@ import { X_DEFAULT_LOCALE } from '@/config/seo';
 import { routing } from '@/i18n/routing';
 import { indexedLocalesOf } from '@/lib/seo/metadata';
 import { articleLocales } from '@/lib/blog/posts';
-import { SITEMAP_CHUNK } from '@/lib/institutions/sitemap';
 import { getSitemapPoints } from '@/lib/institutions/summaries';
 import { GUIDES } from '@/lib/countries-guide/guides';
 import { COMBOS, fieldSlug, studyCountries } from '@/lib/study/combos';
@@ -11,24 +10,38 @@ import { countriesWithDeadlines, monthsOfCountry } from '@/lib/deadlines/deadlin
 import { publishedArticles } from '@/lib/blog/posts';
 import { siteUrl } from '@/lib/site-url';
 import { AUTHOR_PATH } from '@/lib/about/author';
-import { listCountries, pagesOf } from '@/lib/institutions/country-list';
+import { listCountries } from '@/lib/institutions/country-list';
 import { isListedOutOfIndex } from '@/lib/seo/institution-index';
+import { isIndexedStudyField } from '@/lib/seo/low-value-institutions';
+import { SITEMAP_IDS } from '@/lib/institutions/sitemap';
 
 export const revalidate = 86400;
 
-// A sitemap file may hold at most 50 000 addresses (and about 50 MB). Every institution has one address per
-// indexed language (see config/seo.ts), so the institutions are split into files of SITEMAP_CHUNK institutions (/sitemap/0.xml, /sitemap/1.xml ...).
-// Only institutions that have programmes are listed (see lib/institutions/sitemap.ts).
+// Three sitemaps (decision of 01.12.2026), so that Search Console shows how much of each kind of page is indexed:
+//   /sitemap/0.xml  editorial pages and hubs (home, about, methodology, author, articles, country guides, deadlines, scholarships,
+//                   the first page of each country's list, the study pages that are offered),
+//   /sitemap/1.xml  the Russian pages of the institutions offered to search engines,
+//   /sitemap/2.xml  the English ones.
+// Pages with "noindex" are never listed: thin, school and low-value institutions (institution-index.ts), pages 2, 3 … of the
+// lists, and study pages of a field with too few indexed institutions. No institution gets a <lastmod>: the database dates are
+// those of the data load, not of a change a visitor would see.
 const STATIC_PAGES = ['', '/catalog', '/scholarships', '/countries', '/for-institutions', '/methodology', '/about', AUTHOR_PATH, '/contact', '/privacy', '/terms'];
 
-/** The lists "institutions of a country": /institutions/<country>, then /institutions/<country>/p/2 … */
-function listPages(items: { slug: string; country: string }[]): string[] {
-  return listCountries(items).flatMap((c) => Array.from({ length: pagesOf(c.count) }, (_, i) => `/institutions/${c.country.toLowerCase()}${i > 0 ? `/p/${i + 1}` : ''}`));
+export async function generateSitemaps() {
+  return Object.values(SITEMAP_IDS).map((id) => ({ id }));
 }
 
-export async function generateSitemaps() {
-  const items = await getSitemapPoints();
-  return Array.from({ length: Math.max(1, Math.ceil(items.length / SITEMAP_CHUNK)) }, (_, id) => ({ id }));
+type Entry = { path: string; lastModified?: string; only?: readonly string[] };
+
+/** The editorial pages and hubs, in every language they are offered in. */
+function editorialPages(items: { slug: string; country: string }[]): Entry[] {
+  const lists = listCountries(items).map((c) => `/institutions/${c.country.toLowerCase()}`);
+  const deadlines = countriesWithDeadlines().flatMap((c) => [`/deadlines/${c.country.toLowerCase()}`, ...monthsOfCountry(c.country).map((m) => `/deadlines/${c.country.toLowerCase()}/${m.month}`)]);
+  const study = [...studyCountries().map((c) => `/study/${c.toLowerCase()}`), ...COMBOS.filter((c) => isIndexedStudyField(c.country, c.code)).map((c) => `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`)];
+  return [
+    ...[...STATIC_PAGES, '/blog', '/deadlines', '/checklist', '/institutions', ...lists, ...deadlines, ...GUIDES.map((g) => `/countries/${g.country.toLowerCase()}`), ...study].map((path) => ({ path })),
+    ...publishedArticles().map((a) => ({ path: `/blog/${a.slug}`, lastModified: a.updated, only: articleLocales(a, routing.locales) })),
+  ];
 }
 
 /** Every page in the languages offered to search engines, with links between the language versions (hreflang). */
@@ -37,20 +50,11 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
   const base = siteUrl();
   const alternates = (locales: readonly string[], path: string) => ({ languages: { ...Object.fromEntries(locales.map((l) => [l, `${base}/${l}${path}`])), 'x-default': `${base}/${X_DEFAULT_LOCALE}${path}` } });
   const items = await getSitemapPoints();
-  const slice = items.slice(id * SITEMAP_CHUNK, (id + 1) * SITEMAP_CHUNK);
-  const pages: { path: string; lastModified?: string; only?: readonly string[] }[] = [
-    ...(id === 0
-      ? [
-          ...[...STATIC_PAGES, '/blog', '/deadlines', '/checklist', '/institutions', ...listPages(items), ...countriesWithDeadlines().flatMap((c) => [`/deadlines/${c.country.toLowerCase()}`, ...monthsOfCountry(c.country).map((m) => `/deadlines/${c.country.toLowerCase()}/${m.month}`)]), ...GUIDES.map((g) => `/countries/${g.country.toLowerCase()}`), ...studyCountries().map((c) => `/study/${c.toLowerCase()}`), ...COMBOS.map((c) => `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`)].map((path) => ({ path })),
-          ...publishedArticles().map((a) => ({ path: `/blog/${a.slug}`, lastModified: a.updated, only: articleLocales(a, routing.locales) })),
-        ]
-      : []),
-    // thin pages and pages of schools for children carry noindex: the sitemap lists only the pages offered to search engines
-    ...slice.filter((i) => !isListedOutOfIndex(i.country, i.slug)).map((i) => ({ path: `/institutions/${i.country.toLowerCase()}/${i.slug}` })),
-  ];
-  // every page in each language it is offered in (institution pages: ru/en only; an article: only where it is translated)
+  const pages: Entry[] = id === SITEMAP_IDS.editorial ? editorialPages(items) : items.filter((i) => !isListedOutOfIndex(i.country, i.slug)).map((i) => ({ path: `/institutions/${i.country.toLowerCase()}/${i.slug}` }));
+  // the institution sitemaps hold one language each; the hreflang links still name both versions
+  const language = id === SITEMAP_IDS.ru ? 'ru' : id === SITEMAP_IDS.en ? 'en' : null;
   return pages.flatMap(({ path, lastModified, only }) => {
     const locales = indexedLocalesOf(path, only);
-    return locales.map((l) => ({ url: `${base}/${l}${path}`, alternates: alternates(locales, path), ...(lastModified ? { lastModified } : {}) }));
+    return locales.filter((l) => language === null || l === language).map((l) => ({ url: `${base}/${l}${path}`, alternates: alternates(locales, path), ...(lastModified ? { lastModified } : {}) }));
   });
 }

@@ -111,6 +111,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       freeCount: info.freeCount,
       deadlines: info.deadlines,
       ranked: isRanked(country, slug),
+      country: institution.country,
+      slug: institution.slug,
+      nameEn: institution.names.en,
     }),
   });
 }

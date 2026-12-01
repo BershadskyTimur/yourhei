@@ -30,6 +30,8 @@ export async function listMetadata(locale: string, country: string, page: number
     path: listPath(cc, page),
     title: page > 1 ? fitTitle([t('pageTitle', { title: full, page }), t('pageTitle', { title: short, page })]) : fitTitle([full, short]),
     description: trimDescription(t('countryIntro', { count: list.total, place })),
+    // pages 2, 3 … are for crawling the links, not for the results: "noindex, follow" and not in the sitemap (decision of 01.12.2026)
+    noindex: page > 1,
   });
 }
 

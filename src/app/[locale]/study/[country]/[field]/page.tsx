@@ -14,6 +14,7 @@ import { pickLocalized } from '@/lib/institutions/localized';
 import { formatTuitionRange } from '@/lib/seo/tuition-range';
 import { codeOfSlug, comboOf, fieldSlug, type StudyCombo } from '@/lib/study/combos';
 import { getStudyInstitutions } from '@/lib/study/get';
+import { isIndexedStudyField } from '@/lib/seo/low-value-institutions';
 import { iscedEntry, labelFor } from '@/lib/survey/references';
 
 // Rebuilt once a day; no page is built in advance (each one is built on the first visit and cached).
@@ -55,6 +56,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     // a long field name drops "N programmes, fees and deadlines" rather than being cut by the search engine
     title: fitTitle([t('seoTitle', { field: label, country: name, place: placeIn(locale, r.cc, name), programmes: r.combo.programmes }), t('pageTitle', { field: label, country: name, place: placeIn(locale, r.cc, name) })]),
     description: trimDescription(intro(t, locale, label, placeIn(locale, r.cc, name), r.combo)),
+    // only a field with enough indexed institutions is offered (decision of 01.12.2026: thin field pages were 19% of the pages Google
+    // crawled and left out); the rest stay open to visitors with "noindex, follow" and are not in the sitemap
+    noindex: !isIndexedStudyField(r.cc, r.code),
   });
 }
 
