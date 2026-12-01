@@ -49,6 +49,19 @@ export function tuitionRange(programs: readonly Item[]): TuitionRange | null {
 }
 
 /**
+ * The typical yearly price of an institution for a student from abroad: the median of its programmes' yearly prices (one line per
+ * programme, the currency most programmes use), rounded. The same rule as the country benchmarks (migration 0045), so the two can be
+ * compared. Null when nothing is known.
+ */
+export function typicalYearly(programs: readonly Item[]): { amount: number; currency: string } | null {
+  const best = pricedLines(programs);
+  if (!best) return null;
+  const v = best.lines.map((l) => l.yearly).sort((a, b) => a - b);
+  const mid = Math.floor(v.length / 2);
+  return { amount: Math.round(v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2), currency: best.currency };
+}
+
+/**
  * The academic year the prices of `tuitionRange` are for, written short ("2025/26", "2026"): the year most of the priced
  * programmes give. Null when no price is known or no priced programme says its year. Shown next to the price so that a visitor
  * (and the search result) sees which year the figure belongs to.

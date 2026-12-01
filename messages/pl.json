@@ -227,6 +227,23 @@
     "moreArticles": "Artykuły o tym kraju",
     "similarTitle": "Podobne uczelnie: {place}"
   },
+  "InstitutionCost": {
+    "benchTitle": "Cena na tle innych uczelni w kraju",
+    "benchAbove": "Typowe czesne wynosi tu {price} rocznie, czyli {ratio, number} razy więcej niż mediana uczelni w kraju w bazie YourHEI ({median}).",
+    "benchBelow": "Typowe czesne wynosi tu {price} rocznie, czyli {ratio, number} razy mniej niż mediana uczelni w kraju w bazie YourHEI ({median}).",
+    "benchSame": "Typowe czesne wynosi tu {price} rocznie, blisko mediany uczelni w kraju w bazie YourHEI ({median}).",
+    "bandTop10": "W 10% najdroższych uczelni w kraju.",
+    "bandTop25": "W najdroższej ćwiartce uczelni w kraju.",
+    "bandMiddle": "W środkowej połowie cen w kraju.",
+    "bandLow25": "W najtańszej ćwiartce uczelni w kraju.",
+    "bandLow10": "W 10% najtańszych uczelni w kraju.",
+    "benchNote": "Obliczone na podstawie {count, number} uczelni w kraju ze znaną ceną dla studentów zagranicznych: dla każdej mediana rocznych cen jej programów.",
+    "budgetTitle": "Orientacyjny budżet na rok",
+    "budgetTuition": "Czesne (typowa cena)",
+    "budgetLiving": "Utrzymanie: minimum do wizy studenckiej ({year})",
+    "budgetTotal": "Razem rocznie",
+    "budgetFree": "Czesne"
+  },
   "Pages": {
     "about": {
       "title": "O projekcie",

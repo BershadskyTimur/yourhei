@@ -227,6 +227,23 @@
     "moreArticles": "Artículos sobre este país",
     "similarTitle": "Instituciones similares en {place}"
   },
+  "InstitutionCost": {
+    "benchTitle": "Precio comparado con otras instituciones del país",
+    "benchAbove": "La matrícula típica aquí es de {price} al año: {ratio, number} veces la mediana de las instituciones del país en YourHEI ({median}).",
+    "benchBelow": "La matrícula típica aquí es de {price} al año: {ratio, number} veces menos que la mediana de las instituciones del país en YourHEI ({median}).",
+    "benchSame": "La matrícula típica aquí es de {price} al año, cerca de la mediana de las instituciones del país en YourHEI ({median}).",
+    "bandTop10": "Entre el 10 % de instituciones más caras del país.",
+    "bandTop25": "Entre la cuarta parte de instituciones más caras del país.",
+    "bandMiddle": "En la mitad central de precios del país.",
+    "bandLow25": "Entre la cuarta parte de instituciones más asequibles del país.",
+    "bandLow10": "Entre el 10 % de instituciones más asequibles del país.",
+    "benchNote": "Calculado con {count, number} instituciones del país con precio conocido para estudiantes internacionales: de cada una, la mediana del precio anual de sus programas.",
+    "budgetTitle": "Presupuesto orientativo para un año",
+    "budgetTuition": "Matrícula (precio típico)",
+    "budgetLiving": "Manutención: mínimo para el visado de estudiante ({year})",
+    "budgetTotal": "Total al año",
+    "budgetFree": "Matrícula"
+  },
   "Pages": {
     "about": {
       "title": "Acerca del proyecto",

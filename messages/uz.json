@@ -227,6 +227,23 @@
     "moreArticles": "Mamlakat haqida maqolalar",
     "similarTitle": "O'xshash ta'lim muassasalari: {place}"
   },
+  "InstitutionCost": {
+    "benchTitle": "Mamlakatdagi boshqa oliygohlarga nisbatan narx",
+    "benchAbove": "Bu yerda odatiy o‘qish narxi yiliga {price}. Bu YourHEI bazasidagi mamlakat oliygohlari medianasidan ({median}) {ratio, number} baravar yuqori.",
+    "benchBelow": "Bu yerda odatiy o‘qish narxi yiliga {price}. Bu YourHEI bazasidagi mamlakat oliygohlari medianasidan ({median}) {ratio, number} baravar past.",
+    "benchSame": "Bu yerda odatiy o‘qish narxi yiliga {price}, YourHEI bazasidagi mamlakat oliygohlari medianasiga ({median}) yaqin.",
+    "bandTop10": "Mamlakatdagi eng qimmat 10% oliygohlar qatorida.",
+    "bandTop25": "Mamlakatdagi eng qimmat chorak oliygohlar qatorida.",
+    "bandMiddle": "Mamlakat narxlarining o‘rta yarmida.",
+    "bandLow25": "Mamlakatdagi eng arzon chorak oliygohlar qatorida.",
+    "bandLow10": "Mamlakatdagi eng arzon 10% oliygohlar qatorida.",
+    "benchNote": "Xorijiy talabalar uchun narxi ma’lum bo‘lgan {count, number} ta mamlakat oliygohi bo‘yicha hisoblangan: har biri uchun dasturlarining yillik narxlari medianasi olinadi.",
+    "budgetTitle": "1 yillik taxminiy byudjet",
+    "budgetTuition": "O‘qish (odatiy narx)",
+    "budgetLiving": "Yashash: talaba vizasi uchun eng kam summa ({year})",
+    "budgetTotal": "Yiliga jami",
+    "budgetFree": "O‘qish"
+  },
   "Pages": {
     "about": {
       "title": "Loyiha haqida",

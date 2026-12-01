@@ -1,0 +1,15 @@
+{
+ "generated": "2026-12-01",
+ "rule": "Per country, in the currency most of its institutions use: percentiles of the typical yearly price for students from abroad of each published institution with priced programmes (the median of its programmes' yearly prices, one line per programme; typicalYearly in src/lib/seo/tuition-range.ts). Same query as refresh_country_tuition_benchmarks in supabase/migrations/0045_country_tuition_benchmarks.sql; regenerate after loading data.",
+ "items": [
+  { "country": "AU", "currency": "AUD", "institutions": 1523, "p10": 10000, "p25": 12250, "median": 15179, "p75": 25000, "p90": 39375 },
+  { "country": "CZ", "currency": "CZK", "institutions": 9, "p10": 804, "p25": 19900, "median": 58800, "p75": 65000, "p90": 89920 },
+  { "country": "DE", "currency": "EUR", "institutions": 89, "p10": 3660, "p25": 5300, "median": 8000, "p75": 12000, "p90": 17630 },
+  { "country": "FI", "currency": "EUR", "institutions": 29, "p10": 9500, "p25": 10000, "median": 12000, "p75": 12000, "p90": 15000 },
+  { "country": "GE", "currency": "USD", "institutions": 7, "p10": 3500, "p25": 3750, "median": 4000, "p75": 4700, "p90": 5040 },
+  { "country": "NL", "currency": "EUR", "institutions": 15, "p10": 12481, "p25": 17162, "median": 19906, "p75": 22850, "p90": 25340 },
+  { "country": "PR", "currency": "USD", "institutions": 50, "p10": 5354, "p25": 5780, "median": 6655, "p75": 8300, "p90": 9046 },
+  { "country": "SE", "currency": "SEK", "institutions": 31, "p10": 110000, "p25": 135000, "median": 144000, "p75": 157000, "p90": 175000 },
+  { "country": "US", "currency": "USD", "institutions": 3024, "p10": 6799, "p25": 10124, "median": 17736, "p75": 33568, "p90": 47708 }
+ ]
+}

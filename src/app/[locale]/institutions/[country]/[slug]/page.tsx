@@ -25,7 +25,9 @@ import { fitTitle, seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { hasPrices, institutionFacts, levelRows } from '@/lib/seo/institution-faq';
 import { countryLabel, placeIn, seoCity } from '@/lib/seo/place';
 import { getListCountries } from '@/lib/institutions/country-list';
-import { formatTuitionForTitle, formatTuitionRange, tuitionYear } from '@/lib/seo/tuition-range';
+import { formatTuitionForTitle, formatTuitionRange, tuitionYear, typicalYearly } from '@/lib/seo/tuition-range';
+import { compareWithCountry, yearBudget, type PriceBand } from '@/lib/institutions/cost-modules';
+import { ConvertedYearly } from '@/components/ConvertedYearly';
 import { composeDescription, institutionTitleCandidates } from '@/lib/seo/institution-meta';
 import { isIndexableInstitution } from '@/lib/seo/institution-index';
 import { isRanked } from '@/lib/institutions/ranked';
@@ -47,6 +49,7 @@ type Params = Promise<{ locale: string; country: string; slug: string }>;
 
 const LEVEL_ORDER = ['school', 'college', 'foundation', 'bachelor', 'master', 'phd', 'language_course'];
 const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+const BAND_KEYS: Record<PriceBand, 'bandTop10' | 'bandTop25' | 'bandMiddle' | 'bandLow25' | 'bandLow10'> = { top10: 'bandTop10', top25: 'bandTop25', middle: 'bandMiddle', low25: 'bandLow25', low10: 'bandLow10' };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, country, slug } = await params;
@@ -229,6 +232,15 @@ export default async function InstitutionPage({ params }: { params: Params }) {
     .map((a) => ({ slug: a.slug, title: bodyOf(a, locale).title }));
   const similar = await similarInstitutions;
 
+  // Module A (price compared with the country) and Module B (a rough budget for a year): worked out from the programmes already read
+  // and two small files (country benchmarks, visa living money); no database read, nothing shown when a figure is missing.
+  const tCost = await getTranslations('InstitutionCost');
+  const tCatalog = await getTranslations('Catalog');
+  const typical = typicalYearly(institution.programs);
+  const bench = compareWithCountry(institution.country, typical);
+  const budget = yearBudget(institution.country, institution.city.en, typical, typical === null && info.programCount > 0 && info.freeCount === info.programCount);
+  const money = (amount: number, currency: string) => formatTuitionRange(locale, { min: amount, max: amount, currency });
+
   return (
     <ClientMessages namespaces={['Institution', 'Catalog', 'ReportError', 'Reviews', 'Cabinet.claim', 'Register.errors']}>
       <SideAds>
@@ -365,6 +377,51 @@ export default async function InstitutionPage({ params }: { params: Params }) {
                   </tbody>
                 </table>
               </div>
+            </section>
+          )}
+
+          {bench && typical && (
+            <section className="mt-10" aria-labelledby="bench-title">
+              <h2 id="bench-title" className="text-xl font-semibold text-text">{tCost('benchTitle')}</h2>
+              <p className="mt-3">
+                {tCost(bench.direction === 'above' ? 'benchAbove' : bench.direction === 'below' ? 'benchBelow' : 'benchSame', { price: money(typical.amount, typical.currency), median: money(bench.benchmark.median, bench.benchmark.currency), ratio: bench.ratio })}{' '}
+                {tCost(BAND_KEYS[bench.band])}
+              </p>
+              <p className="mt-2 text-sm text-muted">{tCost('benchNote', { count: bench.benchmark.institutions })}</p>
+            </section>
+          )}
+
+          {budget && (
+            <section className="mt-10" aria-labelledby="budget-title">
+              <h2 id="budget-title" className="text-xl font-semibold text-text">{tCost('budgetTitle')}</h2>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[20rem] border-collapse text-sm">
+                  <tbody>
+                    <tr className="align-top">
+                      <th scope="row" className="border-b border-line p-3 text-start font-medium text-muted">{tCost(budget.tuition === 0 ? 'budgetFree' : 'budgetTuition')}</th>
+                      <td className="border-b border-line p-3 text-end tabular-nums">{budget.tuition === 0 ? t('free') : money(budget.tuition, budget.currency)}</td>
+                    </tr>
+                    <tr className="align-top">
+                      <th scope="row" className="border-b border-line p-3 text-start font-medium text-muted">
+                        {tCost('budgetLiving', { year: budget.livingYear })}
+                        {budget.livingCity && <span className="font-normal"> · {budget.livingCity}</span>}
+                      </th>
+                      <td className="border-b border-line p-3 text-end tabular-nums">{money(budget.living, budget.currency)}</td>
+                    </tr>
+                    <tr className="align-top">
+                      <th scope="row" className="p-3 text-start font-semibold text-text">{tCost('budgetTotal')}</th>
+                      <td className="p-3 text-end font-semibold tabular-nums">
+                        {money(budget.total, budget.currency)}
+                        <ConvertedYearly amount={budget.total} currency={budget.currency} />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2 text-sm text-muted">
+                {tCatalog('livingNote')}{' '}
+                <a href={budget.livingUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{t('sourceLine', { source: new URL(budget.livingUrl).hostname.replace(/^www\./, '') })}</a>
+              </p>
             </section>
           )}
 

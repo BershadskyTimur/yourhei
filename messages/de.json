@@ -227,6 +227,23 @@
     "moreArticles": "Artikel über dieses Land",
     "similarTitle": "Ähnliche Hochschulen in {place}"
   },
+  "InstitutionCost": {
+    "benchTitle": "Preis im Vergleich zu anderen Hochschulen des Landes",
+    "benchAbove": "Die typischen Studiengebühren hier betragen {price} pro Jahr, das {ratio, number}-Fache des Medians der Hochschulen des Landes auf YourHEI ({median}).",
+    "benchBelow": "Die typischen Studiengebühren hier betragen {price} pro Jahr, {ratio, number}-mal weniger als der Median der Hochschulen des Landes auf YourHEI ({median}).",
+    "benchSame": "Die typischen Studiengebühren hier betragen {price} pro Jahr, etwa der Median der Hochschulen des Landes auf YourHEI ({median}).",
+    "bandTop10": "Unter den 10 % teuersten Hochschulen des Landes.",
+    "bandTop25": "Im teuersten Viertel der Hochschulen des Landes.",
+    "bandMiddle": "In der mittleren Hälfte der Preise des Landes.",
+    "bandLow25": "Im günstigsten Viertel der Hochschulen des Landes.",
+    "bandLow10": "Unter den 10 % günstigsten Hochschulen des Landes.",
+    "benchNote": "Berechnet aus {count, number} Hochschulen des Landes mit bekanntem Preis für internationale Studierende: je Hochschule der Median der Jahrespreise ihrer Studiengänge.",
+    "budgetTitle": "Ungefähres Budget für ein Jahr",
+    "budgetTuition": "Studiengebühren (typischer Preis)",
+    "budgetLiving": "Lebenshaltung: Mindestbetrag für das Studentenvisum ({year})",
+    "budgetTotal": "Gesamt pro Jahr",
+    "budgetFree": "Studiengebühren"
+  },
   "Pages": {
     "about": {
       "title": "Über das Projekt",

@@ -227,6 +227,23 @@
     "moreArticles": "关于该国的文章",
     "similarTitle": "{place}的类似院校"
   },
+  "InstitutionCost": {
+    "benchTitle": "与该国其他院校的价格比较",
+    "benchAbove": "这里的典型学费为每年 {price}，是 YourHEI 上该国院校中位数（{median}）的 {ratio, number} 倍。",
+    "benchBelow": "这里的典型学费为每年 {price}，比 YourHEI 上该国院校中位数（{median}）低 {ratio, number} 倍。",
+    "benchSame": "这里的典型学费为每年 {price}，接近 YourHEI 上该国院校的中位数（{median}）。",
+    "bandTop10": "属于该国最贵的 10% 院校。",
+    "bandTop25": "属于该国最贵的四分之一院校。",
+    "bandMiddle": "处于该国价格的中间一半。",
+    "bandLow25": "属于该国最实惠的四分之一院校。",
+    "bandLow10": "属于该国最实惠的 10% 院校。",
+    "benchNote": "根据该国 {count, number} 所已知国际学生价格的院校计算：每所院校取其专业年费的中位数。",
+    "budgetTitle": "一年预算估算",
+    "budgetTuition": "学费（典型价格）",
+    "budgetLiving": "生活费：学生签证最低要求（{year}）",
+    "budgetTotal": "每年合计",
+    "budgetFree": "学费"
+  },
   "Pages": {
     "about": {
       "title": "关于项目",

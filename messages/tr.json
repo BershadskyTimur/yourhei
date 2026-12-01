@@ -227,6 +227,23 @@
     "moreArticles": "Bu ülke hakkında yazılar",
     "similarTitle": "Benzer kurumlar: {place}"
   },
+  "InstitutionCost": {
+    "benchTitle": "Ülkedeki diğer kurumlara göre fiyat",
+    "benchAbove": "Buradaki tipik öğrenim ücreti yıllık {price}. Bu, YourHEI’deki ülke kurumlarının medyanının ({median}) {ratio, number} katı.",
+    "benchBelow": "Buradaki tipik öğrenim ücreti yıllık {price}. Bu, YourHEI’deki ülke kurumlarının medyanından ({median}) {ratio, number} kat düşük.",
+    "benchSame": "Buradaki tipik öğrenim ücreti yıllık {price}; YourHEI’deki ülke kurumlarının medyanına ({median}) yakın.",
+    "bandTop10": "Ülkenin en pahalı %10 kurumu arasında.",
+    "bandTop25": "Ülkenin en pahalı dörtte bir kurumu arasında.",
+    "bandMiddle": "Ülke fiyatlarının orta yarısında.",
+    "bandLow25": "Ülkenin en uygun fiyatlı dörtte bir kurumu arasında.",
+    "bandLow10": "Ülkenin en uygun fiyatlı %10 kurumu arasında.",
+    "benchNote": "Uluslararası öğrenciler için fiyatı bilinen {count, number} ülke kurumundan hesaplandı: her biri için programlarının yıllık fiyatlarının medyanı.",
+    "budgetTitle": "Bir yıllık tahmini bütçe",
+    "budgetTuition": "Öğrenim ücreti (tipik fiyat)",
+    "budgetLiving": "Yaşam gideri: öğrenci vizesi için asgari tutar ({year})",
+    "budgetTotal": "Yıllık toplam",
+    "budgetFree": "Öğrenim ücreti"
+  },
   "Pages": {
     "about": {
       "title": "Proje hakkında",

@@ -227,6 +227,23 @@
     "moreArticles": "Articles sur ce pays",
     "similarTitle": "Établissements similaires {place}"
   },
+  "InstitutionCost": {
+    "benchTitle": "Prix comparé aux autres établissements du pays",
+    "benchAbove": "Les frais typiques ici sont de {price} par an, soit {ratio, number} fois la médiane des établissements du pays sur YourHEI ({median}).",
+    "benchBelow": "Les frais typiques ici sont de {price} par an, soit {ratio, number} fois moins que la médiane des établissements du pays sur YourHEI ({median}).",
+    "benchSame": "Les frais typiques ici sont de {price} par an, proches de la médiane des établissements du pays sur YourHEI ({median}).",
+    "bandTop10": "Parmi les 10 % d’établissements les plus chers du pays.",
+    "bandTop25": "Parmi le quart d’établissements les plus chers du pays.",
+    "bandMiddle": "Dans la moitié centrale des prix du pays.",
+    "bandLow25": "Parmi le quart d’établissements les plus abordables du pays.",
+    "bandLow10": "Parmi les 10 % d’établissements les plus abordables du pays.",
+    "benchNote": "Calculé sur {count, number} établissements du pays dont le prix pour les étudiants internationaux est connu : pour chacun, la médiane des prix annuels de ses programmes.",
+    "budgetTitle": "Budget indicatif pour un an",
+    "budgetTuition": "Frais de scolarité (prix typique)",
+    "budgetLiving": "Frais de vie : minimum pour le visa étudiant ({year})",
+    "budgetTotal": "Total par an",
+    "budgetFree": "Frais de scolarité"
+  },
   "Pages": {
     "about": {
       "title": "À propos du projet",

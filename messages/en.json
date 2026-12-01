@@ -227,6 +227,23 @@
     "moreArticles": "Articles about this country",
     "similarTitle": "Similar institutions in {place}"
   },
+  "InstitutionCost": {
+    "benchTitle": "Price compared with other institutions in the country",
+    "benchAbove": "The typical tuition here is {price} a year. That is {ratio, number} times the median of the country’s institutions on YourHEI ({median}).",
+    "benchBelow": "The typical tuition here is {price} a year. That is {ratio, number} times lower than the median of the country’s institutions on YourHEI ({median}).",
+    "benchSame": "The typical tuition here is {price} a year, close to the median of the country’s institutions on YourHEI ({median}).",
+    "bandTop10": "Among the 10% most expensive institutions in the country.",
+    "bandTop25": "Among the most expensive quarter of institutions in the country.",
+    "bandMiddle": "In the middle half of prices in the country.",
+    "bandLow25": "Among the most affordable quarter of institutions in the country.",
+    "bandLow10": "Among the 10% most affordable institutions in the country.",
+    "benchNote": "Based on {count, number} institutions in the country with a known price for international students: for each, the median yearly price of its programmes.",
+    "budgetTitle": "Estimated budget for one year",
+    "budgetTuition": "Tuition (typical price)",
+    "budgetLiving": "Living costs: minimum for a student visa ({year})",
+    "budgetTotal": "Total per year",
+    "budgetFree": "Tuition"
+  },
   "Pages": {
     "about": {
       "title": "About the project",

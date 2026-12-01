@@ -227,6 +227,23 @@
     "moreArticles": "Bu ölkə haqqında məqalələr",
     "similarTitle": "Oxşar təhsil müəssisələri: {place}"
   },
+  "InstitutionCost": {
+    "benchTitle": "Ölkənin digər ali məktəbləri ilə müqayisədə qiymət",
+    "benchAbove": "Burada tipik təhsil haqqı ildə {price} təşkil edir. Bu, YourHEI bazasında ölkə ali məktəblərinin medianından ({median}) {ratio, number} dəfə çoxdur.",
+    "benchBelow": "Burada tipik təhsil haqqı ildə {price} təşkil edir. Bu, YourHEI bazasında ölkə ali məktəblərinin medianından ({median}) {ratio, number} dəfə azdır.",
+    "benchSame": "Burada tipik təhsil haqqı ildə {price} təşkil edir və YourHEI bazasında ölkə ali məktəblərinin medianına ({median}) yaxındır.",
+    "bandTop10": "Ölkənin ən bahalı 10% ali məktəbi sırasındadır.",
+    "bandTop25": "Ölkənin ən bahalı dörddəbir ali məktəbi sırasındadır.",
+    "bandMiddle": "Ölkə qiymətlərinin orta yarısındadır.",
+    "bandLow25": "Ölkənin ən əlçatan dörddəbir ali məktəbi sırasındadır.",
+    "bandLow10": "Ölkənin ən əlçatan 10% ali məktəbi sırasındadır.",
+    "benchNote": "Xarici tələbələr üçün qiyməti məlum olan {count, number} ölkə ali məktəbi üzrə hesablanıb: hər biri üçün proqramlarının illik qiymətlərinin medianı götürülür.",
+    "budgetTitle": "1 il üçün təxmini büdcə",
+    "budgetTuition": "Təhsil (tipik qiymət)",
+    "budgetLiving": "Yaşayış: tələbə vizası üçün minimum ({year})",
+    "budgetTotal": "İldə cəmi",
+    "budgetFree": "Təhsil"
+  },
   "Pages": {
     "about": {
       "title": "Layihə haqqında",
