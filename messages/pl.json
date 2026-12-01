@@ -1427,6 +1427,7 @@
     "countryStudyLink": "{country}: programy i uczelnie",
     "deadlinesTitle": "Najbliższe terminy składania wniosków",
     "institutionsTitle": "Uczelnie w YourHEI: {place}",
+    "rankedTitle": "Uczelnie ze światowych rankingów: {place}",
     "factsInstitution": "Uczelnia",
     "factsProgramme": "Program",
     "factsCountry": "Kraj",

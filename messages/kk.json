@@ -1427,6 +1427,7 @@
     "countryStudyLink": "{country}: бағдарламалар мен университеттер",
     "deadlinesTitle": "Жақындағы өтінім мерзімдері",
     "institutionsTitle": "YourHEI-дегі оқу орындары: {place}",
+    "rankedTitle": "Әлемдік рейтингтердегі ЖОО-лар: {place}",
     "factsInstitution": "ЖОО",
     "factsProgramme": "Бағдарлама",
     "factsCountry": "Ел",

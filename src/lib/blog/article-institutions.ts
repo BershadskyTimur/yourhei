@@ -54,3 +54,31 @@ export const ARTICLE_INSTITUTIONS: Record<string, { country: string; items: Arti
     ],
   },
 };
+
+// Country articles that the country guides do not list (so countriesOfArticle does not know them), for the block "ranked universities
+// of the country" (decision of 01.12.2026: from the country articles to the strongest institution pages of that country).
+export const ARTICLE_COUNTRIES_EXTRA: Record<string, string[]> = {
+  'harvard-ivy-league-tuition-cost': ['US'],
+  'affordable-public-universities-usa-international-students': ['US'],
+  'fulbright-foreign-student-program-how-to-apply': ['US'],
+  'sweden-tuition-fees-international-students': ['SE'],
+  'sweden-how-to-apply-universityadmissions': ['SE'],
+  'australia-tuition-fees-international-students': ['AU'],
+};
+
+/** How many ranked institutions the block shows per country, and the fewest that make a block worth showing. */
+export const RANKED_BLOCK_MAX = 8;
+export const RANKED_BLOCK_MIN = 3;
+
+/**
+ * The countries of an article with their ranked institutions offered to search engines (best first, at most RANKED_BLOCK_MAX), for at
+ * most two countries; a country the article already lists institutions for (ARTICLE_INSTITUTIONS) or with too few ranked ones is left out.
+ */
+export function rankedBlocks<T extends { c: string }>(slug: string, countries: readonly string[], ranked: readonly T[]): { country: string; items: T[] }[] {
+  const own = ARTICLE_INSTITUTIONS[slug]?.country;
+  return [...new Set([...countries, ...(ARTICLE_COUNTRIES_EXTRA[slug] ?? [])].map((c) => c.toUpperCase()))]
+    .filter((cc) => cc !== own)
+    .map((cc) => ({ country: cc, items: ranked.filter((i) => i.c === cc.toLowerCase()).slice(0, RANKED_BLOCK_MAX) }))
+    .filter((b) => b.items.length >= RANKED_BLOCK_MIN)
+    .slice(0, 2);
+}

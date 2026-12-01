@@ -8,7 +8,8 @@ import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { articleLang, articleLocales, bodyOf, getArticle, publishedArticles, readingMinutes, relatedArticles, sectionsOf } from '@/lib/blog/posts';
 import { countriesOfArticle } from '@/lib/countries-guide/guides';
-import { ARTICLE_INSTITUTIONS } from '@/lib/blog/article-institutions';
+import { ARTICLE_INSTITUTIONS, rankedBlocks } from '@/lib/blog/article-institutions';
+import { RANKED } from '@/lib/institutions/ranked';
 import { nextPerInstitution } from '@/lib/deadlines/deadlines';
 import { countryLabel, placeIn } from '@/lib/seo/place';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
@@ -63,6 +64,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const soonCountries = [...new Set(soon.map((r) => r.c))];
   const own = ARTICLE_INSTITUTIONS[slug] ?? null;
   const ownPlace = own ? placeIn(locale, own.country, countryLabel(locale, own.country, regionNames.of(own.country) ?? own.country)) : '';
+  // the ranked institutions of the article's country (offered to search engines, best first; a file, no database read)
+  const rankedOfArticle = rankedBlocks(slug, countriesOfArticle(slug), RANKED).map((b) => ({ ...b, place: placeIn(locale, b.country, countryLabel(locale, b.country, regionNames.of(b.country) ?? b.country)) }));
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
   const day = (iso: string) => date.format(new Date(`${iso}T00:00:00Z`));
 
@@ -157,6 +160,19 @@ export default async function ArticlePage({ params }: { params: Params }) {
           </ul>
         </section>
       )}
+
+      {rankedOfArticle.map((b) => (
+        <section key={b.country} className="mt-12" aria-labelledby={`ranked-${b.country}`}>
+          <h2 id={`ranked-${b.country}`} className="text-xl font-semibold text-text">{t('rankedTitle', { place: b.place })}</h2>
+          <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+            {b.items.map((i) => (
+              <li key={i.s}>
+                <Link href={`/institutions/${i.c}/${i.s}`} className="font-semibold text-accent-text underline underline-offset-4">{(i.names[locale] ?? i.names.en ?? i.s).split(';')[0].trim()}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       {related.length > 0 && (
         <section className="mt-12" aria-labelledby="related-title">

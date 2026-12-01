@@ -42,9 +42,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Do not tell everybody which framework the site runs on.
   poweredByHeader: false,
-  // Search engines look for /sitemap.xml first; the site's sitemaps are /sitemap/0.xml, /sitemap/1.xml ... (see app/sitemap.ts).
-  async redirects() {
-    return [{ source: '/sitemap.xml', destination: '/sitemap/0.xml', permanent: true }];
+  // Search engines look for /sitemap.xml first; the site's sitemaps are /sitemap/0.xml, /sitemap/1.xml, /sitemap/2.xml (see
+  // app/sitemap.ts). /sitemap.xml answers 200 with an index of the three (app/sitemap-index.xml/route.ts).
+  async rewrites() {
+    return [{ source: '/sitemap.xml', destination: '/sitemap-index.xml' }];
   },
   async headers() {
     return [
