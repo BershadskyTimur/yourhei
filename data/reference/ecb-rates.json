@@ -1,0 +1,16 @@
+{
+  "_note": "Euro foreign exchange reference rates of the European Central Bank: units of each currency per 1 euro, on one day. Used only by the study cost research page (/research/study-and-living-costs) to put the countries on one scale (US dollars). Update the date and the rates together.",
+  "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+  "date": "2026-12-03",
+  "perEuro": {
+    "EUR": 1,
+    "USD": 1.0827,
+    "GBP": 0.834,
+    "SEK": 11.2225,
+    "NOK": 10.677,
+    "AUD": 1.6363,
+    "CAD": 1.5439,
+    "NZD": 2.0041,
+    "CZK": 24.331
+  }
+}

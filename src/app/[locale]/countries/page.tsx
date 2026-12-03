@@ -9,6 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { routing } from '@/i18n/routing';
 import { GUIDES } from '@/lib/countries-guide/guides';
+import { RESEARCH_PATH } from '@/lib/research/study-cost';
 
 type Params = Promise<{ locale: string }>;
 
@@ -25,6 +26,7 @@ export default async function CountriesPage({ params }: { params: Params }) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('Countries');
+  const tResearch = await getTranslations('Research');
   const names = new Intl.DisplayNames([locale], { type: 'region' });
   const collator = new Intl.Collator(locale);
   const list = GUIDES.map((g) => ({ code: g.country, name: names.of(g.country) ?? g.country })).sort((a, b) => collator.compare(a.name, b.name));
@@ -32,6 +34,9 @@ export default async function CountriesPage({ params }: { params: Params }) {
     <PageShell title={t('listTitle')}>
       <JsonLd data={topLevelCrumbs(locale, t('listTitle'), '/countries')} />
       <p>{t('listIntro')}</p>
+      <p>
+        <Link href={RESEARCH_PATH} className="font-semibold text-accent-text underline underline-offset-4">{tResearch('hubLink')}</Link>
+      </p>
       <ul className="grid gap-3 text-base sm:grid-cols-2">
         {list.map((c) => (
           <li key={c.code}>
