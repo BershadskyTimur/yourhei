@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ROWS, byMonth, closingSoon, countriesWithDeadlines, monthsOfCountry, nextDeadlineOf, nextPerInstitution, ofCountry, ofMonth, upcoming, yearsOf, type DeadlineRow } from './deadlines';
+import { MONTH_PAGE_MIN, ROWS, isIndexedMonth, byMonth, closingSoon, countriesWithDeadlines, monthsOfCountry, nextDeadlineOf, nextPerInstitution, ofCountry, ofMonth, upcoming, yearsOf, type DeadlineRow } from './deadlines';
 
 const row = (c: string, d: string, s = 'x'): DeadlineRow => ({ c, s, n: s, d, i: null, a: 'all', l: ['master'], p: 1 });
 const rows = [row('DE', '2026-10-01'), row('DE', '2026-11-01', 'a'), row('NL', '2026-11-20', 'b'), row('DE', '2027-03-15', 'c'), row('DE', '2027-03-20', 'd')];
@@ -87,5 +87,14 @@ describe('the nearest deadline of one institution', () => {
     expect(nextDeadlineOf('nl', 'x', rows, new Date('2026-12-10T10:00:00Z'))).toBe('2027-02-01');
     expect(nextDeadlineOf('NL', 'x', rows, new Date('2026-11-10T10:00:00Z'))).toBe('2026-12-01');
     expect(nextDeadlineOf('NL', 'z', rows, new Date('2026-11-10T10:00:00Z'))).toBeNull();
+  });
+});
+
+describe('thin month pages (03.12.2026)', () => {
+  it('offers a month page only with at least three dates', () => {
+    expect(isIndexedMonth(MONTH_PAGE_MIN)).toBe(true);
+    expect(isIndexedMonth(2)).toBe(false);
+    expect(isIndexedMonth(1)).toBe(false);
+    expect(MONTH_PAGE_MIN).toBe(3);
   });
 });

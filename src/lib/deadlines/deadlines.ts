@@ -64,6 +64,15 @@ export function byMonth(rows: readonly DeadlineRow[]): { month: string; rows: De
   return out;
 }
 
+/**
+ * A month page with fewer dates than this is thin (one or two lines, about 100 words: Google left /en/deadlines/fi/2026-12 out on
+ * 02.12.2026): it stays open to visitors with "noindex, follow" and is not in the sitemap (decision of 03.12.2026).
+ */
+export const MONTH_PAGE_MIN = 3;
+
+/** Whether a month page with this many dates is offered to search engines. */
+export const isIndexedMonth = (count: number): boolean => count >= MONTH_PAGE_MIN;
+
 /** The months that still have deadlines in a country, with the number of rows in each. */
 export function monthsOfCountry(country: string, rows: readonly DeadlineRow[] = ROWS, today: Date = new Date()): { month: string; count: number }[] {
   return byMonth(ofCountry(country, rows, today)).map((g) => ({ month: g.month, count: g.rows.length }));

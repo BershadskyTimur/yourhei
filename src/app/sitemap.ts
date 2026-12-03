@@ -6,7 +6,7 @@ import { articleLocales } from '@/lib/blog/posts';
 import { getSitemapPoints } from '@/lib/institutions/summaries';
 import { GUIDES } from '@/lib/countries-guide/guides';
 import { COMBOS, fieldSlug, studyCountries } from '@/lib/study/combos';
-import { countriesWithDeadlines, monthsOfCountry } from '@/lib/deadlines/deadlines';
+import { countriesWithDeadlines, isIndexedMonth, monthsOfCountry } from '@/lib/deadlines/deadlines';
 import { publishedArticles } from '@/lib/blog/posts';
 import { siteUrl } from '@/lib/site-url';
 import { AUTHOR_PATH } from '@/lib/about/author';
@@ -36,7 +36,7 @@ type Entry = { path: string; lastModified?: string; only?: readonly string[] };
 /** The editorial pages and hubs, in every language they are offered in. */
 function editorialPages(items: { slug: string; country: string }[]): Entry[] {
   const lists = listCountries(items).map((c) => `/institutions/${c.country.toLowerCase()}`);
-  const deadlines = countriesWithDeadlines().flatMap((c) => [`/deadlines/${c.country.toLowerCase()}`, ...monthsOfCountry(c.country).map((m) => `/deadlines/${c.country.toLowerCase()}/${m.month}`)]);
+  const deadlines = countriesWithDeadlines().flatMap((c) => [`/deadlines/${c.country.toLowerCase()}`, ...monthsOfCountry(c.country).filter((m) => isIndexedMonth(m.count)).map((m) => `/deadlines/${c.country.toLowerCase()}/${m.month}`)]);
   const study = [...studyCountries().map((c) => `/study/${c.toLowerCase()}`), ...COMBOS.filter((c) => isIndexedStudyField(c.country, c.code)).map((c) => `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`)];
   return [
     ...[...STATIC_PAGES, '/blog', '/deadlines', '/checklist', '/institutions', ...lists, ...deadlines, ...GUIDES.map((g) => `/countries/${g.country.toLowerCase()}`), ...study].map((path) => ({ path })),

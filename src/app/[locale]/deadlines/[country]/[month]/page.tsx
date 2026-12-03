@@ -6,7 +6,7 @@ import { DeadlineList } from '@/components/DeadlineList';
 import { JsonLd } from '@/components/JsonLd';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { DEADLINES_BUILT, monthsOfCountry, ofMonth } from '@/lib/deadlines/deadlines';
+import { DEADLINES_BUILT, isIndexedMonth, monthsOfCountry, ofMonth } from '@/lib/deadlines/deadlines';
 import { dateBeforeStop } from '@/lib/date-text';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { placeIn } from '@/lib/seo/place';
@@ -42,6 +42,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     path: `/deadlines/${country.toLowerCase()}/${month}`,
     title: tSeo('deadlinesMonthTitle', { place, month: label }),
     description: trimDescription(tSeo('deadlinesMonthDescription', { place, month: label, count: rows.length, institutions, first: firstText })),
+    // a month with one or two dates is too thin for the results (see MONTH_PAGE_MIN)
+    noindex: !isIndexedMonth(rows.length),
   });
 }
 
