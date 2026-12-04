@@ -5,11 +5,11 @@ import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { AUTHOR_PATH } from '@/lib/about/author';
+import { AUTHOR_LATIN_NAME, AUTHOR_PATH } from '@/lib/about/author';
 import { guideOf } from '@/lib/countries-guide/guides';
 import { LIVING_CHECKED, RATES_DATE, RATES_SOURCE, RESEARCH_PATH, RESEARCH_PUBLISHED, TUITION_BUILT, studyCostCsv, studyCostRows, type StudyCostRow } from '@/lib/research/study-cost';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
-import { articleLd, breadcrumbList, authorRef } from '@/lib/seo/structured';
+import { articleLd, breadcrumbList, authorRef, personLd } from '@/lib/seo/structured';
 import { siteUrl } from '@/lib/site-url';
 
 // The study cost research page: one table built only from data the site already has (src/lib/research/study-cost.ts).
@@ -41,7 +41,7 @@ export default async function StudyCostPage({ params }: { params: Params }) {
   const date = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
   const num = new Intl.NumberFormat(locale);
   // the visa amounts keep their cents (the official figure, 1 130,77 €); everything else is rounded to a unit
-  const money = (amount: number, currency: string, cents = false) => new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: cents ? 2 : 0 }).format(amount);
+  const money = (amount: number, currency: string, cents = false) => new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 0, maximumFractionDigits: cents ? 2 : 0 }).format(amount);
   const usd = (v: number | null) => (v === null ? null : money(v, 'USD'));
   const noData = <span className="whitespace-nowrap text-muted">{t('noData')}</span>;
   const cityName = (c: { en: string; ru?: string }) => (lang === 'ru' && c.ru) || c.en;
@@ -83,15 +83,16 @@ export default async function StudyCostPage({ params }: { params: Params }) {
     temporalCoverage: '2026/2027',
     dateModified: RESEARCH_PUBLISHED,
     spatialCoverage: rows.map((r) => ({ '@type': 'Country', name: regions.of(r.country) ?? r.country })),
-    creator: authorRef(locale, author),
+    creator: authorRef(locale, AUTHOR_LATIN_NAME),
     variableMeasured: [t('colTuition'), t('colLiving'), t('colYear')],
   };
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-12">
       <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name: t('seoTitle'), path: RESEARCH_PATH }])} />
-      <JsonLd data={articleLd({ locale, path: RESEARCH_PATH, title: t('seoTitle'), description: t('description'), published: RESEARCH_PUBLISHED, modified: RESEARCH_PUBLISHED, author })} />
+      <JsonLd data={articleLd({ locale, path: RESEARCH_PATH, title: t('seoTitle'), description: t('description'), published: RESEARCH_PUBLISHED, modified: RESEARCH_PUBLISHED, author: AUTHOR_LATIN_NAME })} />
       <JsonLd data={dataset} />
+      <JsonLd data={personLd(locale, AUTHOR_LATIN_NAME, tAuthor('role'), tAuthor('bio'))} />
 
       <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-text sm:text-4xl">{t('title')}</h1>
       <p className="mt-3 text-sm text-muted">
@@ -165,14 +166,14 @@ export default async function StudyCostPage({ params }: { params: Params }) {
               {rows.map((r) => (
                 <tr key={r.country}>
                   <th scope="row" className={`${td} text-left font-normal`}>{country(r.country)}</th>
-                  <td className={td}>{r.tuition ? withUsd(r.tuition.median, r.tuition.currency, r.tuition.usd) : noData}</td>
+                  <td className={td}>{r.tuition ? withUsd(r.tuition.median, r.tuition.currency, r.tuition.usd) : r.fewInstitutions !== null ? <span className="text-muted">{t('fewInstitutions')}</span> : noData}</td>
                   <td className={`${td} whitespace-nowrap`}>{r.tuition ? `${money(r.tuition.p25, r.tuition.currency)} – ${money(r.tuition.p75, r.tuition.currency)}` : noData}</td>
-                  <td className={td}>{r.tuition ? num.format(r.tuition.institutions) : noData}</td>
+                  <td className={td}>{r.tuition ? num.format(r.tuition.institutions) : r.fewInstitutions !== null ? num.format(r.fewInstitutions) : noData}</td>
                   <td className={td}>{livingCell(r)}</td>
                   <td className={`${td} whitespace-nowrap`}>{r.living ? r.living.year : noData}</td>
                   <td className={td}>
                     {guideOf(r.country) && <Link href={`/countries/${r.country.toLowerCase()}`} className={`${link} block`}>{t('guide')}</Link>}
-                    {r.tuition && <Link href={`/institutions/${r.country.toLowerCase()}`} className={`${link} block`}>{t('list')}</Link>}
+                    {(r.tuition || r.fewInstitutions !== null) && <Link href={`/institutions/${r.country.toLowerCase()}`} className={`${link} block`}>{t('list')}</Link>}
                   </td>
                 </tr>
               ))}

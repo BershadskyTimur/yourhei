@@ -1,19 +1,20 @@
 import rates from '../../../data/reference/ecb-rates.json';
 import living from '../../../data/reference/living-costs.json';
 import benchmarks from '../../../data/generated/tuition-benchmarks.json';
-import { benchmarkOf, yearBudget, type CountryBenchmark } from '@/lib/institutions/cost-modules';
+import { BENCHMARK_MIN_INSTITUTIONS, benchmarkOf, yearBudget, type CountryBenchmark } from '@/lib/institutions/cost-modules';
 
 // The study cost research page (/research/study-and-living-costs): one table of what a year abroad costs, put together only from
 // data the site already has, with nothing estimated:
 //  - tuition: the median yearly price for students from abroad of the institutions of a country on YourHEI
-//    (data/generated/tuition-benchmarks.json, countries with at least BENCHMARK_MIN_INSTITUTIONS priced institutions),
+//    (data/generated/tuition-benchmarks.json); a country with fewer than BENCHMARK_MIN_INSTITUTIONS priced institutions is listed
+//    with "too few institutions" instead of a median (the same rule as the institution pages),
 //  - living: the monthly money the country requires a student to prove for the visa (data/reference/living-costs.json),
 //  - a year: tuition + 12 × living, only when both are known in the same currency (yearBudget, as on the institution pages),
 //  - US dollars: the reference rates of the European Central Bank on one day (data/reference/ecb-rates.json), to rank the countries.
 
 export const RESEARCH_PATH = '/research/study-and-living-costs';
 /** When the page was put together (the tuition medians are of this day; the living figures were checked on LIVING_CHECKED). */
-export const RESEARCH_PUBLISHED = '2026-12-03';
+export const RESEARCH_PUBLISHED = '2026-12-04';
 export const TUITION_BUILT: string = benchmarks.generated;
 export const LIVING_CHECKED: string = living.accessed;
 export const RATES_DATE: string = rates.date;
@@ -30,6 +31,8 @@ interface LivingItem {
 export interface StudyCostRow {
   country: string;
   tuition: (CountryBenchmark & { usd: number | null }) | null;
+  /** the number of priced institutions when there are too few for a median (the median is not shown) */
+  fewInstitutions: number | null;
   living: { currency: string; cities: { en: string; ru?: string; amount: number }[]; year: string; url: string; usd: number | null } | null;
   /** tuition + 12 × the first living figure (outside London for the United Kingdom) */
   year: { currency: string; total: number; usd: number | null } | null;
@@ -53,11 +56,12 @@ export function studyCostRows(): StudyCostRow[] {
   for (const country of countries) {
     const b = benchmarkOf(country);
     const l = items.find((i) => i.country === country);
-    if (!b && !l) continue; // a median from too few institutions, and no living figure
+    const few = (benchmarks.items as CountryBenchmark[]).find((x) => x.country === country && x.institutions < BENCHMARK_MIN_INSTITUTIONS);
     const budget = b ? yearBudget(country, null, { amount: b.median, currency: b.currency }) : null;
     rows.push({
       country,
       tuition: b ? { ...b, usd: toUsd(b.median, b.currency) } : null,
+      fewInstitutions: few ? few.institutions : null,
       living: l ? { currency: l.currency, cities: l.cities.map((c) => ({ en: c.en, ru: c.ru, amount: c.amount })), year: l.year, url: l.url, usd: toUsd(l.cities[0].amount, l.currency) } : null,
       year: budget ? { currency: budget.currency, total: budget.total, usd: toUsd(budget.total, budget.currency) } : null,
     });

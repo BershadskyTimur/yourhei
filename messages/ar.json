@@ -1504,9 +1504,9 @@
     "aboutLink": "عن YourHEI"
   },
   "Research": {
-    "seoTitle": "Cost of studying and living abroad 2026/27: 16 countries",
-    "title": "What a year of study abroad costs: tuition and living in 16 countries (2026/27)",
-    "description": "The median tuition for international students across YourHEI institutions and the living money a student visa requires, in 16 countries. Table, method, CSV.",
+    "seoTitle": "Cost of studying and living abroad 2026/27: 18 countries",
+    "title": "What a year of study abroad costs: tuition and living in 18 countries (2026/27)",
+    "description": "The median tuition for international students across YourHEI institutions and the living money a student visa requires, in 18 countries. Table, method, CSV.",
     "byline": "<author>{name}</author> · published {date}",
     "onlyRuEn": "This study is available in Russian and English for now. You are reading the English version.",
     "findingsTitle": "Key findings",
@@ -1515,8 +1515,8 @@
     "findingLiving": "The visa living minimum ranges from {low} a month ({lowCountry}) to {high} ({highCountry}).",
     "findingUs": "The US student visa has no single living amount: each institution sets its own, so the table has no full year for the US.",
     "yearTitle": "A full year: tuition + living",
-    "yearIntro": "Only the countries where both figures are known. In the country’s currency, with US dollars in brackets.",
-    "allTitle": "All 16 countries",
+    "yearIntro": "Only the 5 countries where both figures are known, from the cheapest year to the dearest. In the country’s currency, with US dollars below.",
+    "allTitle": "All 18 countries",
     "allIntro": "Where a figure is missing, the table says so. We do not fill in estimates.",
     "colCountry": "Country",
     "colTuition": "Tuition, median per year",
@@ -1534,7 +1534,7 @@
     "usdNote": "US dollars use the official reference rates of the European Central Bank on {date}. Rates change, so the dollar figures are approximate; the exact amounts are in the country’s currency.",
     "methodTitle": "How we calculated",
     "method1": "Tuition. For every institution on YourHEI with programme prices for international students we take its typical yearly price: the median of its programmes’ prices (a semester counts twice, a price for the whole programme is divided by its length). Then, per country, we take the median of these prices across institutions. It is not the price of one institution but the middle of the market: half of the institutions cost less, half cost more.",
-    "method2": "We show a median only when a country has at least 15 institutions with prices. That is why Czechia and Georgia, for example, are not in the table: we have too few priced institutions there so far.",
+    "method2": "We show a median only when a country has at least 15 institutions with prices. Czechia and Georgia have fewer so far, so instead of a price the table says “too few data” and gives the number of institutions.",
     "method3": "Living. The monthly amount an international student must show to get a visa or residence permit. It is set by the country’s authorities. It is a minimum, not average spending: life in capitals usually costs more.",
     "method4": "A year = median tuition + 12 × the visa living minimum. For the United Kingdom we use the amount outside London (the higher London amount is in the table).",
     "method5": "Tuition medians were calculated on {tuitionDate} from the YourHEI database. Visa minimums were checked against official websites on {livingDate}.",
@@ -1553,6 +1553,7 @@
     "authorTitle": "Author",
     "authorText": "<author>{name}</author>, founder of YourHEI. Questions and corrections: see the contact page.",
     "contact": "Contact us",
-    "hubLink": "What a year of study and living costs in 16 countries: comparison table"
+    "hubLink": "What a year of study and living costs in 18 countries: comparison table",
+    "fewInstitutions": "too few data"
   }
 }

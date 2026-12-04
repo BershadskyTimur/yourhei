@@ -19,9 +19,11 @@ describe('study cost research', () => {
     expect(by('GB')!.tuition).toBeNull(); // no priced institutions
   });
 
-  it('leaves out medians of too few institutions, and lists every country once', () => {
+  it('shows no median for too few institutions, and lists every country once', () => {
     for (const r of rows) if (r.tuition) expect(r.tuition.institutions).toBeGreaterThanOrEqual(BENCHMARK_MIN_INSTITUTIONS);
-    expect(by('GE')).toBeUndefined();
+    expect(by('GE')).toMatchObject({ tuition: null, living: null, year: null });
+    expect(by('GE')!.fewInstitutions).toBeLessThan(BENCHMARK_MIN_INSTITUTIONS);
+    expect(rows).toHaveLength(18);
     expect(new Set(rows.map((r) => r.country)).size).toBe(rows.length);
   });
 
