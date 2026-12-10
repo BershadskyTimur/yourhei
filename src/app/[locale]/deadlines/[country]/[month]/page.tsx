@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { DeadlineList } from '@/components/DeadlineList';
 import { JsonLd } from '@/components/JsonLd';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { DEADLINES_BUILT, isIndexedMonth, monthsOfCountry, ofMonth } from '@/lib/deadlines/deadlines';
+import { DEADLINES_BUILT, countriesWithDeadlines, isIndexedMonth, monthsOfCountry, ofMonth } from '@/lib/deadlines/deadlines';
 import { dateBeforeStop } from '@/lib/date-text';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { placeIn } from '@/lib/seo/place';
@@ -51,6 +51,9 @@ export default async function DeadlinesMonthPage({ params }: { params: Params })
   const { locale, country, month } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const rows = MONTH.test(month) ? ofMonth(country, month) : [];
+  // a month whose dates have all passed (Google knew /ru/deadlines/cz/2026-11 and reported it as 404 on 10.12.2026) leads to the
+  // country's calendar with a permanent redirect; a country without a calendar, or an address that is not a month, stays 404
+  if (rows.length === 0 && MONTH.test(month) && countriesWithDeadlines().some((c) => c.country === country.toUpperCase())) permanentRedirect(`/${locale}/deadlines/${country.toLowerCase()}`);
   if (rows.length === 0) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('Deadlines');
