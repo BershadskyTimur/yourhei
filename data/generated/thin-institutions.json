@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-17",
+ "generated": "2026-12-10",
  "count": 730,
- "rule": "Published institutions with published programmes, none of which has a yearly price for students from abroad, is free, or has an application deadline from the generation date on. Their pages carry noindex (src/lib/seo/institution-meta.ts, isThinInstitution) and are left out of the sitemap. Regenerate with scripts/sql/thin-institutions.sql after loading data.",
+ "rule": "Published institutions with published programmes, none of which has a yearly price for students from abroad, is free, or has an application deadline from the generation date on (the deadlines the page shows to students from abroad). Their pages carry noindex (src/lib/seo/institution-meta.ts, isThinInstitution) and are left out of the sitemap. \"expiring\" lists the institutions offered only because of an application date ahead (no price and nothing free, or an unranked college): the sitemap drops each one after that date. Regenerate with scripts/sql/thin-institutions.sql after loading data.",
  "items": {
   "au": [
    "abbotsleigh",
@@ -753,5 +753,50 @@
   "uz": [
    "westminster-international-university-in-tashkent"
   ]
+ },
+ "expiring": {
+  "de": {
+   "aalen-university-de": "2027-06-15",
+   "albstadt-sigmaringen-university-de": "2027-07-15",
+   "ansbach-university-of-applied-sciences-de": "2027-06-30",
+   "deggendorf-institute-of-technology": "2027-07-15",
+   "esslingen-university-of-applied-sciences-de": "2027-03-31",
+   "fau-erlangen-nurnberg-de": "2027-07-15",
+   "heilbronn-university-of-applied-sciences-de": "2027-07-15",
+   "hochschule-der-medien-stuttgart-de": "2027-07-16",
+   "htwg-konstanz-university-of-applied-sciences-de": "2027-07-15",
+   "karlsruhe-university-of-applied-sciences-de": "2027-01-15",
+   "kempten-university-of-applied-sciences": "2027-07-15",
+   "mainz-university-of-applied-sciences": "2027-07-15",
+   "merseburg-university-of-applied-sciences": "2027-06-15",
+   "rosenheim-technical-university-of-applied-sciences-de": "2027-04-30",
+   "technische-hochschule-mannheim-de": "2027-07-15",
+   "ulm-university": "2027-07-15",
+   "universitat-zu-lubeck-de": "2027-01-15",
+   "university-of-applied-sciences-ravensburg-weingarten-de": "2027-04-15",
+   "university-of-education-schwabisch-gmund-de": "2027-07-15",
+   "university-of-hohenheim": "2027-06-15"
+  },
+  "nl": {
+   "amsterdam-university-of-applied-sciences": "2027-03-01",
+   "amsterdam-university-of-the-arts": "2027-03-01",
+   "avans-university-of-applied-sciences-nl": "2027-05-01",
+   "eindhoven-university-of-technology": "2027-05-01",
+   "han-university-of-applied-sciences": "2027-05-01",
+   "hanze-university-of-applied-sciences-nl": "2027-06-01",
+   "hku-university-of-the-arts-utrecht-nl": "2027-05-01",
+   "hu-university-of-applied-sciences-utrecht-nl": "2027-01-31",
+   "inholland-university-of-applied-sciences": "2027-05-01",
+   "maastricht-university": "2027-05-01",
+   "nyenrode-business-university": "2027-05-01",
+   "thim-university-of-applied-sciences-in-physiotherapy-nl": "2027-06-01",
+   "the-hague-university-of-applied-sciences-nl": "2027-08-15",
+   "tilburg-university-nl": "2027-07-01",
+   "university-of-the-arts-the-hague-nl": "2027-03-02",
+   "vhl-university-of-applied-sciences-nl": "2027-06-01",
+   "vrije-universiteit-amsterdam": "2027-04-01",
+   "windesheim-university-of-applied-sciences-nl": "2027-05-01",
+   "zuyd-university-of-applied-sciences-nl": "2027-05-01"
+  }
  }
 }
