@@ -18,6 +18,9 @@ import { routing } from '@/i18n/routing';
 import { getMapCounts } from '@/lib/institutions/summaries';
 import { pickLocalized } from '@/lib/institutions/localized';
 import { RANKED, mixed } from '@/lib/institutions/ranked';
+import { getListCountries } from '@/lib/institutions/country-list';
+import { mainCountries } from '@/lib/countries-guide/main-countries';
+import { RESEARCH_PATH } from '@/lib/research/study-cost';
 import { ClientMessages } from '@/i18n/ClientMessages';
 
 // The home page is rebuilt at most twice a day (the counts on it change slowly); every rebuild reads the database.
@@ -26,6 +29,17 @@ export const revalidate = 43200;
 const primary =
   'inline-flex h-14 items-center justify-center rounded-lg bg-accent px-8 text-base font-medium text-on-accent hover:opacity-90';
 const sectionTitle = 'text-3xl font-medium tracking-tight text-text sm:text-4xl';
+const textLink = 'py-1 text-accent-text underline underline-offset-4';
+/** Articles Google had already shown in searches (Search Console, 90 days to 08.12.2026): linked from the home page whatever their age. */
+const SEEN_ARTICLES = [
+  'stipendium-hungaricum-how-to-apply',
+  'erasmus-mundus-joint-masters-how-to-apply',
+  'netherlands-application-deadlines-studielink',
+  'germany-how-to-apply-uni-assist',
+  'finland-how-to-apply-studyinfo',
+  'poland-recognition-of-certificate-and-diploma-nawa',
+  'work-during-studies-rules-by-country',
+];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -66,6 +80,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tDeadlines = await getTranslations('Deadlines');
   const tChecklist = await getTranslations('Checklist');
   const tList = await getTranslations('InstitutionsList');
+  const tResearch = await getTranslations('Research');
+  const tFooter = await getTranslations('Footer');
+  const articles = isContentLocale(locale) ? publishedArticles().filter((a) => isInLanguage(a, locale)) : [];
+  const newest = articles.slice(0, 2);
+  const seen = SEEN_ARTICLES.flatMap((slug) => articles.filter((a) => a.slug === slug && !newest.includes(a)));
+  // the countries with a list of institutions (a small read): their chips and cards link to it
+  const withList = new Set((await getListCountries()).map((c) => c.country));
+  const collator = new Intl.Collator(locale);
+  const byCountry = mainCountries()
+    .map((c) => ({ ...c, name: regionNames.of(c.country) ?? c.country, list: withList.has(c.country) }))
+    .sort((a, b) => collator.compare(a.name, b.name));
   // links to the best-known institutions (world rankings), at most 6 of one country: from the home page straight to them
   const ranked = mixed(RANKED, 24, 6);
   return (
@@ -153,15 +178,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <section aria-labelledby="resources-title" className="mx-auto mt-24 max-w-[1500px] px-4">
           <h2 id="resources-title" className={sectionTitle}>{t('resources.title')}</h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {isContentLocale(locale) &&
-              publishedArticles().filter((a) => isInLanguage(a, locale)).slice(0, 2).map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/blog/${a.slug}`} className="block h-full rounded-lg border border-line bg-surface p-5 hover:bg-surface-strong">
-                    <span className="text-sm font-medium text-gold-text">{tBlog('title')}</span>
-                    <span className="mt-2 block text-lg font-semibold leading-snug text-text">{bodyOf(a, locale).title}</span>
-                  </Link>
-                </li>
-              ))}
+            {newest.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/blog/${a.slug}`} className="block h-full rounded-lg border border-line bg-surface p-5 hover:bg-surface-strong">
+                  <span className="text-sm font-medium text-gold-text">{tBlog('title')}</span>
+                  <span className="mt-2 block text-lg font-semibold leading-snug text-text">{bodyOf(a, locale).title}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href={RESEARCH_PATH} className="block h-full rounded-lg border border-line bg-surface p-5 hover:bg-surface-strong">
+                <span className="text-lg font-semibold leading-snug text-text">{tResearch('hubLink')}</span>
+              </Link>
+            </li>
             <li>
               <Link href="/deadlines" className="block h-full rounded-lg border border-line bg-surface p-5 hover:bg-surface-strong">
                 <span className="text-lg font-semibold text-text">{tDeadlines('title')}</span>
@@ -174,6 +203,35 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <span className="mt-2 block text-muted">{tChecklist('intro')}</span>
               </Link>
             </li>
+          </ul>
+          {seen.length > 0 && (
+            <ul className="mt-6 grid gap-x-6 gap-y-2 text-base sm:grid-cols-2">
+              {seen.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/blog/${a.slug}`} className={textLink}>{bodyOf(a, locale).title}</Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section aria-labelledby="by-country-title" className="mx-auto mt-24 max-w-[1500px] px-4">
+          <h2 id="by-country-title" className={sectionTitle}>{t('byCountry.title')}</h2>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {byCountry.map((c) => {
+              const code = c.country.toLowerCase();
+              return (
+                <li key={c.country} className="rounded-lg border border-line bg-surface p-5">
+                  <h3 className="text-lg font-semibold text-text">{c.name}</h3>
+                  <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-base">
+                    {c.list && <li><Link href={`/institutions/${code}`} className={textLink}>{tResearch('list')}</Link></li>}
+                    {c.study && <li><Link href={`/study/${code}`} className={textLink}>{t('byCountry.fields')}</Link></li>}
+                    {c.deadlines && <li><Link href={`/deadlines/${code}`} className={textLink}>{tFooter('deadlines')}</Link></li>}
+                    {c.guide && <li><Link href={`/countries/${code}`} className={textLink}>{tResearch('guide')}</Link></li>}
+                  </ul>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
@@ -202,11 +260,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h2 id="countries-title" className={sectionTitle}>{t('countries.title')}</h2>
             <p className="mt-4 text-lg text-muted">{t('countries.text')}</p>
             {/* The look of the chips is set once on the list: with classes on each of the ~230 chips the page carried 30 KB more. */}
-          <ul className="mt-8 flex flex-wrap gap-2 [&>li]:rounded-lg [&>li]:border [&>li]:border-line [&>li]:bg-surface [&>li]:px-3 [&>li]:py-1.5 [&>li]:text-sm [&>li>span]:ms-2 [&>li>span]:text-xs [&>li>span]:text-muted">
+          <ul className="mt-8 flex flex-wrap gap-2 [&>li]:rounded-lg [&>li]:border [&>li]:border-line [&>li]:bg-surface [&>li]:px-3 [&>li]:py-1.5 [&>li]:text-sm [&_span]:ms-2 [&_span]:text-xs [&_span]:text-muted [&>li>a]:-mx-3 [&>li>a]:-my-1.5 [&>li>a]:block [&>li>a]:px-3 [&>li>a]:py-1.5 [&>li>a]:text-accent-text [&>li>a]:underline [&>li>a]:underline-offset-4">
               {countries.map(([code, count]) => (
                 <li key={code}>
-                  {regionNames.of(code) ?? code}
-                  <span>{count}</span>
+                  {withList.has(code) ? (
+                    <Link href={`/institutions/${code.toLowerCase()}`}>
+                      {regionNames.of(code) ?? code}
+                      <span>{count}</span>
+                    </Link>
+                  ) : (
+                    <>
+                      {regionNames.of(code) ?? code}
+                      <span>{count}</span>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>

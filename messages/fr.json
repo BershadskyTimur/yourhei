@@ -9,7 +9,8 @@
     "translationUnavailable": "traduction indisponible",
     "translationNotice": "Cette page est traduite dans votre langue avec une aide automatique. Si vous remarquez une erreur, dites-le-nous.",
     "translationReport": "Nous écrire",
-    "dismiss": "Fermer"
+    "dismiss": "Fermer",
+    "breadcrumbs": "Fil d’Ariane"
   },
   "ErrorPage": {
     "title": "Un problème est survenu",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "Guides et outils"
+    },
+    "byCountry": {
+      "title": "Étudier par pays",
+      "fields": "Domaines d’études"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "En savoir plus sur les études {place}",
     "topFields": "Domaines populaires",
     "deadlinesLink": "Dates limites de candidature {place}",
-    "articlesTitle": "Articles"
+    "articlesTitle": "Articles",
+    "cardTuition": "Programmes payants, médiane : {amount} par an",
+    "cardLiving": "Ressources pour le visa : {amount} par mois",
+    "cardDeadline": "Prochaine date limite : {date}",
+    "moreCountries": "Autres pays : programmes et établissements"
   },
   "Study": {
     "hubTitle": "Étudier {place} : programmes par domaine",
@@ -1342,7 +1351,16 @@
     "programmesCount": "Programmes : {count}",
     "examples": "Par exemple :",
     "allFields": "Tous les domaines : {country}",
-    "seoTitle": "Étudier {field} {place} : {programmes, plural, one {# programme} other {# programmes}}, frais et dates"
+    "seoTitle": "Étudier {field} {place} : {programmes, plural, one {# programme} other {# programmes}}, frais et dates",
+    "factsTitle": "Prix, ressources pour le visa et dates limites",
+    "qTuition": "Combien coûtent les études {place} pour un étudiant étranger ?",
+    "aTuition": "La médiane des établissements de YourHEI ayant des programmes payants ({count}) est de {median} par an ; les programmes gratuits ne comptent pas. Pour la moitié d’entre eux, le prix habituel se situe entre {p25} et {p75}.",
+    "qLiving": "Quelles ressources faut-il justifier pour un visa d’études {place} ?",
+    "aLiving": "Au moins {amount} par mois ({year}). C’est le minimum officiel, pas la dépense moyenne : les frais réels sont généralement plus élevés.",
+    "qBudget": "Combien coûte une année d’études et de vie {place} ?",
+    "aBudget": "Environ {total} pour un programme payant : les frais médians plus 12 mois du minimum exigé pour le visa. Pour un programme gratuit, il ne reste que les frais de vie.",
+    "qDeadline": "Quelle est la prochaine date limite de candidature {place} ?",
+    "aDeadline": "Le {date} est la date la plus proche du calendrier YourHEI (dates à venir : {count}). Chaque programme a la sienne : vérifiez-la sur la page officielle."
   },
   "ForInstitutions": {
     "title": "Pour les universités, collèges et écoles",
@@ -1409,7 +1427,6 @@
     "author": "Timur Bershadsky",
     "toc": "Sommaire",
     "related": "À lire aussi",
-    "backToList": "Tous les articles",
     "onlyRuEn": "Les articles du blog sont pour l’instant en russe et en anglais. Vous lisez la version anglaise.",
     "rss": "Flux RSS",
     "disclaimer": "Cet article donne des informations générales, pas un conseil juridique ou en immigration. Les règles et les montants changent : vérifiez les pages officielles indiquées avant de candidater.",
@@ -1457,7 +1474,6 @@
     "appliesAll": "Tous les candidats",
     "note": "Les dates proviennent des pages officielles des programmes au moment du chargement des données. Une université peut changer une date : confirmez-la toujours sur la page officielle du programme avant de candidater.",
     "checkedAt": "Données chargées le {date}",
-    "backToAll": "Tous les pays",
     "empty": "Aucune date limite à venir pour ce pays pour l’instant.",
     "checklistCta": "Préparez vos documents : liste de contrôle",
     "nextTitle": "Prochaines dates limites",
@@ -1491,7 +1507,8 @@
     "allInCountry": "Toutes les universités et tous les collèges {place}",
     "rankedTitle": "Universités des classements mondiaux",
     "rankedIntro": "Présentes dans les classements mondiaux QS, THE ou de Shanghai (ARWU), selon Wikidata.",
-    "allTitle": "Tous les établissements de A à Z"
+    "allTitle": "Tous les établissements",
+    "otherCountries": "Autres pays"
   },
   "Author": {
     "name": "Timur Bershadsky",

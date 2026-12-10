@@ -12,8 +12,10 @@ import { siteUrl } from '@/lib/site-url';
 import { AUTHOR_PATH } from '@/lib/about/author';
 import { listCountries } from '@/lib/institutions/country-list';
 import { isListedOutOfIndex } from '@/lib/seo/institution-index';
+import { lastmodOf } from '@/lib/seo/lastmod';
 import { isIndexedStudyField } from '@/lib/seo/low-value-institutions';
 import { SITEMAP_IDS } from '@/lib/institutions/sitemap';
+import { isOfferedList, isOfferedStudyCountry, offeredCount, studyFieldLocales } from '@/lib/seo/offered-pages';
 import { RESEARCH_PATH } from '@/lib/research/study-cost';
 
 export const revalidate = 86400;
@@ -24,8 +26,8 @@ export const revalidate = 86400;
 //   /sitemap/1.xml  the Russian pages of the institutions offered to search engines,
 //   /sitemap/2.xml  the English ones.
 // Pages with "noindex" are never listed: thin, school and low-value institutions (institution-index.ts), pages 2, 3 … of the
-// lists, and study pages of a field with too few indexed institutions. No institution gets a <lastmod>: the database dates are
-// those of the data load, not of a change a visitor would see.
+// lists, study pages of a field with too few indexed institutions, and the hubs of offered-pages.ts. <lastmod> is the day of the
+// last change a visitor would see (lastmod.ts); the database dates are those of the data load and are not used.
 const STATIC_PAGES = ['', '/catalog', '/scholarships', '/countries', '/for-institutions', '/methodology', '/about', AUTHOR_PATH, '/contact', '/privacy', '/terms'];
 
 export async function generateSitemaps() {
@@ -36,11 +38,13 @@ type Entry = { path: string; lastModified?: string; only?: readonly string[] };
 
 /** The editorial pages and hubs, in every language they are offered in. */
 function editorialPages(items: { slug: string; country: string }[]): Entry[] {
-  const lists = listCountries(items).map((c) => `/institutions/${c.country.toLowerCase()}`);
+  const lists = listCountries(items).filter((c) => isOfferedList(offeredCount(items, c.country))).map((c) => `/institutions/${c.country.toLowerCase()}`);
   const deadlines = countriesWithDeadlines().flatMap((c) => [`/deadlines/${c.country.toLowerCase()}`, ...monthsOfCountry(c.country).filter((m) => isIndexedMonth(m.count)).map((m) => `/deadlines/${c.country.toLowerCase()}/${m.month}`)]);
-  const study = [...studyCountries().map((c) => `/study/${c.toLowerCase()}`), ...COMBOS.filter((c) => isIndexedStudyField(c.country, c.code)).map((c) => `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`)];
+  const study = studyCountries().filter((c) => isOfferedStudyCountry(c)).map((c) => `/study/${c.toLowerCase()}`);
+  const fields = COMBOS.filter((c) => isIndexedStudyField(c.country, c.code)).map((c) => ({ path: `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`, only: studyFieldLocales(c.country, c.code) }));
   return [
     ...[...STATIC_PAGES, RESEARCH_PATH, '/blog', '/deadlines', '/checklist', '/institutions', ...lists, ...deadlines, ...GUIDES.map((g) => `/countries/${g.country.toLowerCase()}`), ...study].map((path) => ({ path })),
+    ...fields,
     ...publishedArticles().map((a) => ({ path: `/blog/${a.slug}`, lastModified: a.updated, only: articleLocales(a, routing.locales) })),
   ];
 }
@@ -54,8 +58,10 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
   const pages: Entry[] = id === SITEMAP_IDS.editorial ? editorialPages(items) : items.filter((i) => !isListedOutOfIndex(i.country, i.slug)).map((i) => ({ path: `/institutions/${i.country.toLowerCase()}/${i.slug}` }));
   // the institution sitemaps hold one language each; the hreflang links still name both versions
   const language = id === SITEMAP_IDS.ru ? 'ru' : id === SITEMAP_IDS.en ? 'en' : null;
-  return pages.flatMap(({ path, lastModified, only }) => {
+  return pages.flatMap(({ path, lastModified: own, only }) => {
     const locales = indexedLocalesOf(path, only);
+    // an article carries its own date; the other pages get the date of what they show
+    const lastModified = own ?? lastmodOf(path);
     return locales.filter((l) => language === null || l === language).map((l) => ({ url: `${base}/${l}${path}`, alternates: alternates(locales, path), ...(lastModified ? { lastModified } : {}) }));
   });
 }

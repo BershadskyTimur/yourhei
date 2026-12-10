@@ -9,7 +9,8 @@
     "translationUnavailable": "çeviri yok",
     "translationNotice": "Bu sayfa makine yardımıyla senin diline çevrildi. Bir hata fark edersen lütfen bize bildir.",
     "translationReport": "Bize bildir",
-    "dismiss": "Kapat"
+    "dismiss": "Kapat",
+    "breadcrumbs": "Gezinti yolu"
   },
   "ErrorPage": {
     "title": "Bir şeyler ters gitti",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "Rehberler ve araçlar"
+    },
+    "byCountry": {
+      "title": "Ülkelere göre eğitim",
+      "fields": "Alanlar"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "{place} eğitimi hakkında daha fazlası",
     "topFields": "Popüler alanlar",
     "deadlinesLink": "{place} başvuru tarihleri",
-    "articlesTitle": "Makaleler"
+    "articlesTitle": "Makaleler",
+    "cardTuition": "Ücretli eğitim, medyan: yılda {amount}",
+    "cardLiving": "Vize için para: ayda {amount}",
+    "cardDeadline": "Sonraki son tarih: {date}",
+    "moreCountries": "Diğer ülkeler: programlar ve kurumlar"
   },
   "Study": {
     "hubTitle": "{place} ülkesinde eğitim: alanlara göre programlar",
@@ -1342,7 +1351,16 @@
     "programmesCount": "Programlar: {count}",
     "examples": "Örneğin:",
     "allFields": "{country} ülkesindeki tüm alanlar",
-    "seoTitle": "{place} ülkesinde {field} eğitimi ({programmes})"
+    "seoTitle": "{place} ülkesinde {field} eğitimi ({programmes})",
+    "factsTitle": "Ücretler, vize için para ve son tarihler",
+    "qTuition": "{place}: uluslararası öğrenciler için eğitim ne kadar?",
+    "aTuition": "YourHEI’de ücretli programı olan kurumların ({count}) medyanı yılda {median}; ücretsiz programlar hesaba katılmaz. Yarısında olağan ücret {p25} ile {p75} arasındadır.",
+    "qLiving": "{place}: öğrenci vizesi için ne kadar para göstermek gerekir?",
+    "aLiving": "Ayda en az {amount} ({year}). Bu resmî asgari tutardır, ortalama harcama değil: gerçek giderler genellikle daha yüksektir.",
+    "qBudget": "{place}: bir yıllık eğitim ve yaşam ne kadar tutar?",
+    "aBudget": "Ücretli bir programda yaklaşık {total}: medyan öğrenim ücreti artı vize asgarisinin 12 ayı. Ücretsiz bir programda yalnızca yaşam giderleri kalır.",
+    "qDeadline": "{place}: bir sonraki son başvuru tarihi ne zaman?",
+    "aDeadline": "YourHEI takvimindeki en yakın tarih {date} (önümüzdeki tarih sayısı: {count}). Her programın kendi tarihi vardır: resmî sayfadan kontrol et."
   },
   "ForInstitutions": {
     "title": "Üniversiteler, kolejler ve okullar için",
@@ -1409,7 +1427,6 @@
     "author": "Timur Bershadsky",
     "toc": "İçindekiler",
     "related": "Bunları da oku",
-    "backToList": "Tüm yazılar",
     "onlyRuEn": "Blog yazıları şimdilik Rusça ve İngilizce. İngilizce sürümü okuyorsunuz.",
     "rss": "RSS akışı",
     "disclaimer": "Bu yazı genel bilgidir; hukuki veya göç danışmanlığı değildir. Kurallar ve tutarlar değişir: başvurmadan önce metindeki resmî sayfaları kontrol edin.",
@@ -1457,7 +1474,6 @@
     "appliesAll": "Tüm adaylar",
     "note": "Tarihler, veriler yüklendiği sırada programların resmî sayfalarından alınmıştır. Üniversite bir tarihi değiştirebilir: başvurmadan önce her zaman programın resmî sayfasından doğrulayın.",
     "checkedAt": "Veriler {date} tarihinde yüklendi",
-    "backToAll": "Tüm ülkeler",
     "empty": "Bu ülke için henüz yaklaşan son tarih yok.",
     "checklistCta": "Belgelerinizi hazırlayın: kontrol listesi",
     "nextTitle": "Yaklaşan son tarihler",
@@ -1491,7 +1507,8 @@
     "allInCountry": "Tüm üniversiteler ve kolejler: {place}",
     "rankedTitle": "Dünya sıralamalarındaki üniversiteler",
     "rankedIntro": "Wikidata'ya göre QS, THE veya Şanghay (ARWU) dünya sıralamalarında yer alıyor.",
-    "allTitle": "Tüm kurumlar A'dan Z'ye"
+    "allTitle": "Tüm kurumlar",
+    "otherCountries": "Diğer ülkeler"
   },
   "Author": {
     "name": "Timur Bershadsky",

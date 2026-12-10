@@ -9,7 +9,8 @@
     "translationUnavailable": "暂无翻译",
     "translationNotice": "本页面已借助机器翻译成您的语言。如发现错误，请告诉我们。",
     "translationReport": "告诉我们",
-    "dismiss": "关闭"
+    "dismiss": "关闭",
+    "breadcrumbs": "面包屑导航"
   },
   "ErrorPage": {
     "title": "出了点问题",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "指南与工具"
+    },
+    "byCountry": {
+      "title": "按国家留学",
+      "fields": "专业领域"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "更多关于在{place}留学",
     "topFields": "热门方向",
     "deadlinesLink": "{place}的申请截止日期",
-    "articlesTitle": "文章"
+    "articlesTitle": "文章",
+    "cardTuition": "收费学费中位数：每年 {amount}",
+    "cardLiving": "签证资金：每月 {amount}",
+    "cardDeadline": "最近截止日期：{date}",
+    "moreCountries": "更多国家：项目与院校"
   },
   "Study": {
     "hubTitle": "在{place}留学：按专业领域查看项目",
@@ -1342,7 +1351,16 @@
     "programmesCount": "项目：{count}",
     "examples": "例如：",
     "allFields": "{country}的所有领域",
-    "seoTitle": "在{place}学习{field}：{programmes, plural, other {# 个项目}}，学费与截止日期"
+    "seoTitle": "在{place}学习{field}：{programmes, plural, other {# 个项目}}，学费与截止日期",
+    "factsTitle": "学费、签证资金与截止日期",
+    "qTuition": "外国学生在{place}留学要花多少钱？",
+    "aTuition": "YourHEI 上设有收费项目的院校（{count} 所）学费中位数为每年 {median}，免费项目不计入。其中一半院校的常见价格在 {p25} 至 {p75} 之间。",
+    "qLiving": "办理{place}学生签证需要证明多少资金？",
+    "aLiving": "每月至少 {amount}（{year}）。这是官方最低标准，不是平均开支：实际花费通常更高。",
+    "qBudget": "在{place}学习和生活一年大约要多少钱？",
+    "aBudget": "收费项目约需 {total}：学费中位数加上 12 个月的签证最低资金。免费项目则只需承担生活费。",
+    "qDeadline": "{place}最近的申请截止日期是什么时候？",
+    "aDeadline": "YourHEI 日历中最近的日期是 {date}（尚未到期的日期：{count} 个）。每个项目的截止日期不同，请在官方页面核实。"
   },
   "ForInstitutions": {
     "title": "面向大学、学院和学校",
@@ -1409,7 +1427,6 @@
     "author": "Timur Bershadsky",
     "toc": "目录",
     "related": "继续阅读",
-    "backToList": "全部文章",
     "onlyRuEn": "博客文章目前仅提供俄语和英语版本。您正在阅读英语版本。",
     "rss": "RSS 订阅",
     "disclaimer": "本文仅为一般信息，不构成法律或移民建议。规定和金额会变化：申请前请查看文中链接的官方页面。",
@@ -1457,7 +1474,6 @@
     "appliesAll": "所有申请人",
     "note": "日期来自数据加载时项目的官方页面。大学可能更改日期：申请前请务必在项目官方页面确认。",
     "checkedAt": "数据加载于 {date}",
-    "backToAll": "所有国家",
     "empty": "该国暂时没有即将到来的截止日期。",
     "checklistCta": "准备材料：清单",
     "nextTitle": "最近的截止日期",
@@ -1491,7 +1507,8 @@
     "allInCountry": "{place}的所有大学和学院",
     "rankedTitle": "世界排名中的大学",
     "rankedIntro": "根据 Wikidata，列入 QS、THE 或上海软科（ARWU）世界大学排名。",
-    "allTitle": "所有院校（按字母顺序）"
+    "allTitle": "全部院校",
+    "otherCountries": "其他国家"
   },
   "Author": {
     "name": "Timur Bershadsky",

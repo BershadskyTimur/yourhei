@@ -10,6 +10,7 @@ import { ReviewForm } from '@/components/ReviewForm';
 import { TrackedLink } from '@/components/TrackedLink';
 import { ClaimInstitution } from '@/components/cabinet/ClaimInstitution';
 import { SideAds } from '@/components/SideAds';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { TypeDot } from '@/components/TypeDot';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
@@ -31,7 +32,7 @@ import { ConvertedYearly } from '@/components/ConvertedYearly';
 import { composeDescription, institutionTitleCandidates } from '@/lib/seo/institution-meta';
 import { isIndexableInstitution } from '@/lib/seo/institution-index';
 import { isRanked } from '@/lib/institutions/ranked';
-import { breadcrumbList, faqPageLd, institutionLd, type FaqEntry } from '@/lib/seo/structured';
+import { faqPageLd, institutionLd, type FaqEntry } from '@/lib/seo/structured';
 import { comboOf, fieldSlug, studyCountries } from '@/lib/study/combos';
 import { iscedEntry, labelFor } from '@/lib/survey/references';
 import { ClientMessages } from '@/i18n/ClientMessages';
@@ -246,19 +247,21 @@ export default async function InstitutionPage({ params }: { params: Params }) {
       <SideAds>
         <JsonLd data={structured} />
         {showFaq && <JsonLd data={faqPageLd(faq)} />}
-        <JsonLd
-          data={breadcrumbList(locale, [
-            { name: 'YourHEI', path: '' },
-            ...(hasList
-              ? [{ name: tList('allInCountry', { place: placeIn(locale, institution.country, countryName ?? institution.country) }), path: `/institutions/${institution.country.toLowerCase()}` }]
-              : studyCountries().includes(institution.country)
-                ? [{ name: countryName ?? institution.country, path: `/study/${institution.country.toLowerCase()}` }]
-                : []),
-            { name, path: `/institutions/${country}/${slug}` },
-          ])}
-        />
         <article className="mx-auto max-w-3xl py-12">
-          <p className="flex items-center gap-3 text-sm font-medium uppercase tracking-wide text-muted">
+          <Breadcrumbs
+            locale={locale}
+            crumbs={[
+              { name: 'YourHEI', path: '' },
+              { name: tList('indexTitle'), path: '/institutions' },
+              ...(hasList
+                ? [{ name: countryName ?? institution.country, path: `/institutions/${institution.country.toLowerCase()}` }]
+                : studyCountries().includes(institution.country)
+                  ? [{ name: countryName ?? institution.country, path: `/study/${institution.country.toLowerCase()}` }]
+                  : []),
+              { name, path: `/institutions/${country}/${slug}` },
+            ]}
+          />
+          <p className="[nav+&]:mt-4 flex items-center gap-3 text-sm font-medium uppercase tracking-wide text-muted">
             <TypeDot type={institution.type} />
             {tTypes(institution.type)}
           </p>

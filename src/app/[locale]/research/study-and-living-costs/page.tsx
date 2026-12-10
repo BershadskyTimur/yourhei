@@ -3,13 +3,14 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { AUTHOR_LATIN_NAME, AUTHOR_PATH } from '@/lib/about/author';
 import { guideOf } from '@/lib/countries-guide/guides';
 import { LIVING_CHECKED, RATES_DATE, RATES_SOURCE, RESEARCH_PATH, RESEARCH_PUBLISHED, TUITION_BUILT, studyCostCsv, studyCostRows, type StudyCostRow } from '@/lib/research/study-cost';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
-import { articleLd, breadcrumbList, authorRef, personLd } from '@/lib/seo/structured';
+import { articleLd, authorRef, personLd } from '@/lib/seo/structured';
 import { siteUrl } from '@/lib/site-url';
 
 // The study cost research page: one table built only from data the site already has (src/lib/research/study-cost.ts).
@@ -34,6 +35,7 @@ export default async function StudyCostPage({ params }: { params: Params }) {
   setRequestLocale(locale);
   const t = await getTranslations('Research');
   const tAuthor = await getTranslations('Author');
+  const tCountries = await getTranslations('Countries');
   const lang = locale === 'ru' ? 'ru' : 'en';
   const author = tAuthor('name');
   const regions = new Intl.DisplayNames([locale], { type: 'region' });
@@ -89,12 +91,12 @@ export default async function StudyCostPage({ params }: { params: Params }) {
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-12">
-      <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name: t('seoTitle'), path: RESEARCH_PATH }])} />
+      <Breadcrumbs locale={locale} crumbs={[{ name: 'YourHEI', path: '' }, { name: tCountries('listTitle'), path: '/countries' }, { name: t('seoTitle'), path: RESEARCH_PATH }]} />
       <JsonLd data={articleLd({ locale, path: RESEARCH_PATH, title: t('seoTitle'), description: t('description'), published: RESEARCH_PUBLISHED, modified: RESEARCH_PUBLISHED, author: AUTHOR_LATIN_NAME })} />
       <JsonLd data={dataset} />
       <JsonLd data={personLd(locale, AUTHOR_LATIN_NAME, tAuthor('role'), tAuthor('bio'))} />
 
-      <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-text sm:text-4xl">{t('title')}</h1>
+      <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-text sm:text-4xl [nav+&]:mt-3">{t('title')}</h1>
       <p className="mt-3 text-sm text-muted">
         {t.rich('byline', {
           author: (chunks) => <Link href={AUTHOR_PATH} rel="author" className="font-medium text-text underline underline-offset-4">{chunks}</Link>,

@@ -9,7 +9,8 @@
     "translationUnavailable": "translation unavailable",
     "translationNotice": "This page is translated into your language with machine help. If you notice a mistake, please tell us.",
     "translationReport": "Tell us",
-    "dismiss": "Close"
+    "dismiss": "Close",
+    "breadcrumbs": "Breadcrumb"
   },
   "ErrorPage": {
     "title": "Something went wrong",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "Guides and tools"
+    },
+    "byCountry": {
+      "title": "Study by country",
+      "fields": "Fields of study"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "More about studying in {place}",
     "topFields": "Popular fields",
     "deadlinesLink": "Application deadlines in {place}",
-    "articlesTitle": "Articles"
+    "articlesTitle": "Articles",
+    "cardTuition": "Paid tuition, median: {amount} a year",
+    "cardLiving": "Visa money: {amount} a month",
+    "cardDeadline": "Next deadline: {date}",
+    "moreCountries": "More countries: programmes and institutions"
   },
   "Study": {
     "hubTitle": "Study in {place}: programmes by field",
@@ -1342,7 +1351,16 @@
     "programmesCount": "Programmes: {count}",
     "examples": "For example:",
     "allFields": "All fields in {country}",
-    "seoTitle": "Study {field} in {place}: {programmes, plural, one {# programme} other {# programmes}}, fees and deadlines"
+    "seoTitle": "Study {field} in {place}: {programmes, plural, one {# programme} other {# programmes}}, fees and deadlines",
+    "factsTitle": "Prices, visa money and deadlines",
+    "qTuition": "How much does it cost to study in {place} as an international student?",
+    "aTuition": "The median across institutions with paid programmes on YourHEI ({count}) is {median} a year; free programmes are not counted. For half of them the typical price is between {p25} and {p75}.",
+    "qLiving": "How much money must you show for a student visa in {place}?",
+    "aLiving": "At least {amount} a month ({year}). This is the official minimum, not average spending: real costs are usually higher.",
+    "qBudget": "What does a year of study and living in {place} add up to?",
+    "aBudget": "About {total} on a paid programme: the median tuition plus 12 months of the visa minimum. On a free programme only the living costs remain.",
+    "qDeadline": "When is the next application deadline in {place}?",
+    "aDeadline": "{date} is the nearest date in the YourHEI calendar (upcoming dates: {count}). Every programme has its own deadline: check yours on the official page."
   },
   "ForInstitutions": {
     "title": "For universities, colleges and schools",
@@ -1409,7 +1427,6 @@
     "author": "Timur Bershadsky",
     "toc": "Contents",
     "related": "Read next",
-    "backToList": "All articles",
     "onlyRuEn": "Blog articles are available in Russian and English for now. You are reading the English version.",
     "rss": "RSS feed",
     "disclaimer": "This article is general information, not legal or immigration advice. Rules and amounts change: check the official pages linked in the text before you apply.",
@@ -1457,7 +1474,6 @@
     "appliesAll": "All applicants",
     "note": "The dates are taken from the official pages of the programmes when the data was loaded. A university can change a date: always confirm it on the official page of the programme before you apply.",
     "checkedAt": "Data loaded on {date}",
-    "backToAll": "All countries",
     "empty": "There are no upcoming deadlines for this country yet.",
     "checklistCta": "Prepare your documents: checklist",
     "nextTitle": "Next deadlines",
@@ -1491,7 +1507,8 @@
     "allInCountry": "All universities and colleges in {place}",
     "rankedTitle": "Universities in world rankings",
     "rankedIntro": "Listed in the QS, THE or Shanghai (ARWU) world rankings, according to Wikidata.",
-    "allTitle": "All institutions A–Z"
+    "allTitle": "All institutions",
+    "otherCountries": "Other countries"
   },
   "Author": {
     "name": "Timur Bershadsky",

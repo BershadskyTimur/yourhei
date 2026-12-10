@@ -39,7 +39,9 @@ for (const id of [0, 1, 2]) {
   const map = await get(`/sitemap/${id}.xml`);
   const locs = [...map.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   ok(map.res.status === 200 && locs.length > 0, `/sitemap/${id}.xml answers ${map.res.status}, ${locs.length} addresses`);
-  if (id > 0) ok(!map.body.includes('<lastmod>'), `/sitemap/${id}.xml has no <lastmod> for institutions`);
+  const today = new Date().toISOString().slice(0, 10);
+  const dates = [...map.body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1].slice(0, 10));
+  ok(dates.every((d) => d <= today && (id === 0 || d >= '2026-12-01')), `/sitemap/${id}.xml: ${dates.length} <lastmod>, none ahead of today and no load date for institutions`);
   urls.push(...locs);
 }
 ok(urls.length >= 1000 && urls.length <= 3500, `${urls.length} addresses in all (the strong core is about 1 500-3 500)`);
@@ -74,6 +76,16 @@ const k12 = [...listed('data/generated/k12-institutions.json')][0];
 if (k12) await closed(`/en/institutions/${k12}`, 'noindex, follow');
 const harvard = await get('/ru/institutions/us/harvard-university');
 ok(!robotsOf(harvard.body).includes('noindex') && !/href="[^"]*\/login\?next=/.test(harvard.body), 'Harvard is open and has no <a href=".../login?next=..."> link');
+
+// the hubs closed on 10.12.2026 (src/lib/seo/offered-pages.ts)
+await closed('/ru/institutions/gb', 'noindex, follow');
+await closed('/ru/study/gb', 'noindex, follow');
+await closed('/ru/study/de/061-information-and-communication-technologies', 'noindex, follow');
+
+// the other offered language is a plain link, and a page two levels deep shows its trail
+const deep = await get('/ru/institutions/us/harvard-university');
+ok(deep.body.includes('href="/en/institutions/us/harvard-university"'), 'a Russian page links to its English version');
+ok(/<nav aria-label="[^"]*"[^>]*><ol/.test(deep.body), 'an institution page shows its breadcrumbs');
 
 // 4. trust pages
 const about = await get('/ru/about');

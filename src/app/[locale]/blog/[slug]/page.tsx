@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { BlogBody } from '@/components/blog/BlogBody';
 import { JsonLd } from '@/components/JsonLd';
 import { Link } from '@/i18n/navigation';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { routing } from '@/i18n/routing';
 import { articleLang, articleLocales, bodyOf, getArticle, publishedArticles, readingMinutes, relatedArticles, sectionsOf } from '@/lib/blog/posts';
 import { countriesOfArticle } from '@/lib/countries-guide/guides';
@@ -14,7 +15,7 @@ import { nextPerInstitution } from '@/lib/deadlines/deadlines';
 import { countryLabel, placeIn } from '@/lib/seo/place';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { studyCountries } from '@/lib/study/combos';
-import { articleLd, breadcrumbList } from '@/lib/seo/structured';
+import { articleLd } from '@/lib/seo/structured';
 import { AUTHOR_PATH } from '@/lib/about/author';
 
 // Articles appear on their publication day: a page is built on the first visit and rebuilt every hour.
@@ -72,11 +73,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <JsonLd data={articleLd({ locale, path: `/blog/${slug}`, title: body.title, description: body.description, published: article.published, modified: article.updated, author: t('author') })} />
-      <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name: t('title'), path: '/blog' }, { name: body.title, path: `/blog/${slug}` }])} />
 
-      <p className="text-sm">
-        <Link href="/blog" className="font-semibold text-accent-text underline underline-offset-4">← {t('backToList')}</Link>
-      </p>
+      <Breadcrumbs locale={locale} crumbs={[{ name: 'YourHEI', path: '' }, { name: t('title'), path: '/blog' }, { name: body.title, path: `/blog/${slug}` }]} />
       <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl">{body.title}</h1>
       <p className="mt-4 text-sm text-muted">
         <Link href={AUTHOR_PATH} rel="author" className="font-medium text-text underline underline-offset-4">{t('author')}</Link>

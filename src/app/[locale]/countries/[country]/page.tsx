@@ -1,6 +1,4 @@
-import { JsonLd } from '@/components/JsonLd';
 import { dateBeforeStop } from '@/lib/date-text';
-import { breadcrumbList } from '@/lib/seo/structured';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import type { Metadata } from 'next';
 import { placeIn } from '@/lib/seo/place';
@@ -8,6 +6,7 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { PageShell } from '@/components/PageShell';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { GUIDES, GUIDE_ACCESSED, articleSlugsOf, guideOf, livingMinimum, type GuideBlock } from '@/lib/countries-guide/guides';
@@ -78,8 +77,7 @@ export default async function CountryPage({ params }: { params: Params }) {
   const articles = articleSlugsOf(guide.country).flatMap((slug) => published.filter((a) => a.slug === slug)).slice(0, 6);
 
   return (
-    <PageShell title={t('pageTitle', { country: name, place: placeIn(locale, guide.country, name) })}>
-      <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name, path: `/countries/${country.toLowerCase()}` }])} />
+    <PageShell title={t('pageTitle', { country: name, place: placeIn(locale, guide.country, name) })} trail={<Breadcrumbs locale={locale} crumbs={[{ name: 'YourHEI', path: '' }, { name: t('listTitle'), path: '/countries' }, { name, path: `/countries/${country.toLowerCase()}` }]} />}>
       {section('visa-title', t('visaTitle'), guide.visa)}
       {section('work-title', t('workTitle'), guide.work)}
       {section('after-title', t('afterTitle'), guide.after)}

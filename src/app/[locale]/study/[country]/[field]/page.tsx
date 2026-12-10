@@ -1,5 +1,3 @@
-import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbList } from '@/lib/seo/structured';
 import { fitTitle, seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import type { Metadata } from 'next';
 import { placeIn } from '@/lib/seo/place';
@@ -7,6 +5,7 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { PageShell } from '@/components/PageShell';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { COUNTRY_CODES } from '@/lib/countries';
@@ -15,6 +14,7 @@ import { formatTuitionRange } from '@/lib/seo/tuition-range';
 import { codeOfSlug, comboOf, fieldSlug, type StudyCombo } from '@/lib/study/combos';
 import { getStudyInstitutions } from '@/lib/study/get';
 import { isIndexedStudyField } from '@/lib/seo/low-value-institutions';
+import { studyFieldLocales } from '@/lib/seo/offered-pages';
 import { iscedEntry, labelFor } from '@/lib/survey/references';
 
 // Rebuilt once a day; no page is built in advance (each one is built on the first visit and cached).
@@ -59,6 +59,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     // only a field with enough indexed institutions is offered (decision of 01.12.2026: thin field pages were 19% of the pages Google
     // crawled and left out); the rest stay open to visitors with "noindex, follow" and are not in the sitemap
     noindex: !isIndexedStudyField(r.cc, r.code),
+    // the Russian versions are closed for the time being (offered-pages.ts)
+    locales: studyFieldLocales(r.cc, r.code),
   });
 }
 
@@ -83,8 +85,7 @@ export default async function StudyFieldPage({ params }: { params: Params }) {
   if (institutions.length === 0) notFound();
 
   return (
-    <PageShell title={t('pageTitle', { field: label, country: name, place: placeIn(locale, r.cc, name) })}>
-      <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name, path: `/study/${country.toLowerCase()}` }, { name: label, path: `/study/${country.toLowerCase()}/${fieldSlug(r.code)}` }])} />
+    <PageShell title={t('pageTitle', { field: label, country: name, place: placeIn(locale, r.cc, name) })} trail={<Breadcrumbs locale={locale} crumbs={[{ name: 'YourHEI', path: '' }, { name, path: `/study/${country.toLowerCase()}` }, { name: label, path: `/study/${country.toLowerCase()}/${fieldSlug(r.code)}` }]} />}>
       <p>{intro(t, locale, label, placeIn(locale, r.cc, name), r.combo)}</p>
 
       <section aria-labelledby="inst-title">

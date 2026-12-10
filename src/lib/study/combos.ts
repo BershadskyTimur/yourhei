@@ -18,6 +18,8 @@ export interface StudyCombo {
 }
 
 export const COMBOS: StudyCombo[] = (combosData as unknown as { combos: StudyCombo[] }).combos;
+/** The day the counts above were worked out. */
+export const COMBOS_BUILT: string = (combosData as unknown as { built: string }).built;
 
 export function combosOfCountry(country: string): StudyCombo[] {
   return COMBOS.filter((c) => c.country === country.toUpperCase());
