@@ -67,8 +67,15 @@ describe('the sitemaps (SEO QA guard)', () => {
     }
     for (const cc of studyCountries()) expect(all.some((u) => u.endsWith(`/en/study/${cc.toLowerCase()}`)), cc).toBe(isOfferedStudyCountry(cc));
   });
-  it('give institutions no <lastmod> (the load dates of October are not real changes)', async () => {
-    for (const id of [1, 2]) for (const e of await sitemap({ id: Promise.resolve(String(id)) })) expect(e.lastModified).toBeUndefined();
+  it('give only real <lastmod> dates: never ahead of today, and not the load dates of October for institutions', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const id of [0, 1, 2]) for (const e of await sitemap({ id: Promise.resolve(String(id)) })) {
+      if (e.lastModified === undefined) continue;
+      const date = String(e.lastModified);
+      expect(date, e.url).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(date <= today, e.url).toBe(true);
+      if (id !== 0) expect(date >= '2026-12-01', e.url).toBe(true);
+    }
   });
   it('stay within the strong core (about 1 500-3 500 addresses)', () => {
     expect(all.length).toBeLessThan(3500);

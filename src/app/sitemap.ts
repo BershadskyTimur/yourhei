@@ -12,6 +12,7 @@ import { siteUrl } from '@/lib/site-url';
 import { AUTHOR_PATH } from '@/lib/about/author';
 import { listCountries } from '@/lib/institutions/country-list';
 import { isListedOutOfIndex } from '@/lib/seo/institution-index';
+import { lastmodOf } from '@/lib/seo/lastmod';
 import { isIndexedStudyField } from '@/lib/seo/low-value-institutions';
 import { SITEMAP_IDS } from '@/lib/institutions/sitemap';
 import { isOfferedList, isOfferedStudyCountry, offeredCount, studyFieldLocales } from '@/lib/seo/offered-pages';
@@ -25,8 +26,8 @@ export const revalidate = 86400;
 //   /sitemap/1.xml  the Russian pages of the institutions offered to search engines,
 //   /sitemap/2.xml  the English ones.
 // Pages with "noindex" are never listed: thin, school and low-value institutions (institution-index.ts), pages 2, 3 … of the
-// lists, study pages of a field with too few indexed institutions, and the hubs of offered-pages.ts. No institution gets a <lastmod>: the database dates are
-// those of the data load, not of a change a visitor would see.
+// lists, study pages of a field with too few indexed institutions, and the hubs of offered-pages.ts. <lastmod> is the day of the
+// last change a visitor would see (lastmod.ts); the database dates are those of the data load and are not used.
 const STATIC_PAGES = ['', '/catalog', '/scholarships', '/countries', '/for-institutions', '/methodology', '/about', AUTHOR_PATH, '/contact', '/privacy', '/terms'];
 
 export async function generateSitemaps() {
@@ -57,8 +58,10 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
   const pages: Entry[] = id === SITEMAP_IDS.editorial ? editorialPages(items) : items.filter((i) => !isListedOutOfIndex(i.country, i.slug)).map((i) => ({ path: `/institutions/${i.country.toLowerCase()}/${i.slug}` }));
   // the institution sitemaps hold one language each; the hreflang links still name both versions
   const language = id === SITEMAP_IDS.ru ? 'ru' : id === SITEMAP_IDS.en ? 'en' : null;
-  return pages.flatMap(({ path, lastModified, only }) => {
+  return pages.flatMap(({ path, lastModified: own, only }) => {
     const locales = indexedLocalesOf(path, only);
+    // an article carries its own date; the other pages get the date of what they show
+    const lastModified = own ?? lastmodOf(path);
     return locales.filter((l) => language === null || l === language).map((l) => ({ url: `${base}/${l}${path}`, alternates: alternates(locales, path), ...(lastModified ? { lastModified } : {}) }));
   });
 }
