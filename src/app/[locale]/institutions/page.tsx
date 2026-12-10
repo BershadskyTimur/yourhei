@@ -6,7 +6,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { PageShell } from '@/components/PageShell';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { getListCountries } from '@/lib/institutions/country-list';
+import { getInstitutionsWithoutList, getListCountries } from '@/lib/institutions/country-list';
+import { pickLocalized } from '@/lib/institutions/localized';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { breadcrumbList } from '@/lib/seo/structured';
 
@@ -34,6 +35,7 @@ export default async function InstitutionsIndexPage({ params }: { params: Params
     .sort((a, b) => collator.compare(a.name, b.name));
   // the sitemap list could not be read: an error (not cached), not an empty page
   if (countries.length === 0) throw new Error('institutions index: the list of institutions could not be read');
+  const others = await getInstitutionsWithoutList();
   return (
     <PageShell title={t('indexTitle')}>
       <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name: t('indexTitle'), path: '/institutions' }])} />
@@ -48,6 +50,21 @@ export default async function InstitutionsIndexPage({ params }: { params: Params
           </li>
         ))}
       </ul>
+      {others.length > 0 && (
+        <section aria-labelledby="others-title" className="pt-4">
+          <h2 id="others-title" className="text-xl font-semibold text-text">{t('otherCountries')}</h2>
+          <ul className="mt-3 grid gap-x-6 gap-y-2 text-base sm:grid-cols-2">
+            {others.map((i) => (
+              <li key={`${i.country}/${i.slug}`}>
+                <Link href={`/institutions/${i.country.toLowerCase()}/${i.slug}`} className="py-1 text-accent-text underline underline-offset-4">
+                  {pickLocalized(i.names, locale).text}
+                </Link>
+                <span className="text-muted"> · {names.of(i.country) ?? i.country}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </PageShell>
   );
 }

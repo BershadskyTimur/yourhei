@@ -9,7 +9,8 @@
     "translationUnavailable": "traducción no disponible",
     "translationNotice": "Esta página está traducida a tu idioma con ayuda automática. Si ves un error, por favor, dínoslo.",
     "translationReport": "Avísanos",
-    "dismiss": "Cerrar"
+    "dismiss": "Cerrar",
+    "breadcrumbs": "Ruta de navegación"
   },
   "ErrorPage": {
     "title": "Algo salió mal",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "Guías y herramientas"
+    },
+    "byCountry": {
+      "title": "Estudiar por país",
+      "fields": "Áreas de estudio"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "Más sobre estudiar en {place}",
     "topFields": "Áreas populares",
     "deadlinesLink": "Plazos de solicitud en {place}",
-    "articlesTitle": "Artículos"
+    "articlesTitle": "Artículos",
+    "cardTuition": "Matrícula mediana: {amount} al año",
+    "cardLiving": "Dinero para el visado: {amount} al mes",
+    "cardDeadline": "Próximo plazo: {date}",
+    "moreCountries": "Más países: programas e instituciones"
   },
   "Study": {
     "hubTitle": "Estudiar en {place}: programas por área",
@@ -1342,7 +1351,16 @@
     "programmesCount": "Programas: {count}",
     "examples": "Por ejemplo:",
     "allFields": "Todas las áreas: {country}",
-    "seoTitle": "Estudiar {field} en {place}: {programmes, plural, one {# programa} other {# programas}}, precios y plazos"
+    "seoTitle": "Estudiar {field} en {place}: {programmes, plural, one {# programa} other {# programas}}, precios y plazos",
+    "factsTitle": "Precios, dinero para el visado y plazos",
+    "qTuition": "¿Cuánto cuesta estudiar en {place} siendo extranjero?",
+    "aTuition": "La mediana entre las instituciones de YourHEI ({count}) es de {median} al año. En la mitad de ellas el precio habitual está entre {p25} y {p75}.",
+    "qLiving": "¿Cuánto dinero hay que demostrar para el visado de estudios en {place}?",
+    "aLiving": "Al menos {amount} al mes ({year}). Es el mínimo oficial, no el gasto medio: los gastos reales suelen ser mayores.",
+    "qBudget": "¿Cuánto suman un año de estudios y de vida en {place}?",
+    "aBudget": "Unos {total}: la matrícula mediana más 12 meses del mínimo exigido para el visado. En las grandes ciudades se suele gastar más.",
+    "qDeadline": "¿Cuándo vence el próximo plazo de solicitud en {place}?",
+    "aDeadline": "El {date} es la fecha más próxima del calendario de YourHEI (fechas por venir: {count}). Cada programa tiene su plazo: compruébalo en la página oficial."
   },
   "ForInstitutions": {
     "title": "Para universidades, colegios y escuelas",
@@ -1491,7 +1509,8 @@
     "allInCountry": "Todas las universidades y colleges en {place}",
     "rankedTitle": "Universidades en los rankings mundiales",
     "rankedIntro": "Figuran en los rankings mundiales QS, THE o de Shanghái (ARWU), según Wikidata.",
-    "allTitle": "Todas las instituciones de la A a la Z"
+    "allTitle": "Todas las instituciones",
+    "otherCountries": "Otros países"
   },
   "Author": {
     "name": "Timur Bershadsky",

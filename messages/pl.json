@@ -9,7 +9,8 @@
     "translationUnavailable": "tłumaczenie niedostępne",
     "translationNotice": "Ta strona została przetłumaczona na Twój język przy pomocy maszyny. Jeśli zauważysz błąd, daj nam znać.",
     "translationReport": "Zgłoś",
-    "dismiss": "Zamknij"
+    "dismiss": "Zamknij",
+    "breadcrumbs": "Ścieżka nawigacji"
   },
   "ErrorPage": {
     "title": "Coś poszło nie tak",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "Poradniki i narzędzia"
+    },
+    "byCountry": {
+      "title": "Studia według krajów",
+      "fields": "Kierunki"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "Więcej o studiach: {place}",
     "topFields": "Popularne kierunki",
     "deadlinesLink": "Terminy składania dokumentów: {place}",
-    "articlesTitle": "Artykuły"
+    "articlesTitle": "Artykuły",
+    "cardTuition": "Czesne, mediana: {amount} rocznie",
+    "cardLiving": "Pieniądze do wizy: {amount} miesięcznie",
+    "cardDeadline": "Najbliższy termin: {date}",
+    "moreCountries": "Więcej krajów: programy i uczelnie"
   },
   "Study": {
     "hubTitle": "Studia: {place}. Programy według kierunków",
@@ -1342,7 +1351,16 @@
     "programmesCount": "Programy: {count}",
     "examples": "Na przykład:",
     "allFields": "Wszystkie kierunki: {country}",
-    "seoTitle": "Studia: {field}. {place}: {programmes, plural, one {# program} few {# programy} many {# programów} other {# programu}}, czesne i terminy"
+    "seoTitle": "Studia: {field}. {place}: {programmes, plural, one {# program} few {# programy} many {# programów} other {# programu}}, czesne i terminy",
+    "factsTitle": "Ceny, pieniądze do wizy i terminy",
+    "qTuition": "{place}: ile kosztują studia dla cudzoziemców?",
+    "aTuition": "Mediana dla uczelni w YourHEI ({count}) to {median} rocznie. W połowie z nich typowa cena mieści się między {p25} a {p75}.",
+    "qLiving": "{place}: ile pieniędzy trzeba wykazać do wizy studenckiej?",
+    "aLiving": "Co najmniej {amount} miesięcznie ({year}). To oficjalne minimum, a nie średnie wydatki: rzeczywiste koszty są zwykle wyższe.",
+    "qBudget": "{place}: ile kosztuje rok studiów i życia?",
+    "aBudget": "Około {total}: mediana czesnego plus 12 miesięcy minimum wizowego. W dużych miastach zwykle wydaje się więcej.",
+    "qDeadline": "{place}: kiedy mija najbliższy termin składania dokumentów?",
+    "aDeadline": "Najbliższa data w kalendarzu YourHEI to {date} (nadchodzących dat: {count}). Każdy program ma własny termin: sprawdź go na stronie oficjalnej."
   },
   "ForInstitutions": {
     "title": "Dla uniwersytetów, college’ów i szkół",
@@ -1491,7 +1509,8 @@
     "allInCountry": "Wszystkie uczelnie i college: {place}",
     "rankedTitle": "Uczelnie w światowych rankingach",
     "rankedIntro": "Obecne w światowych rankingach QS, THE lub szanghajskim (ARWU), według Wikidata.",
-    "allTitle": "Wszystkie uczelnie alfabetycznie"
+    "allTitle": "Wszystkie uczelnie",
+    "otherCountries": "Inne kraje"
   },
   "Author": {
     "name": "Timur Bershadsky",

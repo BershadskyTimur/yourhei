@@ -9,7 +9,8 @@
     "translationUnavailable": "tarjima mavjud emas",
     "translationNotice": "Bu sahifa mashina yordamida sizning tilingizga tarjima qilingan. Xato sezsangiz, iltimos, bizga xabar bering.",
     "translationReport": "Xabar berish",
-    "dismiss": "Yopish"
+    "dismiss": "Yopish",
+    "breadcrumbs": "Navigatsiya yo‘li"
   },
   "ErrorPage": {
     "title": "Nimadir xato ketdi",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "Qo‘llanmalar va vositalar"
+    },
+    "byCountry": {
+      "title": "Davlatlar bo‘yicha o‘qish",
+      "fields": "Yo‘nalishlar"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "O'qish haqida ko'proq: {place}",
     "topFields": "Mashhur yo‘nalishlar",
     "deadlinesLink": "Hujjat topshirish muddatlari: {place}",
-    "articlesTitle": "Maqolalar"
+    "articlesTitle": "Maqolalar",
+    "cardTuition": "O‘qish, mediana: yiliga {amount}",
+    "cardLiving": "Viza uchun pul: oyiga {amount}",
+    "cardDeadline": "Eng yaqin muddat: {date}",
+    "moreCountries": "Yana davlatlar: dasturlar va muassasalar"
   },
   "Study": {
     "hubTitle": "{place} mamlakatida o‘qish: yo‘nalishlar bo‘yicha dasturlar",
@@ -1342,7 +1351,16 @@
     "programmesCount": "Dasturlar: {count}",
     "examples": "Masalan:",
     "allFields": "{country} mamlakatidagi barcha yo‘nalishlar",
-    "seoTitle": "{place} mamlakatida {field} o‘qish ({programmes})"
+    "seoTitle": "{place} mamlakatida {field} o‘qish ({programmes})",
+    "factsTitle": "Narxlar, viza uchun pul va muddatlar",
+    "qTuition": "{place}: xorijliklar uchun o‘qish qancha turadi?",
+    "aTuition": "YourHEI’dagi muassasalar ({count}) bo‘yicha mediana yiliga {median}. Ularning yarmida odatiy narx {p25} dan {p75} gacha.",
+    "qLiving": "{place}: talaba vizasi uchun qancha pul ko‘rsatish kerak?",
+    "aLiving": "Oyiga kamida {amount} ({year}). Bu rasmiy minimum, o‘rtacha xarajat emas: haqiqiy xarajatlar odatda yuqoriroq.",
+    "qBudget": "{place}: bir yillik o‘qish va yashash qancha bo‘ladi?",
+    "aBudget": "Taxminan {total}: o‘qish narxining medianasi va viza minimumining 12 oyi. Katta shaharlarda odatda ko‘proq ketadi.",
+    "qDeadline": "{place}: eng yaqin ariza muddati qachon?",
+    "aDeadline": "YourHEI taqvimidagi eng yaqin sana — {date} (oldindagi sanalar: {count}). Har bir dasturning o‘z muddati bor: rasmiy sahifadan tekshiring."
   },
   "ForInstitutions": {
     "title": "Universitetlar, kollejlar va maktablar uchun",
@@ -1491,7 +1509,8 @@
     "allInCountry": "Barcha universitetlar va kollejlar: {place}",
     "rankedTitle": "Jahon reytinglaridagi universitetlar",
     "rankedIntro": "Wikidata maʼlumotlariga koʻra, QS, THE yoki Shanxay (ARWU) jahon reytinglariga kiradi.",
-    "allTitle": "Barcha oʻquv yurtlari alifbo tartibida"
+    "allTitle": "Barcha oʻquv yurtlari",
+    "otherCountries": "Boshqa davlatlar"
   },
   "Author": {
     "name": "Timur Bershadsky",

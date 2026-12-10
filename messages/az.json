@@ -9,7 +9,8 @@
     "translationUnavailable": "tərcümə yoxdur",
     "translationNotice": "Bu səhifə maşın köməyi ilə sizin dilinizə tərcümə olunub. Səhv görsəniz, xahiş edirik bizə bildirin.",
     "translationReport": "Bildirin",
-    "dismiss": "Bağla"
+    "dismiss": "Bağla",
+    "breadcrumbs": "Naviqasiya yolu"
   },
   "ErrorPage": {
     "title": "Nəsə səhv getdi",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "Bələdçilər və alətlər"
+    },
+    "byCountry": {
+      "title": "Ölkələr üzrə təhsil",
+      "fields": "İxtisas sahələri"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "Təhsil haqqında daha çox: {place}",
     "topFields": "Populyar istiqamətlər",
     "deadlinesLink": "Sənəd təqdimetmə müddətləri: {place}",
-    "articlesTitle": "Məqalələr"
+    "articlesTitle": "Məqalələr",
+    "cardTuition": "Təhsil haqqı, median: ildə {amount}",
+    "cardLiving": "Viza üçün pul: ayda {amount}",
+    "cardDeadline": "Ən yaxın müddət: {date}",
+    "moreCountries": "Daha çox ölkə: proqramlar və müəssisələr"
   },
   "Study": {
     "hubTitle": "{place} ölkəsində təhsil: sahələr üzrə proqramlar",
@@ -1342,7 +1351,16 @@
     "programmesCount": "Proqramlar: {count}",
     "examples": "Məsələn:",
     "allFields": "{country} ölkəsində bütün sahələr",
-    "seoTitle": "{place} ölkəsində {field} təhsili ({programmes})"
+    "seoTitle": "{place} ölkəsində {field} təhsili ({programmes})",
+    "factsTitle": "Qiymətlər, viza üçün pul və müddətlər",
+    "qTuition": "{place}: xaricilər üçün təhsil nə qədərdir?",
+    "aTuition": "YourHEI-dəki müəssisələr ({count}) üzrə median ildə {median} təşkil edir. Onların yarısında adi qiymət {p25} ilə {p75} arasındadır.",
+    "qLiving": "{place}: tələbə vizası üçün nə qədər pul göstərmək lazımdır?",
+    "aLiving": "Ayda ən azı {amount} ({year}). Bu rəsmi minimumdur, orta xərc deyil: real xərclər adətən daha yüksəkdir.",
+    "qBudget": "{place}: bir illik təhsil və yaşayış nə qədər edir?",
+    "aBudget": "Təxminən {total}: median təhsil haqqı üstəgəl viza minimumunun 12 ayı. Böyük şəhərlərdə adətən daha çox xərclənir.",
+    "qDeadline": "{place}: sənəd qəbulunun ən yaxın son tarixi nə vaxtdır?",
+    "aDeadline": "YourHEI təqvimində ən yaxın tarix: {date} (qarşıdakı tarixlər: {count}). Hər proqramın öz müddəti var: rəsmi səhifədə yoxlayın."
   },
   "ForInstitutions": {
     "title": "Universitetlər, kolleclər və məktəblər üçün",
@@ -1491,7 +1509,8 @@
     "allInCountry": "Bütün universitetlər və kolleclər: {place}",
     "rankedTitle": "Dünya reytinqlərindəki universitetlər",
     "rankedIntro": "Wikidata məlumatlarına görə QS, THE və ya Şanxay (ARWU) dünya reytinqlərinə daxildir.",
-    "allTitle": "Bütün təhsil müəssisələri əlifba sırası ilə"
+    "allTitle": "Bütün təhsil müəssisələri",
+    "otherCountries": "Digər ölkələr"
   },
   "Author": {
     "name": "Timur Bershadsky",

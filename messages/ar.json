@@ -9,7 +9,8 @@
     "translationUnavailable": "الترجمة غير متوفرة",
     "translationNotice": "تمت ترجمة هذه الصفحة إلى لغتك بمساعدة الآلة. إذا لاحظت خطأ، فأخبرنا من فضلك.",
     "translationReport": "أخبرنا",
-    "dismiss": "إغلاق"
+    "dismiss": "إغلاق",
+    "breadcrumbs": "مسار التنقل"
   },
   "ErrorPage": {
     "title": "حدث خطأ ما",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "أدلة وأدوات"
+    },
+    "byCountry": {
+      "title": "الدراسة حسب الدولة",
+      "fields": "مجالات الدراسة"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "المزيد عن الدراسة في {place}",
     "topFields": "تخصصات شائعة",
     "deadlinesLink": "مواعيد التقديم في {place}",
-    "articlesTitle": "مقالات"
+    "articlesTitle": "مقالات",
+    "cardTuition": "وسيط الرسوم: {amount} سنويًا",
+    "cardLiving": "المبلغ المطلوب للتأشيرة: {amount} شهريًا",
+    "cardDeadline": "أقرب موعد نهائي: {date}",
+    "moreCountries": "دول أخرى: البرامج والمؤسسات"
   },
   "Study": {
     "hubTitle": "الدراسة في {place}: البرامج حسب المجال",
@@ -1342,7 +1351,16 @@
     "programmesCount": "البرامج: {count}",
     "examples": "مثلًا:",
     "allFields": "كل المجالات في {country}",
-    "seoTitle": "دراسة {field} في {place} ({programmes})"
+    "seoTitle": "دراسة {field} في {place} ({programmes})",
+    "factsTitle": "الأسعار والمبلغ المطلوب للتأشيرة والمواعيد",
+    "qTuition": "كم تبلغ تكلفة الدراسة في {place} للطلاب الأجانب؟",
+    "aTuition": "الوسيط بين المؤسسات على YourHEI ({count}) هو {median} سنويًا. وفي نصفها يتراوح السعر المعتاد بين {p25} و{p75}.",
+    "qLiving": "ما المبلغ الذي يجب إثباته للحصول على تأشيرة الدراسة في {place}؟",
+    "aLiving": "ما لا يقل عن {amount} شهريًا ({year}). هذا هو الحد الأدنى الرسمي وليس متوسط الإنفاق: التكاليف الفعلية أعلى عادةً.",
+    "qBudget": "كم تبلغ تكلفة عام من الدراسة والمعيشة في {place}؟",
+    "aBudget": "نحو {total}: وسيط الرسوم الدراسية مضافًا إليه 12 شهرًا من الحد الأدنى للتأشيرة. وتكون التكاليف أعلى عادةً في المدن الكبرى.",
+    "qDeadline": "متى أقرب موعد نهائي للتقديم في {place}؟",
+    "aDeadline": "أقرب تاريخ في تقويم YourHEI هو {date} (المواعيد القادمة: {count}). لكل برنامج موعده الخاص: تحقق منه في الصفحة الرسمية."
   },
   "ForInstitutions": {
     "title": "للجامعات والكليات والمدارس",
@@ -1491,7 +1509,8 @@
     "allInCountry": "كل الجامعات والكليات: {place}",
     "rankedTitle": "جامعات في التصنيفات العالمية",
     "rankedIntro": "مدرجة في تصنيفات QS أو THE أو شنغهاي (ARWU) العالمية، وفقًا لـ Wikidata.",
-    "allTitle": "جميع المؤسسات أبجديًا"
+    "allTitle": "جميع المؤسسات",
+    "otherCountries": "دول أخرى"
   },
   "Author": {
     "name": "Timur Bershadsky",

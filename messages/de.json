@@ -9,7 +9,8 @@
     "translationUnavailable": "Übersetzung nicht verfügbar",
     "translationNotice": "Diese Seite wurde mit maschineller Hilfe in deine Sprache übersetzt. Wenn dir ein Fehler auffällt, sag uns bitte Bescheid.",
     "translationReport": "Melden",
-    "dismiss": "Schließen"
+    "dismiss": "Schließen",
+    "breadcrumbs": "Pfadnavigation"
   },
   "ErrorPage": {
     "title": "Etwas ist schiefgelaufen",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "Ratgeber und Werkzeuge"
+    },
+    "byCountry": {
+      "title": "Studieren nach Ländern",
+      "fields": "Fachgebiete"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "Mehr zum Studium in {place}",
     "topFields": "Beliebte Fachgebiete",
     "deadlinesLink": "Bewerbungsfristen in {place}",
-    "articlesTitle": "Artikel"
+    "articlesTitle": "Artikel",
+    "cardTuition": "Mittlere Studiengebühr: {amount} im Jahr",
+    "cardLiving": "Geld fürs Visum: {amount} im Monat",
+    "cardDeadline": "Nächste Frist: {date}",
+    "moreCountries": "Weitere Länder: Programme und Hochschulen"
   },
   "Study": {
     "hubTitle": "Studieren in {place}: Programme nach Fachgebiet",
@@ -1342,7 +1351,16 @@
     "programmesCount": "Programme: {count}",
     "examples": "Zum Beispiel:",
     "allFields": "Alle Fachgebiete: {country}",
-    "seoTitle": "{field} studieren in {place}: {programmes, plural, one {# Studiengang} other {# Studiengänge}}, Kosten und Fristen"
+    "seoTitle": "{field} studieren in {place}: {programmes, plural, one {# Studiengang} other {# Studiengänge}}, Kosten und Fristen",
+    "factsTitle": "Preise, Geld fürs Visum und Fristen",
+    "qTuition": "Was kostet ein Studium in {place} für internationale Studierende?",
+    "aTuition": "Der Median der Einrichtungen auf YourHEI ({count}) liegt bei {median} im Jahr. Bei der Hälfte liegt der übliche Preis zwischen {p25} und {p75}.",
+    "qLiving": "Wie viel Geld muss man für das Studienvisum in {place} nachweisen?",
+    "aLiving": "Mindestens {amount} pro Monat ({year}). Das ist das offizielle Minimum, nicht der Durchschnitt: Die tatsächlichen Kosten sind meist höher.",
+    "qBudget": "Was kostet ein Jahr Studium und Leben in {place}?",
+    "aBudget": "Rund {total}: die mittlere Studiengebühr plus 12 Monate des Visum-Minimums. In Großstädten ist es meist mehr.",
+    "qDeadline": "Wann ist die nächste Bewerbungsfrist in {place}?",
+    "aDeadline": "Der {date} ist der nächste Termin im YourHEI-Kalender (anstehende Termine: {count}). Jedes Programm hat seine eigene Frist: Prüfe sie auf der offiziellen Seite."
   },
   "ForInstitutions": {
     "title": "Für Universitäten, Hochschulen und Schulen",
@@ -1491,7 +1509,8 @@
     "allInCountry": "Alle Hochschulen und Colleges in {place}",
     "rankedTitle": "Universitäten in Weltrankings",
     "rankedIntro": "In den Weltrankings von QS, THE oder Shanghai (ARWU) gelistet, laut Wikidata.",
-    "allTitle": "Alle Einrichtungen von A bis Z"
+    "allTitle": "Alle Einrichtungen",
+    "otherCountries": "Weitere Länder"
   },
   "Author": {
     "name": "Timur Bershadsky",

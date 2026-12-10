@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIST_PAGE, MIN_LIST, listCountries, listFromCounts, pageSlugs, pagesOf } from './country-list';
+import { LIST_PAGE, MIN_LIST, listCountries, listFromCounts, pageSlugs, pagesOf, withoutList } from './country-list';
 
 const points = (country: string, n: number) => Array.from({ length: n }, (_, i) => ({ slug: `${country.toLowerCase()}-${String(i).padStart(4, '0')}`, country }));
 
@@ -51,5 +51,12 @@ describe('pageSlugs', () => {
     expect(pageSlugs(all, 'us', 1.5).slugs).toEqual([]);
     expect(pageSlugs(points('NZ', MIN_LIST - 1), 'nz', 1).slugs).toEqual([]);
     expect(pageSlugs(all, 'fr', 1)).toEqual({ slugs: [], total: 0, offered: 0 });
+  });
+});
+
+describe('withoutList', () => {
+  it('keeps only the institutions of the countries too small for a list, in a stable order', () => {
+    const pts = [...points('US', MIN_LIST), { slug: 'b', country: 'JP' }, { slug: 'a', country: 'jp' }, { slug: 'z', country: 'AM' }];
+    expect(withoutList(pts).map((p) => p.slug)).toEqual(['z', 'a', 'b']);
   });
 });

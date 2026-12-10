@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ConsentSettingsLink } from './ConsentSettingsLink';
+import { FooterLanguageLinks } from './FooterLanguageLinks';
 import { Logo } from './Logo';
 
 export function Footer() {
@@ -41,6 +42,7 @@ export function Footer() {
             <li>
               <ConsentSettingsLink />
             </li>
+            <FooterLanguageLinks />
           </ul>
         </nav>
         <p className="text-sm text-footer-muted md:col-span-2">{t('dataCredit')}</p>

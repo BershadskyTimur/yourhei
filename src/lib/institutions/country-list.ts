@@ -54,6 +54,18 @@ export function pageSlugs(points: readonly Point[], country: string, page: numbe
   return { slugs: all.slice((page - 1) * LIST_PAGE, page * LIST_PAGE), ...counts };
 }
 
+/** At most this many links under "other countries" (nine institutions on 10.12.2026). */
+const OTHERS_MAX = 200;
+
+/** The institutions of the countries with too few for a list of their own, by country and address. */
+export function withoutList(points: readonly Point[]): Point[] {
+  const listed = new Set(listCountries(points).map((c) => c.country));
+  return points
+    .filter((p) => !listed.has(p.country.toUpperCase()))
+    .sort((a, b) => a.country.localeCompare(b.country) || a.slug.localeCompare(b.slug))
+    .slice(0, OTHERS_MAX);
+}
+
 export interface ListedInstitution {
   slug: string;
   names: LocalizedText;
@@ -90,4 +102,22 @@ export async function getCountryListPage(country: string, page: number): Promise
   // the order of the list, not of the database answer; a slug the database no longer has is left out
   const items = slugs.flatMap((s) => (bySlug.has(s) ? [bySlug.get(s)!] : []));
   return { items, total, pages: pagesOf(total), offered };
+}
+
+/**
+ * The institutions of the countries without a list, with their names (for /institutions: without it nothing on the site linked to
+ * them). Throws when the database cannot be read, like the lists.
+ */
+export async function getInstitutionsWithoutList(): Promise<{ slug: string; country: string; names: LocalizedText }[]> {
+  const rest = withoutList(await getSitemapPoints());
+  if (rest.length === 0) return [];
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) throw new Error('institutions index: the database is not configured');
+  const supabase = createClient(url, key, publicReadOptions);
+  const { data, error } = await supabase.from('institutions').select('slug, country, names').in('slug', rest.map((p) => p.slug));
+  if (error || !Array.isArray(data)) throw new Error(`institutions index: the database could not be read (${error?.message ?? 'no data'})`);
+  const id = (country: string, slug: string) => `${country.toUpperCase()}/${slug}`;
+  const names = new Map((data as Row[]).filter((r) => str(r.slug) && str(r.country)).map((r) => [id(r.country as string, r.slug as string), texts(r.names)]));
+  return rest.flatMap((p) => (names.has(id(p.country, p.slug)) ? [{ slug: p.slug, country: p.country.toUpperCase(), names: names.get(id(p.country, p.slug))! }] : []));
 }

@@ -9,7 +9,8 @@
     "translationUnavailable": "çeviri yok",
     "translationNotice": "Bu sayfa makine yardımıyla senin diline çevrildi. Bir hata fark edersen lütfen bize bildir.",
     "translationReport": "Bize bildir",
-    "dismiss": "Kapat"
+    "dismiss": "Kapat",
+    "breadcrumbs": "Gezinti yolu"
   },
   "ErrorPage": {
     "title": "Bir şeyler ters gitti",
@@ -122,6 +123,10 @@
     },
     "resources": {
       "title": "Rehberler ve araçlar"
+    },
+    "byCountry": {
+      "title": "Ülkelere göre eğitim",
+      "fields": "Alanlar"
     }
   },
   "Institution": {
@@ -1329,7 +1334,11 @@
     "moreTitle": "{place} eğitimi hakkında daha fazlası",
     "topFields": "Popüler alanlar",
     "deadlinesLink": "{place} başvuru tarihleri",
-    "articlesTitle": "Makaleler"
+    "articlesTitle": "Makaleler",
+    "cardTuition": "Medyan öğrenim ücreti: yılda {amount}",
+    "cardLiving": "Vize için para: ayda {amount}",
+    "cardDeadline": "Sonraki son tarih: {date}",
+    "moreCountries": "Diğer ülkeler: programlar ve kurumlar"
   },
   "Study": {
     "hubTitle": "{place} ülkesinde eğitim: alanlara göre programlar",
@@ -1342,7 +1351,16 @@
     "programmesCount": "Programlar: {count}",
     "examples": "Örneğin:",
     "allFields": "{country} ülkesindeki tüm alanlar",
-    "seoTitle": "{place} ülkesinde {field} eğitimi ({programmes})"
+    "seoTitle": "{place} ülkesinde {field} eğitimi ({programmes})",
+    "factsTitle": "Ücretler, vize için para ve son tarihler",
+    "qTuition": "{place}: uluslararası öğrenciler için eğitim ne kadar?",
+    "aTuition": "YourHEI’deki kurumların ({count}) medyanı yılda {median}. Yarısında olağan ücret {p25} ile {p75} arasındadır.",
+    "qLiving": "{place}: öğrenci vizesi için ne kadar para göstermek gerekir?",
+    "aLiving": "Ayda en az {amount} ({year}). Bu resmî asgari tutardır, ortalama harcama değil: gerçek giderler genellikle daha yüksektir.",
+    "qBudget": "{place}: bir yıllık eğitim ve yaşam ne kadar tutar?",
+    "aBudget": "Yaklaşık {total}: medyan öğrenim ücreti artı vize asgarisinin 12 ayı. Büyük şehirlerde genellikle daha fazla harcanır.",
+    "qDeadline": "{place}: bir sonraki son başvuru tarihi ne zaman?",
+    "aDeadline": "YourHEI takvimindeki en yakın tarih {date} (önümüzdeki tarih sayısı: {count}). Her programın kendi tarihi vardır: resmî sayfadan kontrol et."
   },
   "ForInstitutions": {
     "title": "Üniversiteler, kolejler ve okullar için",
@@ -1491,7 +1509,8 @@
     "allInCountry": "Tüm üniversiteler ve kolejler: {place}",
     "rankedTitle": "Dünya sıralamalarındaki üniversiteler",
     "rankedIntro": "Wikidata'ya göre QS, THE veya Şanghay (ARWU) dünya sıralamalarında yer alıyor.",
-    "allTitle": "Tüm kurumlar A'dan Z'ye"
+    "allTitle": "Tüm kurumlar",
+    "otherCountries": "Diğer ülkeler"
   },
   "Author": {
     "name": "Timur Bershadsky",
