@@ -1491,7 +1491,8 @@
     "allInCountry": "Toutes les universités et tous les collèges {place}",
     "rankedTitle": "Universités des classements mondiaux",
     "rankedIntro": "Présentes dans les classements mondiaux QS, THE ou de Shanghai (ARWU), selon Wikidata.",
-    "allTitle": "Tous les établissements de A à Z"
+    "allTitle": "Tous les établissements de A à Z",
+    "otherTitle": "Établissements d’autres pays"
   },
   "Author": {
     "name": "Timur Bershadsky",

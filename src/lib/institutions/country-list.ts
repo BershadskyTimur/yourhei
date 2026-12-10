@@ -34,6 +34,13 @@ export function listFromCounts(counts: readonly (readonly [string, number])[]): 
     .sort((a, b) => b.count - a.count || a.country.localeCompare(b.country));
 }
 
+/** The countries whose institutions are too few for a list of their own (fewer than MIN_LIST), by code. */
+export function smallCountries(counts: readonly (readonly [string, number])[]): string[] {
+  const by = new Map<string, number>();
+  for (const [country, n] of counts) by.set(country.toUpperCase(), (by.get(country.toUpperCase()) ?? 0) + n);
+  return [...by.entries()].filter(([, n]) => n > 0 && n < MIN_LIST).map(([country]) => country).sort();
+}
+
 /** How many pages a list of `count` institutions has. */
 export const pagesOf = (count: number): number => Math.max(1, Math.ceil(count / LIST_PAGE));
 
@@ -82,4 +89,26 @@ export async function getCountryListPage(country: string, page: number): Promise
   // the order of the list, not of the database answer; a slug the database no longer has is left out
   const items = slugs.flatMap((s) => (bySlug.has(s) ? [bySlug.get(s)!] : []));
   return { items, total, pages: pagesOf(total) };
+}
+
+/**
+ * The institutions of the countries without a list: the index of the lists links to them directly, so that no institution page is
+ * left without a single link. Only a few rows are read. Throws when the database cannot be read, like getCountryListPage.
+ */
+export async function getUnlistedInstitutions(): Promise<{ slug: string; country: string; names: LocalizedText }[]> {
+  const countries = smallCountries(await getSitemapCountryCounts());
+  if (countries.length === 0) return [];
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) throw new Error('institution list: the database is not configured');
+  const supabase = createClient(url, key, publicReadOptions);
+  // programs!inner keeps only institutions with a published programme (the ones the sitemap lists); one programme id is enough
+  const { data, error } = await supabase
+    .from('institutions')
+    .select('slug, country, names, programs!inner(id)')
+    .in('country', countries)
+    .eq('programs.status', 'published')
+    .limit(1, { referencedTable: 'programs' });
+  if (error || !Array.isArray(data)) throw new Error(`institution list: the database could not be read (${error?.message ?? 'no data'})`);
+  return (data as Row[]).flatMap((r) => (str(r.slug) && str(r.country) ? [{ slug: r.slug as string, country: (r.country as string).toUpperCase(), names: texts(r.names) }] : []));
 }

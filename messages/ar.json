@@ -1491,7 +1491,8 @@
     "allInCountry": "كل الجامعات والكليات: {place}",
     "rankedTitle": "جامعات في التصنيفات العالمية",
     "rankedIntro": "مدرجة في تصنيفات QS أو THE أو شنغهاي (ARWU) العالمية، وفقًا لـ Wikidata.",
-    "allTitle": "جميع المؤسسات أبجديًا"
+    "allTitle": "جميع المؤسسات أبجديًا",
+    "otherTitle": "مؤسسات في بلدان أخرى"
   },
   "Author": {
     "name": "Timur Bershadsky",

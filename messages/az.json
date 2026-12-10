@@ -1491,7 +1491,8 @@
     "allInCountry": "Bütün universitetlər və kolleclər: {place}",
     "rankedTitle": "Dünya reytinqlərindəki universitetlər",
     "rankedIntro": "Wikidata məlumatlarına görə QS, THE və ya Şanxay (ARWU) dünya reytinqlərinə daxildir.",
-    "allTitle": "Bütün təhsil müəssisələri əlifba sırası ilə"
+    "allTitle": "Bütün təhsil müəssisələri əlifba sırası ilə",
+    "otherTitle": "Digər ölkələrdəki təhsil müəssisələri"
   },
   "Author": {
     "name": "Timur Bershadsky",
