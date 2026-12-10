@@ -15,6 +15,7 @@ import { formatTuitionRange } from '@/lib/seo/tuition-range';
 import { codeOfSlug, comboOf, fieldSlug, type StudyCombo } from '@/lib/study/combos';
 import { getStudyInstitutions } from '@/lib/study/get';
 import { isIndexedStudyField } from '@/lib/seo/low-value-institutions';
+import { studyFieldLocales } from '@/lib/seo/offered-pages';
 import { iscedEntry, labelFor } from '@/lib/survey/references';
 
 // Rebuilt once a day; no page is built in advance (each one is built on the first visit and cached).
@@ -59,6 +60,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     // only a field with enough indexed institutions is offered (decision of 01.12.2026: thin field pages were 19% of the pages Google
     // crawled and left out); the rest stay open to visitors with "noindex, follow" and are not in the sitemap
     noindex: !isIndexedStudyField(r.cc, r.code),
+    // the Russian versions are closed for the time being (offered-pages.ts)
+    locales: studyFieldLocales(r.cc, r.code),
   });
 }
 

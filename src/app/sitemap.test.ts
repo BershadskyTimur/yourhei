@@ -5,6 +5,8 @@ import thin from '../../data/generated/thin-institutions.json';
 import { PROTECTED_SLUGS } from '@/lib/seo/protected-slugs';
 import { COMBOS, fieldSlug } from '@/lib/study/combos';
 import { isIndexedStudyField } from '@/lib/seo/low-value-institutions';
+import { isOfferedList, isOfferedStudyCountry, offeredCount, studyFieldLocales } from '@/lib/seo/offered-pages';
+import { studyCountries } from '@/lib/study/combos';
 
 // The guard of docs/SEO_QA_PLAYBOOK.md: whatever changes, the sitemaps must never again list the pages kept out of search
 // (schools, vocational and language schools, Pty and unranked colleges, thin pages, list pages 2+, sign-in, thin study pages).
@@ -52,6 +54,18 @@ describe('the sitemaps (SEO QA guard)', () => {
       const path = `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`;
       expect(all.some((u) => u.endsWith(path))).toBe(isIndexedStudyField(c.country, c.code));
     }
+  });
+  it('list the Russian version of a field page only where it is offered', () => {
+    for (const c of COMBOS) {
+      const path = `/ru/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`;
+      expect(all.some((u) => u.endsWith(path)), path).toBe(isIndexedStudyField(c.country, c.code) && studyFieldLocales(c.country, c.code) === undefined);
+    }
+  });
+  it('list a country only where its hubs are offered (list of institutions, "Study in <country>")', () => {
+    for (const cc of new Set([...IN, ...OUT].map((p) => p.country))) {
+      expect(all.some((u) => u.endsWith(`/en/institutions/${cc.toLowerCase()}`)), cc).toBe(isOfferedList(offeredCount([...IN, ...OUT], cc)));
+    }
+    for (const cc of studyCountries()) expect(all.some((u) => u.endsWith(`/en/study/${cc.toLowerCase()}`)), cc).toBe(isOfferedStudyCountry(cc));
   });
   it('give institutions no <lastmod> (the load dates of October are not real changes)', async () => {
     for (const id of [1, 2]) for (const e of await sitemap({ id: Promise.resolve(String(id)) })) expect(e.lastModified).toBeUndefined();

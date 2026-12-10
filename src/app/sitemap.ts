@@ -14,6 +14,7 @@ import { listCountries } from '@/lib/institutions/country-list';
 import { isListedOutOfIndex } from '@/lib/seo/institution-index';
 import { isIndexedStudyField } from '@/lib/seo/low-value-institutions';
 import { SITEMAP_IDS } from '@/lib/institutions/sitemap';
+import { isOfferedList, isOfferedStudyCountry, offeredCount, studyFieldLocales } from '@/lib/seo/offered-pages';
 import { RESEARCH_PATH } from '@/lib/research/study-cost';
 
 export const revalidate = 86400;
@@ -24,7 +25,7 @@ export const revalidate = 86400;
 //   /sitemap/1.xml  the Russian pages of the institutions offered to search engines,
 //   /sitemap/2.xml  the English ones.
 // Pages with "noindex" are never listed: thin, school and low-value institutions (institution-index.ts), pages 2, 3 … of the
-// lists, and study pages of a field with too few indexed institutions. No institution gets a <lastmod>: the database dates are
+// lists, study pages of a field with too few indexed institutions, and the hubs of offered-pages.ts. No institution gets a <lastmod>: the database dates are
 // those of the data load, not of a change a visitor would see.
 const STATIC_PAGES = ['', '/catalog', '/scholarships', '/countries', '/for-institutions', '/methodology', '/about', AUTHOR_PATH, '/contact', '/privacy', '/terms'];
 
@@ -36,11 +37,13 @@ type Entry = { path: string; lastModified?: string; only?: readonly string[] };
 
 /** The editorial pages and hubs, in every language they are offered in. */
 function editorialPages(items: { slug: string; country: string }[]): Entry[] {
-  const lists = listCountries(items).map((c) => `/institutions/${c.country.toLowerCase()}`);
+  const lists = listCountries(items).filter((c) => isOfferedList(offeredCount(items, c.country))).map((c) => `/institutions/${c.country.toLowerCase()}`);
   const deadlines = countriesWithDeadlines().flatMap((c) => [`/deadlines/${c.country.toLowerCase()}`, ...monthsOfCountry(c.country).filter((m) => isIndexedMonth(m.count)).map((m) => `/deadlines/${c.country.toLowerCase()}/${m.month}`)]);
-  const study = [...studyCountries().map((c) => `/study/${c.toLowerCase()}`), ...COMBOS.filter((c) => isIndexedStudyField(c.country, c.code)).map((c) => `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`)];
+  const study = studyCountries().filter((c) => isOfferedStudyCountry(c)).map((c) => `/study/${c.toLowerCase()}`);
+  const fields = COMBOS.filter((c) => isIndexedStudyField(c.country, c.code)).map((c) => ({ path: `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`, only: studyFieldLocales(c.country, c.code) }));
   return [
     ...[...STATIC_PAGES, RESEARCH_PATH, '/blog', '/deadlines', '/checklist', '/institutions', ...lists, ...deadlines, ...GUIDES.map((g) => `/countries/${g.country.toLowerCase()}`), ...study].map((path) => ({ path })),
+    ...fields,
     ...publishedArticles().map((a) => ({ path: `/blog/${a.slug}`, lastModified: a.updated, only: articleLocales(a, routing.locales) })),
   ];
 }

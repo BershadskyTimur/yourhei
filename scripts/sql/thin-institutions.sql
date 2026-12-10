@@ -21,10 +21,19 @@ with known as (
           and (t->>'amount') ~ '^[0-9]+(\.[0-9]+)?$' and (t->>'amount')::numeric > 0
           and (t->>'period' in ('year', 'semester') or (t->>'period' = 'total' and coalesce(p.duration_years, 0) > 0))
       )
-      -- an application date from today on
+      -- an application date from today on, among the dates the page shows (visibleDeadlines in src/lib/institutions/deadlines.ts):
+      -- those for students from abroad ("international", "all" or not said); EU or domestic dates only when there is no other
+      -- (until 10.12.2026 an EU-only date counted here but not on the page, so NHL Stenden was in the sitemap with "noindex")
       or exists (
         select 1 from jsonb_array_elements(case when jsonb_typeof(p.deadlines) = 'array' then p.deadlines else '[]'::jsonb end) d
         where coalesce(d->>'intake', '') <> '' and coalesce(d->>'date', '') >= to_char(current_date, 'YYYY-MM-DD')
+          and (
+            coalesce(d->>'applies_to', 'all') in ('all', 'international')
+            or not exists (
+              select 1 from jsonb_array_elements(case when jsonb_typeof(p.deadlines) = 'array' then p.deadlines else '[]'::jsonb end) x
+              where coalesce(x->>'date', '') <> '' and coalesce(x->>'applies_to', 'all') in ('all', 'international')
+            )
+          )
       )
     )
 ), thin as (

@@ -12,6 +12,7 @@ import { routing } from '@/i18n/routing';
 import { COUNTRY_CODES } from '@/lib/countries';
 import { combosOfCountry, fieldSlug } from '@/lib/study/combos';
 import { getListCountries } from '@/lib/institutions/country-list';
+import { isOfferedStudyCountry } from '@/lib/seo/offered-pages';
 import { iscedEntry, labelFor } from '@/lib/survey/references';
 
 export const revalidate = 86400;
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const combos = combosOfCountry(code);
   const fields = combos.length;
   const programmes = combos.reduce((n, c) => n + c.programmes, 0);
-  return seoMetadata({ locale, path: `/study/${country.toLowerCase()}`, title: t('hubTitle', { country: name, place: placeIn(locale, code, name) }), description: trimDescription((await getTranslations({ locale, namespace: 'Seo' }))('studyHubDescription', { fields, programmes, place: placeIn(locale, code, name) })) });
+  return seoMetadata({ locale, path: `/study/${country.toLowerCase()}`, title: t('hubTitle', { country: name, place: placeIn(locale, code, name) }), description: trimDescription((await getTranslations({ locale, namespace: 'Seo' }))('studyHubDescription', { fields, programmes, place: placeIn(locale, code, name) })), noindex: !isOfferedStudyCountry(code) });
 }
 
 /** Every field of study with programmes in a country. */

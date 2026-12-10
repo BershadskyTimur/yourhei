@@ -1,6 +1,6 @@
 {
  "generated": "2026-11-17",
- "count": 729,
+ "count": 730,
  "rule": "Published institutions with published programmes, none of which has a yearly price for students from abroad, is free, or has an application deadline from the generation date on. Their pages carry noindex (src/lib/seo/institution-meta.ts, isThinInstitution) and are left out of the sitemap. Regenerate with scripts/sql/thin-institutions.sql after loading data.",
  "items": {
   "au": [
@@ -426,6 +426,7 @@
    "artez-university-of-the-arts-nl",
    "fontys-university-of-applied-sciences",
    "ihe-delft-institute-for-water-education-nl",
+   "nhl-stenden-university-of-applied-sciences-nl",
    "wageningen-university-research"
   ],
   "pr": [

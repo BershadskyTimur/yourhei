@@ -50,6 +50,6 @@ describe('pageSlugs', () => {
     expect(pageSlugs(all, 'us', 0).slugs).toEqual([]);
     expect(pageSlugs(all, 'us', 1.5).slugs).toEqual([]);
     expect(pageSlugs(points('NZ', MIN_LIST - 1), 'nz', 1).slugs).toEqual([]);
-    expect(pageSlugs(all, 'fr', 1)).toEqual({ slugs: [], total: 0 });
+    expect(pageSlugs(all, 'fr', 1)).toEqual({ slugs: [], total: 0, offered: 0 });
   });
 });

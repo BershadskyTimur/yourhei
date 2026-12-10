@@ -9,6 +9,7 @@ import type { CountryListPage } from '@/lib/institutions/country-list';
 import { placeIn } from '@/lib/seo/place';
 import { breadcrumbList } from '@/lib/seo/structured';
 import { combosOfCountry } from '@/lib/study/combos';
+import { isOfferedList } from '@/lib/seo/offered-pages';
 import { RANKED, ofCountry } from '@/lib/institutions/ranked';
 
 /** How many ranked institutions the first page of a country's list links to above the full list. */
@@ -30,8 +31,9 @@ export async function listMetadata(locale: string, country: string, page: number
     path: listPath(cc, page),
     title: page > 1 ? fitTitle([t('pageTitle', { title: full, page }), t('pageTitle', { title: short, page })]) : fitTitle([full, short]),
     description: trimDescription(t('countryIntro', { count: list.total, place })),
-    // pages 2, 3 … are for crawling the links, not for the results: "noindex, follow" and not in the sitemap (decision of 01.12.2026)
-    noindex: page > 1,
+    // pages 2, 3 … are for crawling the links, not for the results: "noindex, follow" and not in the sitemap (decision of 01.12.2026);
+    // the same for a list with almost no offered institution pages to link to (decision of 10.12.2026, offered-pages.ts)
+    noindex: page > 1 || !isOfferedList(list.offered),
   });
 }
 
