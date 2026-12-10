@@ -1,10 +1,10 @@
 import type { Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
-/** Reads NEXT_PUBLIC_SUPABASE_URL from .env.local (the same file the site uses). */
+/** The project address: NEXT_PUBLIC_SUPABASE_URL of the environment, else of .env.local (the same file the site uses). */
 function supabaseRef(): { url: string; ref: string } {
-  const env = readFileSync('.env.local', 'utf8');
-  const url = /^NEXT_PUBLIC_SUPABASE_URL=(.+)$/m.exec(env)?.[1].trim() ?? 'https://example.supabase.co';
+  const env = existsSync('.env.local') ? readFileSync('.env.local', 'utf8') : '';
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? /^NEXT_PUBLIC_SUPABASE_URL=(.+)$/m.exec(env)?.[1].trim() ?? 'https://example.supabase.co';
   return { url, ref: new URL(url).hostname.split('.')[0] };
 }
 

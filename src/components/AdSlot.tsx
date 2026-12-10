@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { AdPlace } from './AdPlace';
 
 /**
  * A reserved place for an advertisement (SPEC.md section 1: the layout must leave room for ads).
@@ -21,12 +22,11 @@ export function AdSlot({ kind, className = '' }: { kind: AdKind; className?: str
   const size = SIZES[kind];
   return (
     // The words "Advertisement" and the size are drawn by the style sheet (globals.css) from the data attributes, not
-    // written into the page: until real ads fill the place, the text of the page stays free of them for search engines.
-    <aside
-      aria-label={t('label')}
-      data-ad-slot={kind}
-      data-ad-label={t('label')}
-      data-ad-size={size.label}
+    // written into the page.
+    <AdPlace
+      kind={kind}
+      label={t('label')}
+      size={size.label}
       className={`mx-auto flex flex-col items-center justify-center rounded-lg border border-[var(--ad-border)] bg-[var(--ad-bg)] text-center ${size.box} ${className}`}
     />
   );
