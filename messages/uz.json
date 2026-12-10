@@ -1335,7 +1335,7 @@
     "topFields": "Mashhur yo‘nalishlar",
     "deadlinesLink": "Hujjat topshirish muddatlari: {place}",
     "articlesTitle": "Maqolalar",
-    "cardTuition": "O‘qish, mediana: yiliga {amount}",
+    "cardTuition": "Pullik o‘qish, mediana: yiliga {amount}",
     "cardLiving": "Viza uchun pul: oyiga {amount}",
     "cardDeadline": "Eng yaqin muddat: {date}",
     "moreCountries": "Yana davlatlar: dasturlar va muassasalar"
@@ -1354,11 +1354,11 @@
     "seoTitle": "{place} mamlakatida {field} o‘qish ({programmes})",
     "factsTitle": "Narxlar, viza uchun pul va muddatlar",
     "qTuition": "{place}: xorijliklar uchun o‘qish qancha turadi?",
-    "aTuition": "YourHEI’dagi muassasalar ({count}) bo‘yicha mediana yiliga {median}. Ularning yarmida odatiy narx {p25} dan {p75} gacha.",
+    "aTuition": "YourHEI’da pullik dasturlari bor muassasalar ({count}) bo‘yicha mediana yiliga {median}; bepul dasturlar hisobga olinmagan. Ularning yarmida odatiy narx {p25} dan {p75} gacha.",
     "qLiving": "{place}: talaba vizasi uchun qancha pul ko‘rsatish kerak?",
     "aLiving": "Oyiga kamida {amount} ({year}). Bu rasmiy minimum, o‘rtacha xarajat emas: haqiqiy xarajatlar odatda yuqoriroq.",
     "qBudget": "{place}: bir yillik o‘qish va yashash qancha bo‘ladi?",
-    "aBudget": "Taxminan {total}: o‘qish narxining medianasi va viza minimumining 12 oyi. Katta shaharlarda odatda ko‘proq ketadi.",
+    "aBudget": "Pullik dasturda taxminan {total}: o‘qish narxining medianasi va viza minimumining 12 oyi. Bepul dasturda faqat yashash xarajatlari qoladi.",
     "qDeadline": "{place}: eng yaqin ariza muddati qachon?",
     "aDeadline": "YourHEI taqvimidagi eng yaqin sana — {date} (oldindagi sanalar: {count}). Har bir dasturning o‘z muddati bor: rasmiy sahifadan tekshiring."
   },

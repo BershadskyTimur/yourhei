@@ -1335,7 +1335,7 @@
     "topFields": "Populyar istiqamətlər",
     "deadlinesLink": "Sənəd təqdimetmə müddətləri: {place}",
     "articlesTitle": "Məqalələr",
-    "cardTuition": "Təhsil haqqı, median: ildə {amount}",
+    "cardTuition": "Ödənişli təhsil, median: ildə {amount}",
     "cardLiving": "Viza üçün pul: ayda {amount}",
     "cardDeadline": "Ən yaxın müddət: {date}",
     "moreCountries": "Daha çox ölkə: proqramlar və müəssisələr"
@@ -1354,11 +1354,11 @@
     "seoTitle": "{place} ölkəsində {field} təhsili ({programmes})",
     "factsTitle": "Qiymətlər, viza üçün pul və müddətlər",
     "qTuition": "{place}: xaricilər üçün təhsil nə qədərdir?",
-    "aTuition": "YourHEI-dəki müəssisələr ({count}) üzrə median ildə {median} təşkil edir. Onların yarısında adi qiymət {p25} ilə {p75} arasındadır.",
+    "aTuition": "YourHEI-də ödənişli proqramı olan müəssisələr ({count}) üzrə median ildə {median} təşkil edir; pulsuz proqramlar hesaba alınmır. Onların yarısında adi qiymət {p25} ilə {p75} arasındadır.",
     "qLiving": "{place}: tələbə vizası üçün nə qədər pul göstərmək lazımdır?",
     "aLiving": "Ayda ən azı {amount} ({year}). Bu rəsmi minimumdur, orta xərc deyil: real xərclər adətən daha yüksəkdir.",
     "qBudget": "{place}: bir illik təhsil və yaşayış nə qədər edir?",
-    "aBudget": "Təxminən {total}: median təhsil haqqı üstəgəl viza minimumunun 12 ayı. Böyük şəhərlərdə adətən daha çox xərclənir.",
+    "aBudget": "Ödənişli proqramda təxminən {total}: median təhsil haqqı üstəgəl viza minimumunun 12 ayı. Pulsuz proqramda yalnız yaşayış xərcləri qalır.",
     "qDeadline": "{place}: sənəd qəbulunun ən yaxın son tarixi nə vaxtdır?",
     "aDeadline": "YourHEI təqvimində ən yaxın tarix: {date} (qarşıdakı tarixlər: {count}). Hər proqramın öz müddəti var: rəsmi səhifədə yoxlayın."
   },

@@ -1335,7 +1335,7 @@
     "topFields": "Popüler alanlar",
     "deadlinesLink": "{place} başvuru tarihleri",
     "articlesTitle": "Makaleler",
-    "cardTuition": "Medyan öğrenim ücreti: yılda {amount}",
+    "cardTuition": "Ücretli eğitim, medyan: yılda {amount}",
     "cardLiving": "Vize için para: ayda {amount}",
     "cardDeadline": "Sonraki son tarih: {date}",
     "moreCountries": "Diğer ülkeler: programlar ve kurumlar"
@@ -1354,11 +1354,11 @@
     "seoTitle": "{place} ülkesinde {field} eğitimi ({programmes})",
     "factsTitle": "Ücretler, vize için para ve son tarihler",
     "qTuition": "{place}: uluslararası öğrenciler için eğitim ne kadar?",
-    "aTuition": "YourHEI’deki kurumların ({count}) medyanı yılda {median}. Yarısında olağan ücret {p25} ile {p75} arasındadır.",
+    "aTuition": "YourHEI’de ücretli programı olan kurumların ({count}) medyanı yılda {median}; ücretsiz programlar hesaba katılmaz. Yarısında olağan ücret {p25} ile {p75} arasındadır.",
     "qLiving": "{place}: öğrenci vizesi için ne kadar para göstermek gerekir?",
     "aLiving": "Ayda en az {amount} ({year}). Bu resmî asgari tutardır, ortalama harcama değil: gerçek giderler genellikle daha yüksektir.",
     "qBudget": "{place}: bir yıllık eğitim ve yaşam ne kadar tutar?",
-    "aBudget": "Yaklaşık {total}: medyan öğrenim ücreti artı vize asgarisinin 12 ayı. Büyük şehirlerde genellikle daha fazla harcanır.",
+    "aBudget": "Ücretli bir programda yaklaşık {total}: medyan öğrenim ücreti artı vize asgarisinin 12 ayı. Ücretsiz bir programda yalnızca yaşam giderleri kalır.",
     "qDeadline": "{place}: bir sonraki son başvuru tarihi ne zaman?",
     "aDeadline": "YourHEI takvimindeki en yakın tarih {date} (önümüzdeki tarih sayısı: {count}). Her programın kendi tarihi vardır: resmî sayfadan kontrol et."
   },

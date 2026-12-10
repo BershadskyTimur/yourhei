@@ -1335,7 +1335,7 @@
     "topFields": "Áreas populares",
     "deadlinesLink": "Plazos de solicitud en {place}",
     "articlesTitle": "Artículos",
-    "cardTuition": "Matrícula mediana: {amount} al año",
+    "cardTuition": "Matrícula de pago, mediana: {amount} al año",
     "cardLiving": "Dinero para el visado: {amount} al mes",
     "cardDeadline": "Próximo plazo: {date}",
     "moreCountries": "Más países: programas e instituciones"
@@ -1354,11 +1354,11 @@
     "seoTitle": "Estudiar {field} en {place}: {programmes, plural, one {# programa} other {# programas}}, precios y plazos",
     "factsTitle": "Precios, dinero para el visado y plazos",
     "qTuition": "¿Cuánto cuesta estudiar en {place} siendo extranjero?",
-    "aTuition": "La mediana entre las instituciones de YourHEI ({count}) es de {median} al año. En la mitad de ellas el precio habitual está entre {p25} y {p75}.",
+    "aTuition": "La mediana entre las instituciones de YourHEI con programas de pago ({count}) es de {median} al año; los programas gratuitos no cuentan. En la mitad de ellas el precio habitual está entre {p25} y {p75}.",
     "qLiving": "¿Cuánto dinero hay que demostrar para el visado de estudios en {place}?",
     "aLiving": "Al menos {amount} al mes ({year}). Es el mínimo oficial, no el gasto medio: los gastos reales suelen ser mayores.",
     "qBudget": "¿Cuánto suman un año de estudios y de vida en {place}?",
-    "aBudget": "Unos {total}: la matrícula mediana más 12 meses del mínimo exigido para el visado. En las grandes ciudades se suele gastar más.",
+    "aBudget": "Unos {total} en un programa de pago: la matrícula mediana más 12 meses del mínimo del visado. En un programa gratuito solo quedan los gastos de vida.",
     "qDeadline": "¿Cuándo vence el próximo plazo de solicitud en {place}?",
     "aDeadline": "El {date} es la fecha más próxima del calendario de YourHEI (fechas por venir: {count}). Cada programa tiene su plazo: compruébalo en la página oficial."
   },

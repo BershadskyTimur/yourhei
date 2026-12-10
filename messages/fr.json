@@ -1335,7 +1335,7 @@
     "topFields": "Domaines populaires",
     "deadlinesLink": "Dates limites de candidature {place}",
     "articlesTitle": "Articles",
-    "cardTuition": "Frais médians : {amount} par an",
+    "cardTuition": "Programmes payants, médiane : {amount} par an",
     "cardLiving": "Ressources pour le visa : {amount} par mois",
     "cardDeadline": "Prochaine date limite : {date}",
     "moreCountries": "Autres pays : programmes et établissements"
@@ -1354,11 +1354,11 @@
     "seoTitle": "Étudier {field} {place} : {programmes, plural, one {# programme} other {# programmes}}, frais et dates",
     "factsTitle": "Prix, ressources pour le visa et dates limites",
     "qTuition": "Combien coûtent les études {place} pour un étudiant étranger ?",
-    "aTuition": "La médiane des établissements présents sur YourHEI ({count}) est de {median} par an. Pour la moitié d’entre eux, le prix habituel se situe entre {p25} et {p75}.",
+    "aTuition": "La médiane des établissements de YourHEI ayant des programmes payants ({count}) est de {median} par an ; les programmes gratuits ne comptent pas. Pour la moitié d’entre eux, le prix habituel se situe entre {p25} et {p75}.",
     "qLiving": "Quelles ressources faut-il justifier pour un visa d’études {place} ?",
     "aLiving": "Au moins {amount} par mois ({year}). C’est le minimum officiel, pas la dépense moyenne : les frais réels sont généralement plus élevés.",
     "qBudget": "Combien coûte une année d’études et de vie {place} ?",
-    "aBudget": "Environ {total} : les frais de scolarité médians plus 12 mois du minimum exigé pour le visa. Dans les grandes villes, on dépense souvent plus.",
+    "aBudget": "Environ {total} pour un programme payant : les frais médians plus 12 mois du minimum exigé pour le visa. Pour un programme gratuit, il ne reste que les frais de vie.",
     "qDeadline": "Quelle est la prochaine date limite de candidature {place} ?",
     "aDeadline": "Le {date} est la date la plus proche du calendrier YourHEI (dates à venir : {count}). Chaque programme a la sienne : vérifiez-la sur la page officielle."
   },
