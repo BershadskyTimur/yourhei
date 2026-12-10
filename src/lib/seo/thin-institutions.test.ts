@@ -22,3 +22,24 @@ describe('the list of thin institution pages (sitemap)', () => {
     }
   });
 });
+
+describe('institutions offered only while an application date is ahead', () => {
+  const expiring = Object.entries(data.expiring as Record<string, Record<string, string>>).flatMap(([c, m]) => Object.entries(m).map(([s, d]) => [c, s, d] as const));
+
+  it('are listed once, are not already thin and have an ISO date after the list was made', () => {
+    expect(expiring.length).toBeGreaterThan(0);
+    for (const [country, slug, date] of expiring) {
+      expect(country).toMatch(/^[a-z]{2}$/);
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(date >= data.generated).toBe(true);
+      expect((data.items as Record<string, string[]>)[country] ?? []).not.toContain(slug);
+    }
+  });
+
+  it('stay in the sitemap up to the date and leave it the day after', () => {
+    const [country, slug, date] = expiring[0];
+    const after = new Date(new Date(`${date}T00:00:00Z`).getTime() + 86_400_000).toISOString().slice(0, 10);
+    expect(isListedThin(country, slug, date)).toBe(false);
+    expect(isListedThin(country.toUpperCase(), slug, after)).toBe(true);
+  });
+});
