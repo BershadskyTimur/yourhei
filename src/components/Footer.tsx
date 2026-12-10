@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ConsentSettingsLink } from './ConsentSettingsLink';
+import { FooterLanguages } from './FooterLanguages';
 import { Logo } from './Logo';
 
 export function Footer() {
@@ -38,6 +39,7 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <FooterLanguages />
             <li>
               <ConsentSettingsLink />
             </li>
