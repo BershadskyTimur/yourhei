@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { fitTitle, seoMetadata, trimDescription } from '@/lib/seo/metadata';
-import { JsonLd } from '@/components/JsonLd';
 import { PageShell } from '@/components/PageShell';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Link } from '@/i18n/navigation';
 import { pickLocalized } from '@/lib/institutions/localized';
 import type { CountryListPage } from '@/lib/institutions/country-list';
 import { placeIn } from '@/lib/seo/place';
-import { breadcrumbList } from '@/lib/seo/structured';
 import { combosOfCountry } from '@/lib/study/combos';
 import { isOfferedList } from '@/lib/seo/offered-pages';
 import { RANKED, ofCountry } from '@/lib/institutions/ranked';
@@ -51,15 +50,20 @@ export async function InstitutionListPage({ locale, country, page, list }: { loc
   const ranked = page === 1 ? ofCountry(RANKED, cc, RANKED_ON_LIST) : [];
 
   return (
-    <PageShell title={title}>
-      <JsonLd
-        data={breadcrumbList(locale, [
+    <PageShell
+      title={title}
+      trail={
+        <Breadcrumbs
+          locale={locale}
+          crumbs={[
           { name: 'YourHEI', path: '' },
           { name: t('indexTitle'), path: '/institutions' },
           { name, path: listPath(cc, 1) },
           ...(page > 1 ? [{ name: title, path: listPath(cc, page) }] : []),
-        ])}
-      />
+        ]}
+        />
+      }
+    >
       <p>{t('countryIntro', { count: list.total, place })}</p>
 
       {ranked.length > 0 && (

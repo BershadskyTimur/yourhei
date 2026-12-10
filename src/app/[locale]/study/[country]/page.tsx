@@ -1,5 +1,3 @@
-import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbList } from '@/lib/seo/structured';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import type { Metadata } from 'next';
 import { placeIn } from '@/lib/seo/place';
@@ -7,9 +5,11 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { PageShell } from '@/components/PageShell';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { COUNTRY_CODES } from '@/lib/countries';
+import { guideOf } from '@/lib/countries-guide/guides';
 import { combosOfCountry, fieldSlug } from '@/lib/study/combos';
 import { getListCountries } from '@/lib/institutions/country-list';
 import { isOfferedStudyCountry } from '@/lib/seo/offered-pages';
@@ -53,10 +53,16 @@ export default async function StudyCountryPage({ params }: { params: Params }) {
     .sort((a, b) => b.programmes - a.programmes || collator.compare(a.label, b.label));
   const programmes = combos.reduce((n, c) => n + c.programmes, 0);
   const hasList = (await getListCountries()).some((c) => c.country === code);
+  // the country above this page: its list of institutions, or its guide
+  const countryPath = hasList ? `/institutions/${code.toLowerCase()}` : guideOf(code) ? `/countries/${code.toLowerCase()}` : null;
+  const crumbs = [
+    { name: 'YourHEI', path: '' },
+    ...(countryPath ? [{ name, path: countryPath }] : []),
+    { name: t('hubTitle', { country: name, place: placeIn(locale, code, name) }), path: `/study/${code.toLowerCase()}` },
+  ];
   const tList = await getTranslations('InstitutionsList');
   return (
-    <PageShell title={t('hubTitle', { country: name, place: placeIn(locale, code, name) })}>
-      <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name, path: `/study/${country.toLowerCase()}` }])} />
+    <PageShell title={t('hubTitle', { country: name, place: placeIn(locale, code, name) })} trail={<Breadcrumbs locale={locale} crumbs={crumbs} />}>
       <p>{t('hubIntro', { fields: combos.length, programmes })}</p>
       <ul className="grid gap-3 text-base sm:grid-cols-2">
         {fields.map((f) => (

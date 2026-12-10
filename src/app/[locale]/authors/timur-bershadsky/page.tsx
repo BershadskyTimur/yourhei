@@ -5,12 +5,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
 import { PageShell } from '@/components/PageShell';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { AUTHOR_PATH, contactEmail } from '@/lib/about/author';
 import { bodyOf, publishedArticles } from '@/lib/blog/posts';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
-import { breadcrumbList, personLd } from '@/lib/seo/structured';
+import { personLd } from '@/lib/seo/structured';
 
 // The list of articles grows on their publication days, like the blog: rebuilt every hour.
 export const revalidate = 3600;
@@ -37,9 +38,8 @@ export default async function AuthorPage({ params }: { params: Params }) {
   const mail = (chunks: ReactNode) => <a href={`mailto:${email}`} className="font-semibold text-accent-text underline underline-offset-4">{chunks}</a>;
 
   return (
-    <PageShell title={t('name')} banner={locale !== 'ru' && locale !== 'en' ? tAbout('machineNotice') : undefined}>
+    <PageShell title={t('name')} banner={locale !== 'ru' && locale !== 'en' ? tAbout('machineNotice') : undefined} trail={<Breadcrumbs locale={locale} crumbs={[{ name: 'YourHEI', path: '' }, { name: tAbout('title'), path: '/about' }, { name: t('name'), path: AUTHOR_PATH }]} />}>
       <JsonLd data={personLd(locale, t('name'), t('role'), t('bio'), email)} />
-      <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name: tAbout('title'), path: '/about' }, { name: t('name'), path: AUTHOR_PATH }])} />
       <p className="font-medium text-text">{t('role')}</p>
       <p>{t('bio')}</p>
       <p className="text-base">{t('bioWork')}</p>

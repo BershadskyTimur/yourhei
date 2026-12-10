@@ -3,14 +3,13 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { DeadlineList } from '@/components/DeadlineList';
-import { JsonLd } from '@/components/JsonLd';
 import { Link } from '@/i18n/navigation';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { routing } from '@/i18n/routing';
 import { DEADLINES_BUILT, countriesWithDeadlines, isIndexedMonth, monthsOfCountry, ofMonth } from '@/lib/deadlines/deadlines';
 import { dateBeforeStop } from '@/lib/date-text';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { placeIn } from '@/lib/seo/place';
-import { breadcrumbList } from '@/lib/seo/structured';
 
 export const revalidate = 86400;
 
@@ -71,17 +70,15 @@ export default async function DeadlinesMonthPage({ params }: { params: Params })
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <JsonLd
-        data={breadcrumbList(locale, [
+      <Breadcrumbs
+        locale={locale}
+        crumbs={[
           { name: 'YourHEI', path: '' },
           { name: t('title'), path: '/deadlines' },
           { name, path: `/deadlines/${code}` },
           { name: label, path: `/deadlines/${code}/${month}` },
-        ])}
+        ]}
       />
-      <p className="text-sm">
-        <Link href={`/deadlines/${code}`} className="font-semibold text-accent-text underline underline-offset-4">← {name}</Link>
-      </p>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight text-text sm:text-4xl">{tSeo('deadlinesMonthTitle', { place: placeIn(locale, country, name), month: label })}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted">{t('countryIntro', { country: name, count: rows.length, institutions })}</p>
       <p className="mt-4 rounded-lg border border-line bg-accent-soft px-4 py-3 text-sm text-text">{t('note')}</p>

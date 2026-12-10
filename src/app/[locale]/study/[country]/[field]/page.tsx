@@ -1,5 +1,3 @@
-import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbList } from '@/lib/seo/structured';
 import { fitTitle, seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import type { Metadata } from 'next';
 import { placeIn } from '@/lib/seo/place';
@@ -7,6 +5,7 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { PageShell } from '@/components/PageShell';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { COUNTRY_CODES } from '@/lib/countries';
@@ -86,8 +85,7 @@ export default async function StudyFieldPage({ params }: { params: Params }) {
   if (institutions.length === 0) notFound();
 
   return (
-    <PageShell title={t('pageTitle', { field: label, country: name, place: placeIn(locale, r.cc, name) })}>
-      <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name, path: `/study/${country.toLowerCase()}` }, { name: label, path: `/study/${country.toLowerCase()}/${fieldSlug(r.code)}` }])} />
+    <PageShell title={t('pageTitle', { field: label, country: name, place: placeIn(locale, r.cc, name) })} trail={<Breadcrumbs locale={locale} crumbs={[{ name: 'YourHEI', path: '' }, { name, path: `/study/${country.toLowerCase()}` }, { name: label, path: `/study/${country.toLowerCase()}/${fieldSlug(r.code)}` }]} />}>
       <p>{intro(t, locale, label, placeIn(locale, r.cc, name), r.combo)}</p>
 
       <section aria-labelledby="inst-title">
