@@ -1491,8 +1491,9 @@
     "allInCountry": "Wszystkie uczelnie i college: {place}",
     "rankedTitle": "Uczelnie w światowych rankingach",
     "rankedIntro": "Obecne w światowych rankingach QS, THE lub szanghajskim (ARWU), według Wikidata.",
-    "allTitle": "Wszystkie uczelnie alfabetycznie",
-    "otherTitle": "Uczelnie w innych krajach"
+    "allTitle": "Wszystkie uczelnie",
+    "otherTitle": "Uczelnie w innych krajach",
+    "orderNote": "Najpierw uczelnie z najpełniejszymi danymi (ceny, terminy rekrutacji), potem pozostałe; w każdej części kolejność alfabetyczna."
   },
   "Author": {
     "name": "Timur Bershadsky",

@@ -1491,8 +1491,9 @@
     "allInCountry": "Barcha universitetlar va kollejlar: {place}",
     "rankedTitle": "Jahon reytinglaridagi universitetlar",
     "rankedIntro": "Wikidata maʼlumotlariga koʻra, QS, THE yoki Shanxay (ARWU) jahon reytinglariga kiradi.",
-    "allTitle": "Barcha oʻquv yurtlari alifbo tartibida",
-    "otherTitle": "Boshqa mamlakatlardagi muassasalar"
+    "allTitle": "Barcha muassasalar",
+    "otherTitle": "Boshqa mamlakatlardagi muassasalar",
+    "orderNote": "Avval ma’lumotlari eng to‘liq (narxlar, ariza muddatlari) muassasalar, keyin qolganlari; har bir qismda — alifbo tartibida."
   },
   "Author": {
     "name": "Timur Bershadsky",

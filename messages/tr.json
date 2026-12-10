@@ -1491,8 +1491,9 @@
     "allInCountry": "Tüm üniversiteler ve kolejler: {place}",
     "rankedTitle": "Dünya sıralamalarındaki üniversiteler",
     "rankedIntro": "Wikidata'ya göre QS, THE veya Şanghay (ARWU) dünya sıralamalarında yer alıyor.",
-    "allTitle": "Tüm kurumlar A'dan Z'ye",
-    "otherTitle": "Diğer ülkelerdeki kurumlar"
+    "allTitle": "Tüm kurumlar",
+    "otherTitle": "Diğer ülkelerdeki kurumlar",
+    "orderNote": "Önce en eksiksiz veriye (ücretler, başvuru tarihleri) sahip kurumlar, ardından diğerleri listelenir; her bölüm alfabetik sıradadır."
   },
   "Author": {
     "name": "Timur Bershadsky",

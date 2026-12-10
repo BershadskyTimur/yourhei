@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { isListedOutOfIndex } from '@/lib/seo/institution-index';
 import { publicReadOptions } from '@/lib/supabase/read-options';
 import { str, texts, type Row } from './program-detail';
 import { getSitemapCountryCounts, getSitemapPoints } from './summaries';
@@ -44,15 +45,34 @@ export function smallCountries(counts: readonly (readonly [string, number])[]): 
 /** How many pages a list of `count` institutions has. */
 export const pagesOf = (count: number): number => Math.max(1, Math.ceil(count / LIST_PAGE));
 
+/** How many institutions of each country are offered to search engines (the rest of a list carries "noindex"). */
+export function openByCountry(points: readonly Point[], closed: (country: string, slug: string) => boolean = isListedOutOfIndex): Map<string, number> {
+  const open = new Map<string, number>();
+  for (const p of points) {
+    if (!closed(p.country, p.slug)) open.set(p.country.toUpperCase(), (open.get(p.country.toUpperCase()) ?? 0) + 1);
+  }
+  return open;
+}
+
 /**
- * The slugs on page `page` (1-based) of a country's list, in the order of their address (close to the English name, and
- * stable from one day to the next), with the size of the whole list. Empty when the country has no list or the page is past the end.
+ * The slugs on page `page` (1-based) of a country's list, with the size of the whole list and how many of them are offered to
+ * search engines. Those come first, so that the first pages lead to the pages with the most data (10.12.2026: page 1 of the United
+ * States led to 25 offered pages and 175 closed ones); each part is in the order of the address (close to the English name, and
+ * stable from one day to the next). Empty when the country has no list or the page is past the end.
  */
-export function pageSlugs(points: readonly Point[], country: string, page: number): { slugs: string[]; total: number } {
+export function pageSlugs(
+  points: readonly Point[],
+  country: string,
+  page: number,
+  closed: (country: string, slug: string) => boolean = isListedOutOfIndex,
+): { slugs: string[]; total: number; open: number } {
   const cc = country.toUpperCase();
-  const all = points.filter((p) => p.country.toUpperCase() === cc).map((p) => p.slug).sort();
-  if (all.length < MIN_LIST || !Number.isInteger(page) || page < 1) return { slugs: [], total: all.length };
-  return { slugs: all.slice((page - 1) * LIST_PAGE, page * LIST_PAGE), total: all.length };
+  const mine = points.filter((p) => p.country.toUpperCase() === cc).map((p) => p.slug).sort();
+  const offered = mine.filter((s) => !closed(cc, s));
+  const all = [...offered, ...mine.filter((s) => closed(cc, s))];
+  const counts = { total: all.length, open: offered.length };
+  if (all.length < MIN_LIST || !Number.isInteger(page) || page < 1) return { slugs: [], ...counts };
+  return { slugs: all.slice((page - 1) * LIST_PAGE, page * LIST_PAGE), ...counts };
 }
 
 export interface ListedInstitution {
@@ -64,6 +84,8 @@ export interface ListedInstitution {
 export interface CountryListPage {
   items: ListedInstitution[];
   total: number;
+  /** how many of the institutions are offered to search engines (they are listed first) */
+  open: number;
   pages: number;
 }
 
@@ -77,7 +99,7 @@ export async function getListCountries(): Promise<{ country: string; count: numb
  * Throws when the database cannot be read, so that a failure is not cached as an empty page.
  */
 export async function getCountryListPage(country: string, page: number): Promise<CountryListPage | null> {
-  const { slugs, total } = pageSlugs(await getSitemapPoints(), country, page);
+  const { slugs, total, open } = pageSlugs(await getSitemapPoints(), country, page);
   if (slugs.length === 0) return null;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -88,7 +110,7 @@ export async function getCountryListPage(country: string, page: number): Promise
   const bySlug = new Map((data as Row[]).filter((r) => str(r.slug)).map((r) => [r.slug as string, { slug: r.slug as string, names: texts(r.names), city: texts(r.city) }]));
   // the order of the list, not of the database answer; a slug the database no longer has is left out
   const items = slugs.flatMap((s) => (bySlug.has(s) ? [bySlug.get(s)!] : []));
-  return { items, total, pages: pagesOf(total) };
+  return { items, total, open, pages: pagesOf(total) };
 }
 
 /**
