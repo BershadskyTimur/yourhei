@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIST_PAGE, MIN_LIST, listCountries, listFromCounts, pageSlugs, pagesOf, smallCountries, openByCountry } from './country-list';
+import { LIST_PAGE, MIN_LIST, listCountries, listFromCounts, pageSlugs, pagesOf } from './country-list';
 
 const points = (country: string, n: number) => Array.from({ length: n }, (_, i) => ({ slug: `${country.toLowerCase()}-${String(i).padStart(4, '0')}`, country }));
 
@@ -50,32 +50,6 @@ describe('pageSlugs', () => {
     expect(pageSlugs(all, 'us', 0).slugs).toEqual([]);
     expect(pageSlugs(all, 'us', 1.5).slugs).toEqual([]);
     expect(pageSlugs(points('NZ', MIN_LIST - 1), 'nz', 1).slugs).toEqual([]);
-    expect(pageSlugs(all, 'fr', 1)).toEqual({ slugs: [], total: 0, open: 0 });
-  });
-});
-
-describe('smallCountries', () => {
-  it('names the countries below MIN_LIST, adding up repeated codes in any case', () => {
-    expect(smallCountries([['jp', 1], ['US', 500], ['NZ', 1], ['nz', 1], ['am', 2], ['AM', 1]])).toEqual(['JP', 'NZ']);
-  });
-  it('is the complement of listFromCounts', () => {
-    const counts: [string, number][] = [['US', 9], ['JP', 1], ['GE', MIN_LIST]];
-    expect([...smallCountries(counts), ...listFromCounts(counts).map((c) => c.country)].sort()).toEqual(['GE', 'JP', 'US']);
-  });
-  it('leaves out a country with nothing', () => {
-    expect(smallCountries([['XX', 0]])).toEqual([]);
-  });
-});
-
-describe('offered institutions first', () => {
-  const some = [...points('DE', 5)];
-  const closed = (_country: string, slug: string) => slug === 'de-0000' || slug === 'de-0002';
-  it('lists the offered ones first, each part in the order of the address', () => {
-    const page = pageSlugs(some, 'de', 1, closed);
-    expect(page.slugs).toEqual(['de-0001', 'de-0003', 'de-0004', 'de-0000', 'de-0002']);
-    expect(page).toMatchObject({ total: 5, open: 3 });
-  });
-  it('counts the offered ones by country', () => {
-    expect(openByCountry([...some, ...points('us', 2)], closed)).toEqual(new Map([['DE', 3], ['US', 2]]));
+    expect(pageSlugs(all, 'fr', 1)).toEqual({ slugs: [], total: 0 });
   });
 });

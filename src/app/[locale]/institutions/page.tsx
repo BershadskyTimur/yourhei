@@ -6,8 +6,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { PageShell } from '@/components/PageShell';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { getListCountries, getUnlistedInstitutions } from '@/lib/institutions/country-list';
-import { pickLocalized } from '@/lib/institutions/localized';
+import { getListCountries } from '@/lib/institutions/country-list';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { breadcrumbList } from '@/lib/seo/structured';
 
@@ -35,10 +34,6 @@ export default async function InstitutionsIndexPage({ params }: { params: Params
     .sort((a, b) => collator.compare(a.name, b.name));
   // the sitemap list could not be read: an error (not cached), not an empty page
   if (countries.length === 0) throw new Error('institutions index: the list of institutions could not be read');
-  // countries with one or two institutions have no list of their own: their institutions are linked from here
-  const other = (await getUnlistedInstitutions())
-    .map((i) => ({ ...i, name: pickLocalized(i.names, locale).text, countryName: names.of(i.country) ?? i.country }))
-    .sort((a, b) => collator.compare(a.countryName, b.countryName) || collator.compare(a.name, b.name));
   return (
     <PageShell title={t('indexTitle')}>
       <JsonLd data={breadcrumbList(locale, [{ name: 'YourHEI', path: '' }, { name: t('indexTitle'), path: '/institutions' }])} />
@@ -53,21 +48,6 @@ export default async function InstitutionsIndexPage({ params }: { params: Params
           </li>
         ))}
       </ul>
-      {other.length > 0 && (
-        <section aria-labelledby="other-title" className="pt-4">
-          <h2 id="other-title" className="text-xl font-semibold text-text">{t('otherTitle')}</h2>
-          <ul className="mt-3 grid gap-x-6 gap-y-2 text-base sm:grid-cols-2">
-            {other.map((i) => (
-              <li key={`${i.country}/${i.slug}`}>
-                <Link href={`/institutions/${i.country.toLowerCase()}/${i.slug}`} className="py-1 text-accent-text underline underline-offset-4">
-                  {i.name}
-                </Link>
-                <span className="text-muted"> · {i.countryName}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </PageShell>
   );
 }

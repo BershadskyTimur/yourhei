@@ -6,7 +6,6 @@ import { PageShell } from '@/components/PageShell';
 import { Link } from '@/i18n/navigation';
 import { pickLocalized } from '@/lib/institutions/localized';
 import type { CountryListPage } from '@/lib/institutions/country-list';
-import { isOfferedList } from '@/lib/seo/index-gate';
 import { placeIn } from '@/lib/seo/place';
 import { breadcrumbList } from '@/lib/seo/structured';
 import { combosOfCountry } from '@/lib/study/combos';
@@ -31,9 +30,8 @@ export async function listMetadata(locale: string, country: string, page: number
     path: listPath(cc, page),
     title: page > 1 ? fitTitle([t('pageTitle', { title: full, page }), t('pageTitle', { title: short, page })]) : fitTitle([full, short]),
     description: trimDescription(t('countryIntro', { count: list.total, place })),
-    // pages 2, 3 … are for crawling the links, not for the results: "noindex, follow" and not in the sitemap (decision of 01.12.2026);
-    // so is a list that leads almost only to pages kept out of search (isOfferedList)
-    noindex: page > 1 || !isOfferedList(list.open),
+    // pages 2, 3 … are for crawling the links, not for the results: "noindex, follow" and not in the sitemap (decision of 01.12.2026)
+    noindex: page > 1,
   });
 }
 
@@ -78,7 +76,6 @@ export async function InstitutionListPage({ locale, country, page, list }: { loc
         </section>
       )}
       {ranked.length > 0 && <h2 className="pt-4 text-xl font-semibold text-text">{t('allTitle')}</h2>}
-      {list.open > 0 && list.open < list.total && <p className="text-base text-muted">{t('orderNote')}</p>}
 
       {/* The padding of a link makes it taller to the finger without moving the lines; the gap keeps two links from overlapping. */}
       <ul className="grid gap-x-6 gap-y-2 text-base sm:grid-cols-2">

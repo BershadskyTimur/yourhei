@@ -1491,9 +1491,7 @@
     "allInCountry": "{place}的所有大学和学院",
     "rankedTitle": "世界排名中的大学",
     "rankedIntro": "根据 Wikidata，列入 QS、THE 或上海软科（ARWU）世界大学排名。",
-    "allTitle": "全部院校",
-    "otherTitle": "其他国家的院校",
-    "orderNote": "数据最完整（学费、申请截止日期）的院校排在前面，其余院校排在后面；两部分内部均按字母顺序排列。"
+    "allTitle": "所有院校（按字母顺序）"
   },
   "Author": {
     "name": "Timur Bershadsky",

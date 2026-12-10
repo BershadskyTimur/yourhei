@@ -15,9 +15,8 @@ test.describe('home page in every language', () => {
       // the map loads when it comes near the screen
       await page.locator('#map').scrollIntoViewIfNeeded();
       await expect(page.locator('[data-map-ready="true"]')).toBeVisible();
-      // the 10 links of Footer.tsx (the "Cookie settings" item is a button, not a link) and plain links to the same page in the
-      // other languages offered to search engines (FooterLanguages)
-      await expect(page.locator('footer a')).toHaveCount(locale === 'ru' || locale === 'en' ? 11 : 12);
+      // the 10 links of Footer.tsx (the "Cookie settings" item is a button, not a link)
+      await expect(page.locator('footer a')).toHaveCount(10);
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -26,11 +25,6 @@ test.describe('home page in every language', () => {
       expect(errors).toEqual([]);
     });
   }
-});
-
-test('the footer links to the same page in the other indexed language', async ({ page }) => {
-  await page.goto('/en/methodology');
-  await expect(page.locator('footer a[hreflang="ru"]')).toHaveAttribute('href', '/ru/methodology');
 });
 
 test('language switcher changes the URL and the text', async ({ page }) => {

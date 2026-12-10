@@ -21,15 +21,6 @@ export const STRICT_COUNTRIES: readonly string[] = ['US', 'AU'];
  */
 export const MIN_PROGRAMMES = 100;
 
-/**
- * A country's list of institutions is offered to search engines only when it links to at least this many institutions that are
- * offered themselves (10.12.2026: the list of the United Kingdom linked to 362 pages, every one of them kept out of search).
- */
-export const MIN_OPEN_ON_LIST = 3;
-
-/** Whether the first page of a country's list is offered ("open" = how many of its institutions are offered). */
-export const isOfferedList = (open: number): boolean => open >= MIN_OPEN_ON_LIST;
-
 export interface GateFacts {
   /** country code (any case) */
   country: string;

@@ -15,7 +15,6 @@ const OUT = [...pairs(gate), ...pairs(k12), ...pairs(thin)].filter((p) => !PROTE
 const IN = [
   { slug: 'harvard-university', country: 'US' },
   { slug: 'duke-university', country: 'US' },
-  { slug: 'stanford-university', country: 'US' },
   { slug: 'university-of-twente', country: 'NL' },
   { slug: 'goldstone-college', country: 'AU' },
 ];
@@ -53,12 +52,6 @@ describe('the sitemaps (SEO QA guard)', () => {
       const path = `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`;
       expect(all.some((u) => u.endsWith(path))).toBe(isIndexedStudyField(c.country, c.code));
     }
-  });
-  it('list a country only when its list leads to offered pages (the United Kingdom has none)', () => {
-    const lists = all.filter((u) => /\/institutions\/[a-z]{2}$/.test(u)).map((u) => u.slice(-2));
-    expect(lists).toContain('us');
-    expect(lists).not.toContain('gb');
-    expect(lists).not.toContain('nl'); // one offered institution in this test
   });
   it('give institutions no <lastmod> (the load dates of October are not real changes)', async () => {
     for (const id of [1, 2]) for (const e of await sitemap({ id: Promise.resolve(String(id)) })) expect(e.lastModified).toBeUndefined();

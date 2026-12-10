@@ -1491,9 +1491,7 @@
     "allInCountry": "Todas las universidades y colleges en {place}",
     "rankedTitle": "Universidades en los rankings mundiales",
     "rankedIntro": "Figuran en los rankings mundiales QS, THE o de Shanghái (ARWU), según Wikidata.",
-    "allTitle": "Todas las instituciones",
-    "otherTitle": "Instituciones en otros países",
-    "orderNote": "Primero aparecen las instituciones con los datos más completos (precios, plazos) y después las demás; cada parte va en orden alfabético."
+    "allTitle": "Todas las instituciones de la A a la Z"
   },
   "Author": {
     "name": "Timur Bershadsky",
