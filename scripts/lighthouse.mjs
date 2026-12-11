@@ -18,7 +18,11 @@ for (const page of PAGES) {
   try {
     rmSync(out, { force: true });
     try {
-      execFileSync('npx', ['--yes', 'lighthouse@13', `${site}${page}`, '--only-categories=performance', '--output=json', `--output-path=${out}`, '--chrome-flags=--headless=new', '--quiet'], { stdio: 'ignore', shell: process.platform === 'win32', timeout: 240_000 });
+      const args = [`${site}${page}`, '--only-categories=performance', '--output=json', `--output-path=${out}`, '--chrome-flags=--headless=new', '--quiet'];
+      const options = { stdio: 'ignore', timeout: 240_000 };
+      // LIGHTHOUSE_CLI = path to an already installed lighthouse/cli/index.js (then nothing is downloaded)
+      if (process.env.LIGHTHOUSE_CLI) execFileSync(process.execPath, [process.env.LIGHTHOUSE_CLI, ...args], options);
+      else execFileSync('npx', ['--yes', 'lighthouse@13', ...args], { ...options, shell: process.platform === 'win32' });
     } catch {
       // on Windows Lighthouse may fail while deleting its temporary folder, after the report is already written
     }
