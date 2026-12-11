@@ -30,7 +30,11 @@ export async function GET(request: NextRequest) {
       },
     });
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(`${origin}${next}`);
+    if (!error) {
+      // "Continue with Google" says the person accepts the terms and the privacy policy: record it (the date is kept once)
+      if (searchParams.get('consent') === '1') await supabase.rpc('accept_terms');
+      return NextResponse.redirect(`${origin}${next}`);
+    }
   }
 
   // The link is expired, was used already, or was opened in another browser.

@@ -9,7 +9,8 @@ test.describe('study pages', () => {
   test('the hub of a country lists fields and leads to a field page with institutions', async ({ page }) => {
     await page.goto('/en/study/de');
     await expect(page.getByRole('heading', { name: 'Study in Germany: programmes by field' })).toBeVisible();
-    const fields = page.locator('main ul li a');
+    // the page also lists dates and universities: only the links to a field of study
+    const fields = page.locator('main ul li a[href*="/study/de/"]');
     expect(await fields.count()).toBe(de.length);
     await fields.first().click();
     await expect(page).toHaveURL(/\/en\/study\/de\/\d{3}-/);

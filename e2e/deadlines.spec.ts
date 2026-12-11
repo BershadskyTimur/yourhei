@@ -36,8 +36,9 @@ test.describe('deadline calendar', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/en\/deadlines\/nl\/\d{4}-\d{2}$/);
   });
 
-  test('a month that does not exist or has no deadlines is a 404', async ({ page }) => {
-    expect((await page.goto('/en/deadlines/nl/2020-01'))?.status()).toBe(404);
+  test('a month that is over leads to the calendar of the country, and a wrong address is a 404', async ({ page }) => {
+    await page.goto('/en/deadlines/nl/2020-01');
+    await expect(page).toHaveURL(/\/en\/deadlines\/nl$/);
     expect((await page.goto('/en/deadlines/nl/not-a-month'))?.status()).toBe(404);
   });
 

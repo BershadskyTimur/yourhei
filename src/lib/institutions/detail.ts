@@ -3,6 +3,7 @@ import { publicReadOptions } from '@/lib/supabase/read-options';
 import { safeHttpUrl } from '../safe-url';
 import { getMapInstitutions } from './get';
 import { arr, num, oneOf, rec, str, texts, toProgramDetail, type ProgramDetail, type Row } from './program-detail';
+import { uniquePrograms } from './program-list';
 import { isInstitutionType, type InstitutionType, type LocalizedText } from './types';
 
 export type { Money, ProgramDetail, TuitionLine } from './program-detail';
@@ -26,7 +27,10 @@ export interface InstitutionDetail {
   features: string[];
   description: LocalizedText;
   verifiedAt: string | null;
+  /** published programmes, copies that look the same kept once (program-list.ts) */
   programs: ProgramDetail[];
+  /** programme rows with the copies: the index rule counts these, like the lists worked out in the database */
+  programRows: number;
   rankings: { name: string; year: number; position: string; sourceUrl: string | null }[];
   scholarships: { names: LocalizedText; covers: string | null; url: string | null }[];
   /** published student reviews (newest first, at most 20) and the average of all published ones */
@@ -55,7 +59,7 @@ export async function getInstitutionDetail(country: string, slug: string): Promi
     const { items } = await getMapInstitutions();
     const i = items.find((x) => x.country === cc && x.slug === slug);
     return i
-      ? { id: null, slug: i.slug, type: i.type, country: i.country, city: i.city, names: i.names, website: safeHttpUrl(i.website), foundedYear: i.foundedYear, wikidataId: null, ownership: null, dormitory: null, features: [], description: {}, verifiedAt: null, programs: [], rankings: [], scholarships: [], reviews: [], reviewSummary: null }
+      ? { id: null, slug: i.slug, type: i.type, country: i.country, city: i.city, names: i.names, website: safeHttpUrl(i.website), foundedYear: i.foundedYear, wikidataId: null, ownership: null, dormitory: null, features: [], description: {}, verifiedAt: null, programs: [], programRows: 0, rankings: [], scholarships: [], reviews: [], reviewSummary: null }
       : null;
   }
 
@@ -78,6 +82,7 @@ export async function getInstitutionDetail(country: string, slug: string): Promi
       ])
     : [null, null];
   const published = (rows: unknown) => arr(rows).map(rec).filter((x) => x.status === undefined || x.status === 'published');
+  const rows = published(r.programs).flatMap((p) => toProgramDetail(p) ?? []);
   return {
     id: str(r.id),
     slug,
@@ -93,7 +98,8 @@ export async function getInstitutionDetail(country: string, slug: string): Promi
     features: arr(r.features).filter((f): f is string => typeof f === 'string'),
     description: texts(r.description),
     verifiedAt: r.status === 'published' ? str(r.verified_at) : null,
-    programs: published(r.programs).flatMap((p) => toProgramDetail(p) ?? []),
+    programs: uniquePrograms(rows),
+    programRows: rows.length,
     rankings: arr(r.rankings).flatMap((x) => {
       const k = rec(x);
       return str(k.name) && num(k.year) !== null && str(k.position) ? [{ name: k.name as string, year: num(k.year) as number, position: k.position as string, sourceUrl: safeHttpUrl(k.source_url) }] : [];

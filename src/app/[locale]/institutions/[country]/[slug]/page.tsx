@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { dateBeforeStop } from '@/lib/date-text';
 import { FavoriteButton } from '@/components/FavoriteButton';
-import { ProgramCard, ProgramSourceLine, examLabel, hasRequirements, sourceKey } from '@/components/ProgramCard';
+import { ProgramCard, ProgramLine, ProgramSourceLine, examLabel, hasRequirements, sourceKey } from '@/components/ProgramCard';
 import { ReportError } from '@/components/ReportError';
 import { ReviewForm } from '@/components/ReviewForm';
 import { TrackedLink } from '@/components/TrackedLink';
@@ -30,6 +30,7 @@ import { formatTuitionForTitle, formatTuitionRange, tuitionYear, typicalYearly }
 import { compareWithCountry, yearBudget, type PriceBand } from '@/lib/institutions/cost-modules';
 import { ConvertedYearly } from '@/components/ConvertedYearly';
 import { composeDescription, institutionTitleCandidates } from '@/lib/seo/institution-meta';
+import { groupPrograms } from '@/lib/institutions/program-list';
 import { isIndexableInstitution } from '@/lib/seo/institution-index';
 import { isRanked } from '@/lib/institutions/ranked';
 import { faqPageLd, institutionLd, type FaqEntry } from '@/lib/seo/structured';
@@ -110,7 +111,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     noindex: !isIndexableInstitution({
       type: institution.type,
       levels: institution.programs.map((p) => p.level),
-      programCount: institution.programs.length,
+      programCount: institution.programRows,
       tuition: info.tuition,
       freeCount: info.freeCount,
       deadlines: info.deadlines,
@@ -143,7 +144,7 @@ export default async function InstitutionPage({ params }: { params: Params }) {
   const tSurvey = await getTranslations('Survey.q.level.options');
   const name = pickLocalized(institution.names, locale).text;
   const original = institution.names.original;
-  const city = pickLocalized(institution.city, locale).text;
+  const city = seoCity(pickLocalized(institution.city, locale).text); // never a county in place of the city
   const countryName = new Intl.DisplayNames([locale], { type: 'region' }).of(institution.country);
   const description = pickText(institution.description, locale);
 
@@ -152,7 +153,8 @@ export default async function InstitutionPage({ params }: { params: Params }) {
   const sharedSource = institution.programs.length > 1 && new Set(institution.programs.map(sourceKey)).size === 1;
   const sharedYear = sharedSource && new Set(institution.programs.map((p) => p.academicYear ?? '')).size === 1;
   const noneHasRequirements = institution.programs.length > 0 && !institution.programs.some(hasRequirements);
-  const byLevel = LEVEL_ORDER.map((level) => ({ level, items: institution.programs.filter((p) => p.level === level) })).filter((g) => g.items.length > 0);
+  const byLevel = groupPrograms(institution.programs, LEVEL_ORDER, new Date().toISOString().slice(0, 10));
+  const unlisted = byLevel.reduce((sum, g) => sum + g.unlisted, 0);
   const checked = institution.verifiedAt
     ? new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(institution.verifiedAt))
     : null;
@@ -440,13 +442,24 @@ export default async function InstitutionPage({ params }: { params: Params }) {
                 <div key={g.level} className="mt-5">
                   <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{levelLabel(g.level)}</h3>
                   <ul className="mt-2 space-y-4">
-                    {g.items.map((p) => (
+                    {g.cards.map((p) => (
                       <ProgramCard key={p.id} program={p} country={institution.country} slug={institution.slug} city={institution.city} sharedSource={sharedSource} sharedYear={sharedYear} />
                     ))}
                   </ul>
+                  {g.lines.length > 0 && (
+                    <details className="mt-3">
+                      <summary className="cursor-pointer py-1 text-sm font-medium text-accent-text">{t('morePrograms', { count: g.lines.length })}</summary>
+                      <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
+                        {g.lines.map((p) => (
+                          <ProgramLine key={p.id} program={p} country={institution.country} slug={institution.slug} sharedSource={sharedSource} sharedYear={sharedYear} />
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </div>
               ))
             )}
+            {unlisted > 0 && <p className="mt-4 text-sm text-muted">{t('unlistedPrograms', { count: unlisted })}</p>}
             {(noneHasRequirements || sharedSource) && (
               <div className="mt-4 space-y-1 text-sm text-muted">
                 {noneHasRequirements && <p>{t('noRequirements')}</p>}

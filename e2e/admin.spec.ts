@@ -1,10 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { fakeSignIn } from './helpers';
-
-const supabaseUrl = () =>
-  /^NEXT_PUBLIC_SUPABASE_URL=(.+)$/m.exec(readFileSync('.env.local', 'utf8'))?.[1].trim() ??
-  'https://example.supabase.co';
+import { fakeSignIn, supabaseUrl } from './helpers';
 
 // Since aef84c2 the panel has six section buttons; a section with several pages shows them in a second row (AdminApp.tsx).
 const sections = (page: Page) => page.getByRole('navigation', { name: 'Разделы админ-панели' });

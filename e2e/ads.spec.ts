@@ -19,6 +19,14 @@ test.describe('ad places', () => {
     expect(box!.width).toBeGreaterThan(1100); // the whole width, not three fifths
   });
 
+  test('the HTML sent by the server has no ad places', async ({ page }) => {
+    for (const path of ['/en', '/en/scholarships']) {
+      const html = await (await page.request.get(path)).text();
+      expect(html, path).not.toContain('<aside data-ad-slot');
+      expect(html, path).not.toMatch(/<aside[^>]*data-ad-slot=/);
+    }
+  });
+
   test('an ordinary account sees none', async ({ page }) => {
     await fakeSignIn(page, { id: 'u1', role: 'user' });
     await page.goto('/en');

@@ -183,6 +183,11 @@ body {
     font-family: var(--font-serif);
     font-variation-settings: "opsz" 48;
   }
+  /* A link on a line of its own is at least 24 px to tap (WCAG 2.5.8): on an inline link this padding widens the tap area and
+     moves nothing; a padding class on the element still wins. */
+  :where(main a) {
+    padding-block: 3px;
+  }
 }
 
 ::selection {

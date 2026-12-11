@@ -4,6 +4,7 @@ import type { Money, ProgramDetail, TuitionLine } from '@/lib/institutions/detai
 import { profileDocType } from '@/lib/documents';
 import { PriceInMyCurrency } from './PriceInMyCurrency';
 import { TrackedLink } from './TrackedLink';
+import { mainPrice } from '@/lib/institutions/program-list';
 import { visibleDeadlines } from '@/lib/institutions/deadlines';
 import { CERTIFICATES, EXAMS, labelFor } from '@/lib/survey/references';
 import { sourceOf } from '@/lib/institutions/sources';
@@ -22,6 +23,8 @@ export function examLabel(id: string, locale: string): string {
   const e = CERTIFICATES.find((c) => c.id === id) ?? EXAMS.find((x) => x.id === id);
   return e ? labelFor(e.label, locale) : id.toUpperCase();
 }
+
+const fmtPrice = (l: TuitionLine, locale: string, t: (key: string) => string): string => `${fmtMoney(l, locale)} ${t(`per.${l.period}`)} (${t(`for.${l.appliesTo}`)})`;
 
 /** Where a programme's data comes from: programmes with the same key share one source line. */
 export const sourceKey = (p: ProgramDetail): string => (p.byInstitution ? 'institution' : (p.source ?? ''));
@@ -78,10 +81,13 @@ export async function ProgramCard({ program, country, slug, city, sharedSource =
     return tDocs.has(key as 'passport') ? tDocs(key as 'passport') : d;
   };
 
-  const priceLine = (l: TuitionLine) => `${fmtMoney(l, locale)} ${t(`per.${l.period}` as 'per.year')} (${t(`for.${l.appliesTo}` as 'for.all')})`;
+  const priceLine = (l: TuitionLine) => fmtPrice(l, locale, t as (key: string) => string);
   const level = tSurvey.has(program.level as 'bachelor') ? tSurvey(program.level as 'bachelor') : program.level;
 
   const hasReq = hasRequirements(program);
+  // a date that has passed is not shown as the deadline
+  const today = new Date().toISOString().slice(0, 10);
+  const deadlines = visibleDeadlines(program.deadlines).filter((d) => d.date! >= today);
 
   return (
     <li className="rounded-lg border border-line bg-surface p-5">
@@ -140,14 +146,14 @@ export async function ProgramCard({ program, country, slug, city, sharedSource =
         )}
       </dl>
 
-      {(program.intakes.length > 0 || visibleDeadlines(program.deadlines).length > 0) && (
+      {(program.intakes.length > 0 || deadlines.length > 0) && (
         <p className="mt-3 text-sm">
           {program.intakes.length > 0 && (
             <span>
               <span className="font-semibold">{t('intake')}:</span> {program.intakes.map(monthName).join(', ')}.{' '}
             </span>
           )}
-          {visibleDeadlines(program.deadlines).map((d) => (
+          {deadlines.map((d) => (
             <span key={`${d.intake}-${d.appliesTo}-${d.date}`}>
               <span className="font-semibold">{t('deadline')}:</span>{' '}
               {new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${d.date}T00:00:00Z`))}.{' '}
@@ -160,6 +166,33 @@ export async function ProgramCard({ program, country, slug, city, sharedSource =
 
       {program.applicationUrl && (
         <TrackedLink href={program.applicationUrl} meta={{ kind: 'program', country, slug }} className="mt-4 inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent hover:opacity-90">
+          {tCard('apply')}
+        </TrackedLink>
+      )}
+    </li>
+  );
+}
+
+/** A programme as one short line (past the first cards of a large institution): name, price, length, languages, apply link. */
+export async function ProgramLine({ program, country, slug, sharedSource = false, sharedYear = false }: { program: ProgramDetail; country: string; slug: string; sharedSource?: boolean; sharedYear?: boolean }) {
+  const locale = await getLocale();
+  const t = await getTranslations('Institution');
+  const tCard = await getTranslations('Matches.card');
+  const langNames = new Intl.DisplayNames([locale], { type: 'language' });
+  const price = mainPrice(program.tuition);
+  const facts = [
+    program.free ? t('free') : price ? fmtPrice(price, locale, t as (key: string) => string) : tCard('tuitionUnknown'),
+    program.durationYears ? tCard('years', { count: program.durationYears }) : null,
+    program.languages.map((l) => langNames.of(l) ?? l).join(', '),
+  ].filter(Boolean);
+  return (
+    <li className="px-4 py-3 text-sm">
+      <span className="font-medium text-text">{pickLocalized(program.names, locale).text}</span>
+      {program.byInstitution && <span className="block text-xs font-medium text-accent-text">{t('byInstitution')}</span>}
+      <span className="block text-muted">{facts.join(' · ')}</span>
+      <ProgramSourceLine program={program} source={!sharedSource} year={!sharedYear} className="text-xs text-muted" />
+      {program.applicationUrl && (
+        <TrackedLink href={program.applicationUrl} meta={{ kind: 'program', country, slug }} className="inline-block py-1 text-accent-text underline underline-offset-4">
           {tCard('apply')}
         </TrackedLink>
       )}

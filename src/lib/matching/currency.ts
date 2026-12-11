@@ -41,7 +41,7 @@ export function yearlyAmount(t: Tuition, durationYears: number | null): number |
     case 'semester':
       return t.amount * 2;
     case 'total':
-      return durationYears && durationYears > 0 ? t.amount / durationYears : null;
+      return durationYears && durationYears > 0 ? t.amount / Math.max(1, durationYears) : null; // a short course is paid once, not several times a year
     default:
       return null; // per credit: the number of credits is not known
   }

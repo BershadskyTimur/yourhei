@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { csvCell } from '@/lib/csv';
+import { sameSitePath } from '@/lib/safe-url';
 import { Link } from '@/i18n/navigation';
 import programmeCountries from '../../../data/generated/programme-countries.json';
 import { getSupabaseBrowser } from '@/lib/supabase/client';
@@ -488,7 +490,11 @@ function ReportItem({ row, onSaved }: { row: Row; onSaved: () => void }) {
     <li className="rounded-xl border border-line bg-surface p-4">
       <p className="text-sm text-muted">
         {new Date(String(row.created_at)).toLocaleString('ru')} · {String(row.locale ?? '—')} ·{' '}
-        <a href={path} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{path}</a>
+        {sameSitePath(path) ? (
+          <a href={path} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{path}</a>
+        ) : (
+          <span className="break-all">{path}</span>
+        )}
       </p>
       <p className="mt-2 whitespace-pre-line">{String(row.note)}</p>
       {row.contact ? <p className="mt-1 text-sm">Связь: {String(row.contact)}</p> : null}
@@ -513,11 +519,6 @@ function ReportItem({ row, onSaved }: { row: Row; onSaved: () => void }) {
 }
 
 // ------------------------------------------------------------------ export
-const csvCell = (v: unknown): string => {
-  const s = v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
-  return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
-
 function download(filename: string, header: string[], rows: Row[]) {
   const text = [header.join(','), ...rows.map((r) => header.map((h) => csvCell(r[h])).join(','))].join('\r\n');
   const blob = new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }); // the BOM makes Excel read the letters right

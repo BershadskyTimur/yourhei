@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { DeadlineList } from '@/components/DeadlineList';
 import { JsonLd } from '@/components/JsonLd';
+import { DEADLINE_STUDY_PATH } from '@/lib/research/deadlines-2027';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { DEADLINES_BUILT, closingSoon, countriesWithDeadlines } from '@/lib/deadlines/deadlines';
@@ -25,6 +26,7 @@ export default async function DeadlinesPage({ params }: { params: Promise<{ loca
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('Deadlines');
+  const tStudy = await getTranslations('DeadlineStudy');
   const regions = new Intl.DisplayNames([locale], { type: 'region' });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
   const countries = countriesWithDeadlines();
@@ -59,6 +61,9 @@ export default async function DeadlinesPage({ params }: { params: Promise<{ loca
         </div>
       </section>
 
+      <p className="mt-8">
+        <Link href={DEADLINE_STUDY_PATH} className="inline-block py-1 font-medium text-accent-text underline underline-offset-4">{tStudy('seoTitle')}</Link>
+      </p>
       <p className="mt-8 rounded-lg border border-line bg-accent-soft px-4 py-3 text-sm text-text">{t('note')}</p>
       <p className="mt-3 text-sm text-muted">{t('checkedAt', { date: date.format(new Date(`${DEADLINES_BUILT}T00:00:00Z`)) })}</p>
       <p className="mt-6">
