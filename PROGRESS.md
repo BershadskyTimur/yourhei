@@ -960,7 +960,7 @@
 - Уточнение к записям от 01.12: пометки «не выложено» устарели — пакет 01.12 на живом сайте (`node scripts/seo-qa.mjs` 10.12: всё прошло).
 - Повторная проверка 24.12.2026 и 07.01.2027: те же 236 адресов, `docs/seo/index-sample-2026-12-10.txt` (команда — в `docs/seo/DEFERRED.md`, раздел A).
 
-## 10.12.2026 — этап 2: правки по диагностике (ветка `seo-index-fixes-dec10`, не выложено)
+## 10.12.2026 — этап 2: правки по диагностике (ветка `seo-index-fixes-dec10`, выложено 11.12)
 
 Владелец утвердил «Ок, оба приоритета». Миграций Supabase нет.
 
@@ -976,3 +976,11 @@
 `/ru`, `/en`, `/ru/countries`, `/en/countries`, `/ru/study/de`, `/en/study/de`, `/ru/study/nl`, `/en/study/nl`, `/ru/institutions/nl/university-of-twente`, `/ru/institutions/us/harvard-university`, `/ru/institutions/us/duke-university`, `/ru/institutions/se/university-of-gothenburg`, `/ru/blog/stipendium-hungaricum-how-to-apply`, `/ru/blog/erasmus-mundus-joint-masters-how-to-apply`, `/ru/blog/poland-recognition-of-certificate-and-diploma-nawa`, `/en/blog/netherlands-application-deadlines-studielink`, `/ru/deadlines`, `/en/deadlines`.
 
 Повторная проверка 24.12.2026 и 07.01.2027 — по той же выборке (`docs/seo/DEFERRED.md`, раздел A).
+
+## 11.12.2026 — выкладка правок индексации (по команде владельца «Да, выкладывай»)
+
+- `main` = d035c8f. Сборка Cloudflare настоящего аккаунта (`8350826d…`) — success; красный статус `f43acb57…` — обычный шум.
+- Карта живого сайта: 1 686 → **1 545** (`0.xml` 472 → 333, `1.xml` и `2.xml` по 607 → 606). Два адреса меньше расчётных 1 547 — календарь Нидерландов за декабрь (ru, en): предстоящих дат там меньше трёх.
+- `seo-qa.mjs` по живому сайту: все проверки пройдены, кроме скорости сразу после выкладки (26 из 30 страниц быстрее 3 с, кэш был пуст).
+- IndexNow: 46 адресов, Яндекс 202, `api.indexnow.org` 403.
+- Вручную в Search Console — список из записи 10.12 (этап 2), до 10 адресов в день.
