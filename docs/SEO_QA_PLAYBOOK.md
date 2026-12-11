@@ -17,6 +17,7 @@
 
 1. Сборка Cloudflare прошла: `gh api repos/BershadskyTimur/yourhei/commits/<sha>/check-runs` показывает `success`. Красный статус от второго аккаунта Cloudflare `f43acb57…` — это шум.
 2. `node scripts/seo-qa.mjs` по живому сайту — `all checks passed`. Первые 2–3 минуты сайт может отдавать старую версию; если так, повторить.
+3. `node scripts/warm-cache.mjs` — прогреть страницы из карт сайта (около 8 МБ трафика Supabase), чтобы Googlebot получал уже собранные страницы.
 
 ## 3. Что проверяет скрипт (и что должно быть на сайте)
 
