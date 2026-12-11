@@ -12,7 +12,7 @@ import { COMBOS_BUILT } from '@/lib/study/combos';
  * The day the home page, /countries, /institutions, the country lists and the "Study in <country>" pages got their present content.
  * Set it to the day of the next release that changes them.
  */
-export const HUBS_CHANGED = '2026-12-10';
+export const HUBS_CHANGED = '2026-12-11';
 
 const HUBS = /^(|\/countries|\/institutions|\/institutions\/[a-z]{2}|\/study\/[a-z]{2})$/;
 
