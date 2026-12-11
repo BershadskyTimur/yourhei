@@ -90,11 +90,16 @@ async function processGroup(group) {
   }
 
   // 4. remove the programmes that came from this source earlier (and their source rows)
-  const { data: old, error: oldError } = await supabase.from('programs').select('id').in('institution_id', ids).eq('requirements->>source', KEY).limit(20000);
-  check('read old programmes', oldError);
-  for (const part of chunks(old.map((o) => o.id), 200)) {
-    check('delete old sources', (await supabase.from('sources').delete().eq('entity', 'program').in('entity_id', part)).error);
-    check('delete old programmes', (await supabase.from('programs').delete().in('id', part)).error);
+  // The database answers with at most 1 000 rows at a time, so read and delete until nothing is left (until 11.12.2026 only the
+  // first 1 000 were removed and every reload added copies).
+  for (;;) {
+    const { data: old, error: oldError } = await supabase.from('programs').select('id').in('institution_id', ids).eq('requirements->>source', KEY).limit(1000);
+    check('read old programmes', oldError);
+    if (!old.length) break;
+    for (const part of chunks(old.map((o) => o.id), 200)) {
+      check('delete old sources', (await supabase.from('sources').delete().eq('entity', 'program').in('entity_id', part)).error);
+      check('delete old programmes', (await supabase.from('programs').delete().in('id', part)).error);
+    }
   }
 
   // 5. new programmes (chunks of 1000) and one source row per programme with a price

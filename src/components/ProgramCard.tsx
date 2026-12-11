@@ -84,6 +84,9 @@ export async function ProgramCard({ program, country, slug, city, sharedSource =
   const level = tSurvey.has(program.level as 'bachelor') ? tSurvey(program.level as 'bachelor') : program.level;
 
   const hasReq = hasRequirements(program);
+  // a date that has passed is not shown as the deadline
+  const today = new Date().toISOString().slice(0, 10);
+  const deadlines = visibleDeadlines(program.deadlines).filter((d) => d.date! >= today);
 
   return (
     <li className="rounded-lg border border-line bg-surface p-5">
@@ -142,14 +145,14 @@ export async function ProgramCard({ program, country, slug, city, sharedSource =
         )}
       </dl>
 
-      {(program.intakes.length > 0 || visibleDeadlines(program.deadlines).length > 0) && (
+      {(program.intakes.length > 0 || deadlines.length > 0) && (
         <p className="mt-3 text-sm">
           {program.intakes.length > 0 && (
             <span>
               <span className="font-semibold">{t('intake')}:</span> {program.intakes.map(monthName).join(', ')}.{' '}
             </span>
           )}
-          {visibleDeadlines(program.deadlines).map((d) => (
+          {deadlines.map((d) => (
             <span key={`${d.intake}-${d.appliesTo}-${d.date}`}>
               <span className="font-semibold">{t('deadline')}:</span>{' '}
               {new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${d.date}T00:00:00Z`))}.{' '}

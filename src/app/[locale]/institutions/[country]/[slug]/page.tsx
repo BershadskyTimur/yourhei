@@ -144,7 +144,7 @@ export default async function InstitutionPage({ params }: { params: Params }) {
   const tSurvey = await getTranslations('Survey.q.level.options');
   const name = pickLocalized(institution.names, locale).text;
   const original = institution.names.original;
-  const city = pickLocalized(institution.city, locale).text;
+  const city = seoCity(pickLocalized(institution.city, locale).text); // never a county in place of the city
   const countryName = new Intl.DisplayNames([locale], { type: 'region' }).of(institution.country);
   const description = pickText(institution.description, locale);
 

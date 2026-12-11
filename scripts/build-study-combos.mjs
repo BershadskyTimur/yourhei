@@ -19,7 +19,7 @@ const prices = new Map(); // "AU|061" -> Map of currency -> yearly prices for st
 function yearlyPrice(p) {
   for (const t of Array.isArray(p.tuition) ? p.tuition : []) {
     if (t.applies_to === 'eu' || t.applies_to === 'domestic' || typeof t.amount !== 'number' || t.amount <= 0) continue;
-    const yearly = t.period === 'year' ? t.amount : t.period === 'semester' ? t.amount * 2 : t.period === 'total' && p.duration_years > 0 ? t.amount / p.duration_years : null;
+    const yearly = t.period === 'year' ? t.amount : t.period === 'semester' ? t.amount * 2 : t.period === 'total' && p.duration_years > 0 ? t.amount / Math.max(1, p.duration_years) : null;
     if (yearly === null || !Number.isFinite(yearly) || yearly <= 0 || typeof t.currency !== 'string') continue;
     return { yearly, currency: t.currency };
   }

@@ -530,3 +530,10 @@ describe('buildMatchInput', () => {
     expect(i.fields).toEqual(['0533']);
   });
 });
+
+describe('yearlyAmount of a short course', () => {
+  it('is the whole price, not the price multiplied up to a year', () => {
+    expect(yearlyAmount({ amount: 48050, currency: 'AUD', period: 'total', appliesTo: 'international' }, 0.2)).toBe(48050);
+    expect(yearlyAmount({ amount: 30000, currency: 'AUD', period: 'total', appliesTo: 'international' }, 2)).toBe(15000);
+  });
+});

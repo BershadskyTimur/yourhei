@@ -93,7 +93,7 @@ function pricedLines(programs: readonly Item[]): { currency: string; lines: Pric
   for (const p of programs) {
     for (const t of p.tuition) {
       if (t.appliesTo === 'eu' || t.appliesTo === 'domestic' || t.amount === null || t.amount <= 0) continue;
-      const yearly = t.period === 'year' ? t.amount : t.period === 'semester' ? t.amount * 2 : t.period === 'total' && p.durationYears ? t.amount / p.durationYears : null;
+      const yearly = t.period === 'year' ? t.amount : t.period === 'semester' ? t.amount * 2 : t.period === 'total' && p.durationYears ? t.amount / Math.max(1, p.durationYears) : null;
       if (yearly === null || !Number.isFinite(yearly) || yearly <= 0) continue;
       byCurrency.set(t.currency, [...(byCurrency.get(t.currency) ?? []), { yearly, academicYear: p.academicYear ?? null }]);
       break; // one line per programme: the first that applies to students from abroad
