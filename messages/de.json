@@ -1574,5 +1574,30 @@
     "contact": "Contact us",
     "hubLink": "What a year of study and living costs in 18 countries: comparison table",
     "fewInstitutions": "too few data"
+  },
+  "DeadlineStudy": {
+    "seoTitle": "University application deadlines 2027 by country and month",
+    "title": "When applications for 2027 close: deadlines for international students by country and month",
+    "description": "How many universities close applications for 2027 in each month, counted from the deadline calendar of YourHEI for students from abroad. Table, method, CSV.",
+    "byline": "<author>{name}</author> · published {date}",
+    "onlyRuEn": "This study is available in Russian and English for now. You are reading the English version.",
+    "findingsTitle": "Key findings",
+    "findingDay": "The busiest single day is {date}: {count} of the {total} institutions counted close an application round on it.",
+    "findingOneDay": "{country}: all {count} institutions counted have the same date, {date}.",
+    "findingCountry": "{country}: {count} institutions. The busiest month is {month} ({peak} institutions); the last date is {last}.",
+    "tableTitle": "Institutions with an application date, by month",
+    "tableIntro": "Each cell is the number of institutions that have at least one closing date in that month. One institution may appear in several months. The busiest month of each country is highlighted.",
+    "colMonth": "Month",
+    "rowTotal": "Institutions in all",
+    "csv": "Download the table (CSV)",
+    "methodTitle": "Method and limits",
+    "method1": "Counted from the programme data on YourHEI as of {date}: intakes that start in 2027, dates that apply to students from abroad (dates only for EU students are left out).",
+    "method2": "The calendar covers only the countries and institutions whose dates come from the national study portals and official sites we use. It is not every university of these countries.",
+    "method3": "Dates change. Before applying, check the date of your programme on the official page.",
+    "methodologyLink": "Where the data comes from",
+    "calendarLink": "The calendar with every date",
+    "costLink": "What a year of study abroad costs",
+    "citeTitle": "How to cite",
+    "citeText": "YourHEI, “{title}”, {url}"
   }
 }

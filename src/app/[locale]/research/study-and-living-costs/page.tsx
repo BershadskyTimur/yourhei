@@ -8,7 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { AUTHOR_LATIN_NAME, AUTHOR_PATH } from '@/lib/about/author';
 import { guideOf } from '@/lib/countries-guide/guides';
-import { LIVING_CHECKED, RATES_DATE, RATES_SOURCE, RESEARCH_PATH, RESEARCH_PUBLISHED, TUITION_BUILT, studyCostCsv, studyCostRows, type StudyCostRow } from '@/lib/research/study-cost';
+import { LIVING_CHECKED, RATES_DATE, RATES_SOURCE, RESEARCH_PATH, RESEARCH_PUBLISHED, TUITION_BUILT, studyCostRows, type StudyCostRow } from '@/lib/research/study-cost';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { articleLd, authorRef, personLd } from '@/lib/seo/structured';
 import { siteUrl } from '@/lib/site-url';
@@ -57,7 +57,7 @@ export default async function StudyCostPage({ params }: { params: Params }) {
   const highLiving = withLiving[withLiving.length - 1];
 
   const url = `${siteUrl()}/${locale}${RESEARCH_PATH}`;
-  const csv = `data:text/csv;charset=utf-8,${encodeURIComponent(studyCostCsv(rows))}`;
+  const csv = '/research/study-and-living-costs.csv';
   const withUsd = (amount: number, currency: string, inUsd: number | null, cents = false) => (
     <>
       <span className="whitespace-nowrap">{money(amount, currency, cents)}</span>
@@ -86,6 +86,7 @@ export default async function StudyCostPage({ params }: { params: Params }) {
     dateModified: RESEARCH_PUBLISHED,
     spatialCoverage: rows.map((r) => ({ '@type': 'Country', name: regions.of(r.country) ?? r.country })),
     creator: authorRef(locale, AUTHOR_LATIN_NAME),
+    distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${siteUrl()}${csv}` },
     variableMeasured: [t('colTuition'), t('colLiving'), t('colYear')],
   };
 
@@ -183,7 +184,7 @@ export default async function StudyCostPage({ params }: { params: Params }) {
           </table>
         </div>
         <p className="mt-3">
-          <a href={csv} download="yourhei-study-and-living-costs-2026-27.csv" className="inline-flex h-12 items-center rounded-lg bg-accent px-6 text-base font-medium text-on-accent hover:opacity-90">{t('csv')}</a>
+          <a href={csv} download className="inline-flex h-12 items-center rounded-lg bg-accent px-6 text-base font-medium text-on-accent hover:opacity-90">{t('csv')}</a>
         </p>
         <p className="mt-3 max-w-3xl text-sm text-muted">{t('usdNote', { date: date(RATES_DATE) })}</p>
       </section>

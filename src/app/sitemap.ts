@@ -16,6 +16,7 @@ import { lastmodOf } from '@/lib/seo/lastmod';
 import { isIndexedStudyField } from '@/lib/seo/low-value-institutions';
 import { SITEMAP_IDS } from '@/lib/institutions/sitemap';
 import { isOfferedList, isOfferedStudyCountry, offeredCount, studyFieldLocales } from '@/lib/seo/offered-pages';
+import { DEADLINE_STUDY_PATH } from '@/lib/research/deadlines-2027';
 import { RESEARCH_PATH } from '@/lib/research/study-cost';
 
 export const revalidate = 86400;
@@ -43,7 +44,7 @@ function editorialPages(items: { slug: string; country: string }[]): Entry[] {
   const study = studyCountries().filter((c) => isOfferedStudyCountry(c)).map((c) => `/study/${c.toLowerCase()}`);
   const fields = COMBOS.filter((c) => isIndexedStudyField(c.country, c.code)).map((c) => ({ path: `/study/${c.country.toLowerCase()}/${fieldSlug(c.code)}`, only: studyFieldLocales(c.country, c.code) }));
   return [
-    ...[...STATIC_PAGES, RESEARCH_PATH, '/blog', '/deadlines', '/checklist', '/institutions', ...lists, ...deadlines, ...GUIDES.map((g) => `/countries/${g.country.toLowerCase()}`), ...study].map((path) => ({ path })),
+    ...[...STATIC_PAGES, RESEARCH_PATH, DEADLINE_STUDY_PATH, '/blog', '/deadlines', '/checklist', '/institutions', ...lists, ...deadlines, ...GUIDES.map((g) => `/countries/${g.country.toLowerCase()}`), ...study].map((path) => ({ path })),
     ...fields,
     ...publishedArticles().map((a) => ({ path: `/blog/${a.slug}`, lastModified: a.updated, only: articleLocales(a, routing.locales) })),
   ];
