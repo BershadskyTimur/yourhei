@@ -1,9 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { fakeSignIn } from './helpers';
-
-const supabaseUrl = () =>
-  /^NEXT_PUBLIC_SUPABASE_URL=(.+)$/m.exec(readFileSync('.env.local', 'utf8'))?.[1].trim() ?? 'https://example.supabase.co';
+import { fakeSignIn, supabaseUrl } from './helpers';
 
 test.describe('cookie banner', () => {
   test('asks once, remembers the choice, and can be reopened from the footer', async ({ page }) => {

@@ -1,9 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { fakeSignIn } from './helpers';
-
-const supabaseUrl = () =>
-  /^NEXT_PUBLIC_SUPABASE_URL=(.+)$/m.exec(readFileSync('.env.local', 'utf8'))?.[1].trim() ?? 'https://example.supabase.co';
+import { fakeSignIn, supabaseUrl } from './helpers';
 
 const programme = (n: number, extra: Record<string, unknown> = {}) => ({
   id: `00000000-0000-0000-0000-00000000000${n}`,

@@ -48,7 +48,7 @@ test.describe('blog', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     const data = await page.locator('script[type="application/ld+json"]').allTextContents();
     const article = data.map((d) => JSON.parse(d)).find((d) => d['@type'] === 'Article');
-    expect(article).toMatchObject({ inLanguage: 'en', author: { name: 'YourHEI' } });
+    expect(article).toMatchObject({ inLanguage: 'en', author: { name: 'Timur Bershadsky' } });
     expect(article.datePublished <= article.dateModified).toBe(true);
     await page.goto('/en/blog');
     await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute('href', /\/en\/blog\/feed\.xml$/);

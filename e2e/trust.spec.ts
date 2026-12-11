@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-
-const supabaseUrl = () => /^NEXT_PUBLIC_SUPABASE_URL=(.+)$/m.exec(readFileSync('.env.local', 'utf8'))?.[1].trim() ?? 'https://example.supabase.co';
+import { supabaseUrl } from './helpers';
 
 // the button works only after the page has loaded its scripts: click until the form is there
 async function openReportForm(page: import('@playwright/test').Page) {
