@@ -14,7 +14,7 @@ import { BENCHMARK_MIN_INSTITUTIONS, benchmarkOf, yearBudget, type CountryBenchm
 
 export const RESEARCH_PATH = '/research/study-and-living-costs';
 /** When the page was put together (the tuition medians are of this day; the living figures were checked on LIVING_CHECKED). */
-export const RESEARCH_PUBLISHED = '2026-12-04';
+export const RESEARCH_PUBLISHED = '2026-12-11';
 export const TUITION_BUILT: string = benchmarks.generated;
 export const LIVING_CHECKED: string = living.accessed;
 export const RATES_DATE: string = rates.date;

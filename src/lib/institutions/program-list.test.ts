@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProgramDetail } from './program-detail';
-import { FULL_CARDS, SHORT_LINES, groupPrograms, uniquePrograms } from './program-list';
+import { FULL_CARDS, SHORT_LINES, groupPrograms, uniquePrograms, mainPrice } from './program-list';
 
 const program = (id: string, over: Partial<ProgramDetail> = {}): ProgramDetail => ({
   id, names: { en: `Programme ${id}` }, level: 'bachelor', iscedF: null, languages: ['en'], durationYears: 3, intakes: [], tuition: [], free: false,
@@ -48,5 +48,15 @@ describe('groupPrograms', () => {
     const past = program('old', { deadlines: [{ intake: '2026-09', appliesTo: 'all', date: '2026-05-01' }] });
     const [g] = groupPrograms([past, dated, priced], ['bachelor'], today);
     expect(g!.cards.map((p) => p.id)).toEqual(['p', 'd', 'old']);
+  });
+});
+
+describe('mainPrice', () => {
+  const line = (appliesTo: string, amount: number | null) => ({ amount, currency: 'EUR', period: 'year', appliesTo }) as Parameters<typeof mainPrice>[0][number];
+  it('takes the price for students from abroad, not the first line', () => {
+    expect(mainPrice([line('eu', 2771), line('international', 15000)])?.amount).toBe(15000);
+    expect(mainPrice([line('eu', 2771), line('all', 9000)])?.amount).toBe(9000);
+    expect(mainPrice([line('international', null), line('eu', 2771)])?.amount).toBe(2771);
+    expect(mainPrice([])).toBeUndefined();
   });
 });

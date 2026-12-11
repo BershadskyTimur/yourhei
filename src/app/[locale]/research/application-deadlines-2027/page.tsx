@@ -40,7 +40,7 @@ export default async function DeadlineStudyPage({ params }: { params: Params }) 
   const regions = new Intl.DisplayNames([locale], { type: 'region' });
   const country = (c: string) => regions.of(c) ?? c;
   const day = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
-  const month = (m: string) => new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${m}-01T00:00:00Z`));
+  const month = (m: string) => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${m}-01T00:00:00Z`));
   const num = new Intl.NumberFormat(locale);
 
   const study = deadlineStudy();
@@ -152,6 +152,13 @@ export default async function DeadlineStudyPage({ params }: { params: Params }) 
         <section aria-labelledby="cite-title">
           <h2 id="cite-title" className="text-2xl font-semibold text-text">{t('citeTitle')}</h2>
           <p className="mt-3 rounded-lg border border-line bg-surface px-4 py-3 text-base">{t('citeText', { title: t('seoTitle'), url })}</p>
+        </section>
+        <section aria-labelledby="author-title">
+          <h2 id="author-title" className="text-2xl font-semibold text-text">{t('authorTitle')}</h2>
+          <p className="mt-3 text-base">
+            {t.rich('authorText', { author: (chunks) => <Link href={AUTHOR_PATH} rel="author" className={link}>{chunks}</Link>, name: author })}{' '}
+            <Link href="/contact" className={link}>{t('contact')}</Link>
+          </p>
         </section>
       </div>
     </article>

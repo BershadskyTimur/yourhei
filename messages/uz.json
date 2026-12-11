@@ -1576,6 +1576,9 @@
     "fewInstitutions": "too few data"
   },
   "DeadlineStudy": {
+    "authorTitle": "Author",
+    "authorText": "<author>{name}</author>, founder of YourHEI. Questions and corrections: see the contact page.",
+    "contact": "Contact us",
     "seoTitle": "University application deadlines 2027 by country and month",
     "title": "When applications for 2027 close: deadlines for international students by country and month",
     "description": "How many universities close applications for 2027 in each month, counted from the deadline calendar of YourHEI for students from abroad. Table, method, CSV.",

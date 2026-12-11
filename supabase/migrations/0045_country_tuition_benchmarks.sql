@@ -46,7 +46,7 @@ begin
       case t.v->>'period'
         when 'year' then (t.v->>'amount')::numeric
         when 'semester' then (t.v->>'amount')::numeric * 2
-        else (t.v->>'amount')::numeric / p.duration_years
+        else (t.v->>'amount')::numeric / greatest(p.duration_years, 1) -- a short course is paid once
       end as yearly
     from public.programs p
     cross join lateral jsonb_array_elements(case when jsonb_typeof(p.tuition) = 'array' then p.tuition else '[]'::jsonb end) with ordinality as t(v, ord)

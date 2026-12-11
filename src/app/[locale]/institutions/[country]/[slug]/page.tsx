@@ -451,7 +451,7 @@ export default async function InstitutionPage({ params }: { params: Params }) {
                       <summary className="cursor-pointer py-1 text-sm font-medium text-accent-text">{t('morePrograms', { count: g.lines.length })}</summary>
                       <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
                         {g.lines.map((p) => (
-                          <ProgramLine key={p.id} program={p} country={institution.country} slug={institution.slug} />
+                          <ProgramLine key={p.id} program={p} country={institution.country} slug={institution.slug} sharedSource={sharedSource} sharedYear={sharedYear} />
                         ))}
                       </ul>
                     </details>

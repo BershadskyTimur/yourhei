@@ -1,12 +1,15 @@
-import { DEADLINES_BUILT, ROWS, type DeadlineRow } from '@/lib/deadlines/deadlines';
+import type { DeadlineRow } from '@/lib/deadlines/deadlines';
+import snapshot from '../../../data/research/deadlines-2027.json';
 
 // The study "when applications for 2027 close" (/research/application-deadlines-2027): a snapshot counted from the deadline
 // calendar of the site, with nothing estimated. Only intakes of 2027 and only the dates that apply to students from abroad
-// ("international" or everybody). Published as counts per country and month: the single dates stay on the calendar pages.
+// ("international" or everybody). The dates are a copy kept in data/research (the calendar drops passed dates at each rebuild). Published as counts per country and month: the single dates stay on the calendar pages.
 
 export const DEADLINE_STUDY_PATH = '/research/application-deadlines-2027';
 export const DEADLINE_STUDY_PUBLISHED = '2026-12-11';
-export const DEADLINE_STUDY_DATA = DEADLINES_BUILT;
+export const DEADLINE_STUDY_DATA: string = snapshot.built;
+type StudyRow = Pick<DeadlineRow, 'c' | 's' | 'd' | 'i' | 'a'>;
+const SNAPSHOT = snapshot.rows as StudyRow[];
 
 export interface DeadlineStudyCountry {
   country: string;
@@ -29,16 +32,16 @@ export interface DeadlineStudy {
   busiestDay: { date: string; institutions: number } | null;
 }
 
-const forStudentsFromAbroad = (r: DeadlineRow) => r.a === 'international' || r.a === 'all';
-const distinct = (rows: readonly DeadlineRow[]) => new Set(rows.map((r) => `${r.c}/${r.s}`)).size;
+const forStudentsFromAbroad = (r: StudyRow) => r.a === 'international' || r.a === 'all';
+const distinct = (rows: readonly StudyRow[]) => new Set(rows.map((r) => `${r.c}/${r.s}`)).size;
 
-function groupBy(rows: readonly DeadlineRow[], key: (r: DeadlineRow) => string): [string, DeadlineRow[]][] {
-  const by = new Map<string, DeadlineRow[]>();
+function groupBy(rows: readonly StudyRow[], key: (r: StudyRow) => string): [string, StudyRow[]][] {
+  const by = new Map<string, StudyRow[]>();
   for (const r of rows) (by.get(key(r)) ?? by.set(key(r), []).get(key(r))!).push(r);
   return [...by.entries()].sort(([a], [b]) => a.localeCompare(b));
 }
 
-export function deadlineStudy(all: readonly DeadlineRow[] = ROWS): DeadlineStudy {
+export function deadlineStudy(all: readonly StudyRow[] = SNAPSHOT): DeadlineStudy {
   const rows = all.filter((r) => r.i?.startsWith('2027') && forStudentsFromAbroad(r));
   const countries = groupBy(rows, (r) => r.c)
     .map(([country, list]) => {

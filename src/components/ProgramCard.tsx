@@ -4,6 +4,7 @@ import type { Money, ProgramDetail, TuitionLine } from '@/lib/institutions/detai
 import { profileDocType } from '@/lib/documents';
 import { PriceInMyCurrency } from './PriceInMyCurrency';
 import { TrackedLink } from './TrackedLink';
+import { mainPrice } from '@/lib/institutions/program-list';
 import { visibleDeadlines } from '@/lib/institutions/deadlines';
 import { CERTIFICATES, EXAMS, labelFor } from '@/lib/survey/references';
 import { sourceOf } from '@/lib/institutions/sources';
@@ -173,12 +174,12 @@ export async function ProgramCard({ program, country, slug, city, sharedSource =
 }
 
 /** A programme as one short line (past the first cards of a large institution): name, price, length, languages, apply link. */
-export async function ProgramLine({ program, country, slug }: { program: ProgramDetail; country: string; slug: string }) {
+export async function ProgramLine({ program, country, slug, sharedSource = false, sharedYear = false }: { program: ProgramDetail; country: string; slug: string; sharedSource?: boolean; sharedYear?: boolean }) {
   const locale = await getLocale();
   const t = await getTranslations('Institution');
   const tCard = await getTranslations('Matches.card');
   const langNames = new Intl.DisplayNames([locale], { type: 'language' });
-  const price = program.tuition.find((x) => x.amount !== null);
+  const price = mainPrice(program.tuition);
   const facts = [
     program.free ? t('free') : price ? fmtPrice(price, locale, t as (key: string) => string) : tCard('tuitionUnknown'),
     program.durationYears ? tCard('years', { count: program.durationYears }) : null,
@@ -187,7 +188,9 @@ export async function ProgramLine({ program, country, slug }: { program: Program
   return (
     <li className="px-4 py-3 text-sm">
       <span className="font-medium text-text">{pickLocalized(program.names, locale).text}</span>
+      {program.byInstitution && <span className="block text-xs font-medium text-accent-text">{t('byInstitution')}</span>}
       <span className="block text-muted">{facts.join(' · ')}</span>
+      <ProgramSourceLine program={program} source={!sharedSource} year={!sharedYear} className="text-xs text-muted" />
       {program.applicationUrl && (
         <TrackedLink href={program.applicationUrl} meta={{ kind: 'program', country, slug }} className="inline-block py-1 text-accent-text underline underline-offset-4">
           {tCard('apply')}

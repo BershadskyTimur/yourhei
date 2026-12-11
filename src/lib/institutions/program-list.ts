@@ -23,6 +23,12 @@ export function uniquePrograms(programs: readonly ProgramDetail[]): ProgramDetai
   });
 }
 
+/** The one price of a short line: for students from abroad when the programme has it, else the first one given. */
+export function mainPrice(tuition: ProgramDetail['tuition']): ProgramDetail['tuition'][number] | undefined {
+  const priced = tuition.filter((t) => t.amount !== null);
+  return priced.find((t) => t.appliesTo === 'international') ?? priced.find((t) => t.appliesTo === 'all') ?? priced[0];
+}
+
 /** How much a card would tell: a price (or "free") counts most, then a date ahead. */
 function weight(p: ProgramDetail, today: string): number {
   const priced = p.free || p.tuition.some((t) => t.amount !== null);

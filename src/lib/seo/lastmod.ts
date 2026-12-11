@@ -1,6 +1,7 @@
 import { GUIDE_ACCESSED, livingMinimum } from '@/lib/countries-guide/guides';
 import { DEADLINES_BUILT } from '@/lib/deadlines/deadlines';
 import { benchmarkOf } from '@/lib/institutions/cost-modules';
+import { DEADLINE_STUDY_PATH, DEADLINE_STUDY_PUBLISHED } from '@/lib/research/deadlines-2027';
 import { RESEARCH_PATH, RESEARCH_PUBLISHED, TUITION_BUILT } from '@/lib/research/study-cost';
 import { COMBOS_BUILT } from '@/lib/study/combos';
 
@@ -19,6 +20,7 @@ const HUBS = /^(|\/countries|\/institutions|\/institutions\/[a-z]{2}|\/study\/[a
 export function lastmodOf(path: string): string | undefined {
   if (HUBS.test(path)) return HUBS_CHANGED;
   if (path === RESEARCH_PATH) return RESEARCH_PUBLISHED;
+  if (path === DEADLINE_STUDY_PATH) return DEADLINE_STUDY_PUBLISHED;
   if (path.startsWith('/study/')) return COMBOS_BUILT;
   if (path === '/deadlines' || path.startsWith('/deadlines/')) return DEADLINES_BUILT;
   if (/^\/countries\/[a-z]{2}$/.test(path)) return GUIDE_ACCESSED;
