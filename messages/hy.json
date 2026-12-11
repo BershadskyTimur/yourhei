@@ -186,6 +186,8 @@
     "report": "Հաղորդել այս էջի սխալի մասին",
     "duration": "Տևողություն",
     "programsCount": "{count, plural, one {# ծրագիր} other {# ծրագիր}}",
+    "morePrograms": "Այլ ծրագրեր՝ {count}",
+    "unlistedPrograms": "Այստեղ չնշված ծրագրեր՝ {count}։ Տե՛ս հաստատության կայքը։",
     "favoriteAdd": "Պահպանել",
     "favoriteRemove": "Պահպանված է",
     "favoriteLogin": "Մուտք գործեք՝ պահպանելու համար",

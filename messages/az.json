@@ -186,6 +186,8 @@
     "report": "Bu səhifədəki səhvi bildir",
     "duration": "Müddət",
     "programsCount": "{count, plural, one {# proqram} other {# proqram}}",
+    "morePrograms": "Digər proqramlar: {count}",
+    "unlistedPrograms": "Burada göstərilməyən proqramlar: {count}. Müəssisənin saytına baxın.",
     "favoriteAdd": "Saxla",
     "favoriteRemove": "Saxlanılıb",
     "favoriteLogin": "Saxlamaq üçün daxil ol",

@@ -186,6 +186,8 @@
     "report": "Повідомити про помилку на сторінці",
     "duration": "Тривалість",
     "programsCount": "{count, plural, one {# програма} few {# програми} many {# програм} other {# програми}}",
+    "morePrograms": "Ще програми: {count}",
+    "unlistedPrograms": "Програми, не показані тут: {count}. Дивіться сайт закладу.",
     "favoriteAdd": "Зберегти",
     "favoriteRemove": "Збережено",
     "favoriteLogin": "Увійдіть, щоб зберегти",

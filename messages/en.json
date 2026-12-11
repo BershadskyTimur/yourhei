@@ -186,6 +186,8 @@
     "report": "Report an error on this page",
     "duration": "Duration",
     "programsCount": "{count, plural, one {# programme} other {# programmes}}",
+    "morePrograms": "More programmes: {count}",
+    "unlistedPrograms": "Programmes not listed here: {count}. See the institution’s website.",
     "favoriteAdd": "Save",
     "favoriteRemove": "Saved",
     "favoriteLogin": "Log in to save",

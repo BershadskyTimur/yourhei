@@ -186,6 +186,8 @@
     "report": "Сообщить об ошибке на странице",
     "duration": "Длительность",
     "programsCount": "{count, plural, one {# программа} few {# программы} many {# программ} other {# программы}}",
+    "morePrograms": "Ещё программы: {count}",
+    "unlistedPrograms": "Не показано здесь программ: {count}. Смотрите сайт заведения.",
     "favoriteAdd": "Сохранить",
     "favoriteRemove": "Сохранено",
     "favoriteLogin": "Войдите, чтобы сохранить",

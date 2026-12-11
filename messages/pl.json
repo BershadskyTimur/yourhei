@@ -186,6 +186,8 @@
     "report": "Zgłoś błąd na tej stronie",
     "duration": "Czas trwania",
     "programsCount": "{count, plural, one {# program} few {# programy} many {# programów} other {# programu}}",
+    "morePrograms": "Pozostałe programy: {count}",
+    "unlistedPrograms": "Programy niewymienione tutaj: {count}. Zobacz stronę uczelni.",
     "favoriteAdd": "Zapisz",
     "favoriteRemove": "Zapisano",
     "favoriteLogin": "Zaloguj się, aby zapisać",

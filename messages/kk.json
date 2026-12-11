@@ -186,6 +186,8 @@
     "report": "Осы беттегі қате туралы хабарлау",
     "duration": "Ұзақтығы",
     "programsCount": "{count, plural, one {# бағдарлама} other {# бағдарлама}}",
+    "morePrograms": "Басқа бағдарламалар: {count}",
+    "unlistedPrograms": "Мұнда көрсетілмеген бағдарламалар: {count}. Оқу орнының сайтын қараңыз.",
     "favoriteAdd": "Сақтау",
     "favoriteRemove": "Сақталды",
     "favoriteLogin": "Сақтау үшін кіріңіз",

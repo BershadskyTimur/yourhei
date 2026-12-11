@@ -186,6 +186,8 @@
     "report": "الإبلاغ عن خطأ في هذه الصفحة",
     "duration": "المدة",
     "programsCount": "{count, plural, zero {لا برامج} one {برنامج واحد} two {برنامجان} few {# برامج} many {# برنامجًا} other {# برنامج}}",
+    "morePrograms": "برامج أخرى: {count}",
+    "unlistedPrograms": "برامج غير مدرجة هنا: {count}. راجع موقع المؤسسة.",
     "favoriteAdd": "حفظ",
     "favoriteRemove": "تم الحفظ",
     "favoriteLogin": "سجّل الدخول للحفظ",

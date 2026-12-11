@@ -186,6 +186,8 @@
     "report": "Бул беттеги катаны билдирүү",
     "duration": "Узактыгы",
     "programsCount": "{count, plural, one {# программа} other {# программа}}",
+    "morePrograms": "Башка программалар: {count}",
+    "unlistedPrograms": "Бул жерде көрсөтүлбөгөн программалар: {count}. Окуу жайдын сайтын караңыз.",
     "favoriteAdd": "Сактоо",
     "favoriteRemove": "Сакталды",
     "favoriteLogin": "Сактоо үчүн кириңиз",

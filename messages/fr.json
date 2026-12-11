@@ -186,6 +186,8 @@
     "report": "Signaler une erreur sur cette page",
     "duration": "Durée",
     "programsCount": "{count, plural, one {# programme} other {# programmes}}",
+    "morePrograms": "Autres programmes : {count}",
+    "unlistedPrograms": "Programmes non listés ici : {count}. Consultez le site de l’établissement.",
     "favoriteAdd": "Enregistrer",
     "favoriteRemove": "Enregistré",
     "favoriteLogin": "Connectez-vous pour enregistrer",

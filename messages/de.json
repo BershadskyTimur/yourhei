@@ -186,6 +186,8 @@
     "report": "Einen Fehler auf dieser Seite melden",
     "duration": "Dauer",
     "programsCount": "{count, plural, one {# Studiengang} other {# Studiengänge}}",
+    "morePrograms": "Weitere Programme: {count}",
+    "unlistedPrograms": "Hier nicht aufgeführte Programme: {count}. Siehe die Website der Einrichtung.",
     "favoriteAdd": "Merken",
     "favoriteRemove": "Gemerkt",
     "favoriteLogin": "Anmelden zum Merken",

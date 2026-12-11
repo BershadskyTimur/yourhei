@@ -186,6 +186,8 @@
     "report": "შეცდომის შეტყობინება ამ გვერდზე",
     "duration": "ხანგრძლივობა",
     "programsCount": "{count, plural, one {# პროგრამა} other {# პროგრამა}}",
+    "morePrograms": "სხვა პროგრამები: {count}",
+    "unlistedPrograms": "აქ არჩამოთვლილი პროგრამები: {count}. იხილეთ დაწესებულების საიტი.",
     "favoriteAdd": "შენახვა",
     "favoriteRemove": "შენახულია",
     "favoriteLogin": "შესვლა შესანახად",

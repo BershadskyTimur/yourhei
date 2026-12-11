@@ -186,6 +186,8 @@
     "report": "Bu sayfadaki bir hatayı bildir",
     "duration": "Süre",
     "programsCount": "{count, plural, one {# program} other {# program}}",
+    "morePrograms": "Diğer programlar: {count}",
+    "unlistedPrograms": "Burada listelenmeyen programlar: {count}. Kurumun web sitesine bakın.",
     "favoriteAdd": "Kaydet",
     "favoriteRemove": "Kaydedildi",
     "favoriteLogin": "Kaydetmek için giriş yap",

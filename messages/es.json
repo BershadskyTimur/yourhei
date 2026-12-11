@@ -186,6 +186,8 @@
     "report": "Informar de un error en esta página",
     "duration": "Duración",
     "programsCount": "{count, plural, one {# programa} other {# programas}}",
+    "morePrograms": "Más programas: {count}",
+    "unlistedPrograms": "Programas no incluidos aquí: {count}. Consulte el sitio web del centro.",
     "favoriteAdd": "Guardar",
     "favoriteRemove": "Guardado",
     "favoriteLogin": "Inicia sesión para guardar",

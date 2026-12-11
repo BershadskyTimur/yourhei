@@ -186,6 +186,8 @@
     "report": "报告本页错误",
     "duration": "学制",
     "programsCount": "{count, plural, other {# 个专业}}",
+    "morePrograms": "更多课程：{count}",
+    "unlistedPrograms": "此处未列出的课程：{count}。请查看院校官网。",
     "favoriteAdd": "收藏",
     "favoriteRemove": "已收藏",
     "favoriteLogin": "登录后收藏",

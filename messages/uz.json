@@ -186,6 +186,8 @@
     "report": "Ushbu sahifadagi xato haqida xabar berish",
     "duration": "Davomiyligi",
     "programsCount": "{count, plural, one {# ta dastur} other {# ta dastur}}",
+    "morePrograms": "Yana dasturlar: {count}",
+    "unlistedPrograms": "Bu yerda koʻrsatilmagan dasturlar: {count}. Muassasa saytiga qarang.",
     "favoriteAdd": "Saqlash",
     "favoriteRemove": "Saqlangan",
     "favoriteLogin": "Saqlash uchun kiring",

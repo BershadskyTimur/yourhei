@@ -23,6 +23,8 @@ export function examLabel(id: string, locale: string): string {
   return e ? labelFor(e.label, locale) : id.toUpperCase();
 }
 
+const fmtPrice = (l: TuitionLine, locale: string, t: (key: string) => string): string => `${fmtMoney(l, locale)} ${t(`per.${l.period}`)} (${t(`for.${l.appliesTo}`)})`;
+
 /** Where a programme's data comes from: programmes with the same key share one source line. */
 export const sourceKey = (p: ProgramDetail): string => (p.byInstitution ? 'institution' : (p.source ?? ''));
 
@@ -78,7 +80,7 @@ export async function ProgramCard({ program, country, slug, city, sharedSource =
     return tDocs.has(key as 'passport') ? tDocs(key as 'passport') : d;
   };
 
-  const priceLine = (l: TuitionLine) => `${fmtMoney(l, locale)} ${t(`per.${l.period}` as 'per.year')} (${t(`for.${l.appliesTo}` as 'for.all')})`;
+  const priceLine = (l: TuitionLine) => fmtPrice(l, locale, t as (key: string) => string);
   const level = tSurvey.has(program.level as 'bachelor') ? tSurvey(program.level as 'bachelor') : program.level;
 
   const hasReq = hasRequirements(program);
@@ -160,6 +162,31 @@ export async function ProgramCard({ program, country, slug, city, sharedSource =
 
       {program.applicationUrl && (
         <TrackedLink href={program.applicationUrl} meta={{ kind: 'program', country, slug }} className="mt-4 inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent hover:opacity-90">
+          {tCard('apply')}
+        </TrackedLink>
+      )}
+    </li>
+  );
+}
+
+/** A programme as one short line (past the first cards of a large institution): name, price, length, languages, apply link. */
+export async function ProgramLine({ program, country, slug }: { program: ProgramDetail; country: string; slug: string }) {
+  const locale = await getLocale();
+  const t = await getTranslations('Institution');
+  const tCard = await getTranslations('Matches.card');
+  const langNames = new Intl.DisplayNames([locale], { type: 'language' });
+  const price = program.tuition.find((x) => x.amount !== null);
+  const facts = [
+    program.free ? t('free') : price ? fmtPrice(price, locale, t as (key: string) => string) : tCard('tuitionUnknown'),
+    program.durationYears ? tCard('years', { count: program.durationYears }) : null,
+    program.languages.map((l) => langNames.of(l) ?? l).join(', '),
+  ].filter(Boolean);
+  return (
+    <li className="px-4 py-3 text-sm">
+      <span className="font-medium text-text">{pickLocalized(program.names, locale).text}</span>
+      <span className="block text-muted">{facts.join(' · ')}</span>
+      {program.applicationUrl && (
+        <TrackedLink href={program.applicationUrl} meta={{ kind: 'program', country, slug }} className="inline-block py-1 text-accent-text underline underline-offset-4">
           {tCard('apply')}
         </TrackedLink>
       )}
