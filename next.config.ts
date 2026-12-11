@@ -8,6 +8,8 @@ import type { NextConfig } from 'next';
 const REQUEST_CONFIG = './src/i18n/request.ts';
 
 const isProd = process.env.NODE_ENV === 'production';
+// our own database only (the build has its address); any project of Supabase only when the address is missing
+const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).host : '*.supabase.co';
 
 // Content-Security-Policy: the browser may load scripts, data and frames only from the places the site
 // really uses (Supabase, the OpenFreeMap tiles, Cloudflare Turnstile, Google Analytics, Cloudflare Web Analytics). Everything else
@@ -19,7 +21,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://tiles.openfreemap.org https://www.google-analytics.com https://www.googletagmanager.com",
   "font-src 'self' data: https://tiles.openfreemap.org",
-  `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://tiles.openfreemap.org https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com${isProd ? '' : ' ws://localhost:* http://localhost:*'}`,
+  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://tiles.openfreemap.org https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com${isProd ? '' : ' ws://localhost:* http://localhost:*'}`,
   "worker-src 'self' blob:",
   "child-src 'self' blob:",
   'frame-src https://challenges.cloudflare.com',

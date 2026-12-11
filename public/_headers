@@ -1,3 +1,7 @@
+# Files served straight from the CDN (not through the application) also forbid guessing their type.
+/*
+  X-Content-Type-Options: nosniff
+
 /maplibre/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
