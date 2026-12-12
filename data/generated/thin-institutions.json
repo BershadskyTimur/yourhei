@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10",
- "count": 730,
+ "generated": "2026-12-11",
+ "count": 731,
  "rule": "Published institutions with published programmes, none of which has a yearly price for students from abroad, is free, or has an application deadline from the generation date on (the deadlines the page shows to students from abroad). Their pages carry noindex (src/lib/seo/institution-meta.ts, isThinInstitution) and are left out of the sitemap. \"expiring\" lists the institutions offered only because of an application date ahead (no price and nothing free, or an unranked college): the sitemap drops each one after that date. Regenerate with scripts/sql/thin-institutions.sql after loading data.",
  "items": {
   "au": [
@@ -20,7 +20,8 @@
    "st-aloysius-college-00871g",
    "st-joseph-s-college",
    "st-michael-s-grammar",
-   "waverley-christian-college"
+   "waverley-christian-college",
+   "yeshivah-beth-rivkah-colleges-and-yeshivah-ohel-chana"
   ],
   "cz": [
    "anglo-american-university",

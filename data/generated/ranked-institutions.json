@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-17",
- "count": 230,
+ "generated": "2026-12-11",
+ "count": 249,
  "rule": "Published institutions with published programmes and a position in the QS, THE or Shanghai (ARWU) world ranking (Wikidata CC0); best = the best position. Regenerate with scripts/build-ranked.mjs.",
  "items": [
   {
@@ -118,6 +118,19 @@
     "es": "Instituto de Tecnología de California",
     "zh": "加州理工学院",
     "original": "California Institute of Technology"
+   }
+  },
+  {
+   "c": "us",
+   "s": "columbia-university-in-the-city-of-new-york",
+   "best": 8,
+   "names": {
+    "en": "Columbia University in the City of New York",
+    "ru": "Колумбийский университет",
+    "ka": "კოლუმბიის უნივერსიტეტი",
+    "es": "Universidad de Columbia",
+    "zh": "哥伦比亚大学",
+    "original": "Columbia University in the City of New York"
    }
   },
   {
@@ -298,6 +311,19 @@
     "es": "Universidad de California en San Francisco",
     "zh": "旧金山加利福尼亚大学",
     "original": "University of California, San Francisco"
+   }
+  },
+  {
+   "c": "us",
+   "s": "university-of-michigan-ann-arbor",
+   "best": 21,
+   "names": {
+    "en": "University of Michigan-Ann Arbor",
+    "ru": "Мичиганский университет",
+    "ka": "მიჩიგანის უნივერსიტეტი",
+    "es": "Universidad de Míchigan",
+    "zh": "密歇根大学",
+    "original": "University of Michigan-Ann Arbor"
    }
   },
   {
@@ -534,6 +560,18 @@
   },
   {
    "c": "us",
+   "s": "georgia-institute-of-technology-main-campus",
+   "best": 42,
+   "names": {
+    "en": "Georgia Institute of Technology-Main Campus",
+    "ru": "Технологический институт Джорджии",
+    "es": "Instituto de Tecnología de Georgia",
+    "zh": "佐治亚理工学院",
+    "original": "Georgia Institute of Technology-Main Campus"
+   }
+  },
+  {
+   "c": "us",
    "s": "university-of-illinois-urbana-champaign",
    "best": 43,
    "names": {
@@ -624,6 +662,19 @@
    }
   },
   {
+   "c": "us",
+   "s": "university-of-minnesota-twin-cities",
+   "best": 52,
+   "names": {
+    "en": "University of Minnesota-Twin Cities",
+    "ru": "Миннесотский университет",
+    "ka": "მინესოტის უნივერსიტეტი",
+    "es": "Universidad de Minnesota",
+    "zh": "明尼苏达大学",
+    "original": "University of Minnesota-Twin Cities"
+   }
+  },
+  {
    "c": "nl",
    "s": "university-of-amsterdam",
    "best": 55,
@@ -634,6 +685,19 @@
     "es": "Universidad de Ámsterdam",
     "zh": "阿姆斯特丹大学",
     "original": "University of Amsterdam"
+   }
+  },
+  {
+   "c": "us",
+   "s": "university-of-maryland-college-park",
+   "best": 55,
+   "names": {
+    "en": "University of Maryland-College Park",
+    "ru": "Мэрилендский университет в Колледж-Парке",
+    "ka": "მერილენდის უნივერსიტეტი",
+    "es": "Universidad de Maryland",
+    "zh": "马里兰大学科利奇帕克分校",
+    "original": "University of Maryland-College Park"
    }
   },
   {
@@ -904,6 +968,32 @@
    }
   },
   {
+   "c": "us",
+   "s": "ohio-state-university-main-campus",
+   "best": 82,
+   "names": {
+    "en": "Ohio State University-Main Campus",
+    "ru": "Университет штата Огайо",
+    "ka": "ოჰაიოს შტატის უნივერსიტეტი",
+    "es": "Universidad del Estado de Ohio",
+    "zh": "俄亥俄州立大学",
+    "original": "Ohio State University-Main Campus"
+   }
+  },
+  {
+   "c": "us",
+   "s": "pennsylvania-state-university-main-campus",
+   "best": 82,
+   "names": {
+    "en": "Pennsylvania State University-Main Campus",
+    "ru": "Университет штата Пенсильвания",
+    "ka": "პენსილვანიის შტატის უნივერსიტეტი",
+    "es": "Universidad Estatal de Pensilvania",
+    "zh": "宾夕法尼亚州立大学",
+    "original": "Pennsylvania State University-Main Campus"
+   }
+  },
+  {
    "c": "gb",
    "s": "university-of-leeds",
    "best": 86,
@@ -952,6 +1042,31 @@
     "es": "Universidad Erasmo de Róterdam",
     "zh": "鹿特丹大学",
     "original": "Erasmus Universiteit Rotterdam"
+   }
+  },
+  {
+   "c": "us",
+   "s": "purdue-university-main-campus",
+   "best": 88,
+   "names": {
+    "en": "Purdue University-Main Campus",
+    "ru": "Университет Пердью",
+    "ka": "პერდიუს უნივერსიტეტი",
+    "es": "Universidad Purdue",
+    "zh": "普渡大学",
+    "original": "Purdue University-Main Campus"
+   }
+  },
+  {
+   "c": "us",
+   "s": "university-of-pittsburgh-pittsburgh-campus",
+   "best": 88,
+   "names": {
+    "en": "University of Pittsburgh-Pittsburgh Campus",
+    "ru": "Питтсбургский университет",
+    "es": "Universidad de Pittsburgh",
+    "zh": "匹兹堡大学",
+    "original": "University of Pittsburgh-Pittsburgh Campus"
    }
   },
   {
@@ -1361,6 +1476,18 @@
    }
   },
   {
+   "c": "us",
+   "s": "texas-a-m-university-college-station",
+   "best": 154,
+   "names": {
+    "en": "Texas A&M University-College Station",
+    "ru": "Техасский университет A&M",
+    "es": "Universidad de Texas A&M",
+    "zh": "得克萨斯农工大学",
+    "original": "Texas A&M University-College Station"
+   }
+  },
+  {
    "c": "gb",
    "s": "university-of-exeter",
    "best": 155,
@@ -1433,6 +1560,19 @@
     "es": "Universidad Politécnica de Chalmers",
     "zh": "查尔摩斯工学院",
     "original": "Chalmers tekniska högskola"
+   }
+  },
+  {
+   "c": "us",
+   "s": "arizona-state-university-campus-immersion",
+   "best": 173,
+   "names": {
+    "en": "Arizona State University Campus Immersion",
+    "ru": "Университет штата Аризона",
+    "ka": "არიზონის სახელმწიფო უნივერსიტეტი",
+    "es": "Universidad Estatal de Arizona",
+    "zh": "亚利桑那州立大学",
+    "original": "Arizona State University Campus Immersion"
    }
   },
   {
@@ -1783,6 +1923,31 @@
    }
   },
   {
+   "c": "us",
+   "s": "north-carolina-state-university-at-raleigh",
+   "best": 272,
+   "names": {
+    "en": "North Carolina State University at Raleigh",
+    "ru": "Университет штата Северная Каролина",
+    "es": "Universidad Estatal de Carolina del Norte",
+    "zh": "北卡罗来纳州立大学",
+    "original": "North Carolina State University at Raleigh"
+   }
+  },
+  {
+   "c": "us",
+   "s": "university-of-virginia-main-campus",
+   "best": 275,
+   "names": {
+    "en": "University of Virginia-Main Campus",
+    "ru": "Виргинский университет",
+    "ka": "ვირჯინიის უნივერსიტეტი",
+    "es": "Universidad de Virginia",
+    "zh": "弗吉尼亚大学",
+    "original": "University of Virginia-Main Campus"
+   }
+  },
+  {
    "c": "gb",
    "s": "university-of-sussex",
    "best": 278,
@@ -1922,6 +2087,18 @@
    }
   },
   {
+   "c": "gb",
+   "s": "city-st-george-s-university-of-london-gb",
+   "best": 328,
+   "names": {
+    "en": "City St George's, University of London",
+    "ru": "Лондонский городской университет",
+    "es": "Universidad de la City de Londres",
+    "zh": "伦敦城市大学",
+    "original": "City St George's, University of London"
+   }
+  },
+  {
    "c": "us",
    "s": "university-of-illinois-chicago",
    "best": 334,
@@ -2044,6 +2221,19 @@
     "es": "Birkbeck College",
     "zh": "伦敦大学伯贝克学院",
     "original": "Birkbeck, University of London"
+   }
+  },
+  {
+   "c": "us",
+   "s": "virginia-polytechnic-institute-and-state-university",
+   "best": 389,
+   "names": {
+    "en": "Virginia Polytechnic Institute and State University",
+    "ru": "Политехнический университет Виргинии",
+    "ka": "ვირჯინიის ტექნიკური უნივერსიტეტი",
+    "es": "Instituto Politécnico y Universidad Estatal de Virginia",
+    "zh": "弗吉尼亚理工学院暨州立大学",
+    "original": "Virginia Polytechnic Institute and State University"
    }
   },
   {
@@ -2314,6 +2504,18 @@
    }
   },
   {
+   "c": "us",
+   "s": "colorado-state-university-fort-collins",
+   "best": 442,
+   "names": {
+    "en": "Colorado State University-Fort Collins",
+    "ru": "Университет штата Колорадо",
+    "es": "Universidad Estatal de Colorado",
+    "zh": "科罗拉多州立大学",
+    "original": "Colorado State University-Fort Collins"
+   }
+  },
+  {
    "c": "de",
    "s": "university-of-bayreuth",
    "best": 448,
@@ -2499,6 +2701,18 @@
     "es": "Universidad Politécnica de Varsovia",
     "zh": "华沙工业大学",
     "original": "Warsaw University of Technology"
+   }
+  },
+  {
+   "c": "us",
+   "s": "university-of-hawaii-at-manoa",
+   "best": 488,
+   "names": {
+    "en": "University of Hawaii at Manoa",
+    "ru": "Гавайский университет в Маноа",
+    "es": "Universidad de Hawái en Mānoa",
+    "zh": "夏威夷大学马诺阿分校",
+    "original": "University of Hawaii at Manoa"
    }
   },
   {
@@ -2798,6 +3012,19 @@
    }
   },
   {
+   "c": "us",
+   "s": "university-of-south-carolina-columbia",
+   "best": 575,
+   "names": {
+    "en": "University of South Carolina-Columbia",
+    "ru": "Университет Южной Каролины",
+    "ka": "სამხრეთ კაროლინის უნივერსიტეტი",
+    "es": "Universidad de Carolina del Sur",
+    "zh": "南卡罗来纳大学",
+    "original": "University of South Carolina-Columbia"
+   }
+  },
+  {
    "c": "au",
    "s": "southern-cross-university",
    "best": 576,
@@ -2867,6 +3094,18 @@
     "es": "Universidad de Iowa",
     "zh": "衣阿华大学",
     "original": "University of Iowa"
+   }
+  },
+  {
+   "c": "us",
+   "s": "tulane-university-of-louisiana",
+   "best": 600,
+   "names": {
+    "en": "Tulane University of Louisiana",
+    "ru": "Тулейнский университет",
+    "es": "Universidad Tulane de Luisiana",
+    "zh": "路易斯安那州杜兰大学",
+    "original": "Tulane University of Louisiana"
    }
   },
   {
