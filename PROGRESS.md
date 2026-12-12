@@ -1028,3 +1028,11 @@
 - Живой сайт: 16 адресов этих вузов в картах `/sitemap/1.xml` и `/sitemap/2.xml`, `seo-qa.mjs` прошёл, у Harvard вместо «Middlesex County» — Cambridge, прогрев выполнен.
 - Не сделано: `data-01` (удаление копий программ) — после решения о пороге MIN_PROGRAMMES = 50; `study-fields.sql` не пересобирался (зависит от тех же копий).
 - Запросить индексацию 15 открывшихся вузов можно вручную в Search Console (до 10 адресов в день); IndexNow не отправлялся.
+
+## 12.12.2026 — копии программ удалены, порог 50 выложен (коммит `cc16225`)
+
+- В базе удалено 83 734 точные копии программ (осталось 139 361) и 57 092 связанные записи источников. Резерв: схема `backup`, таблицы `programs_dedupe_20261210` (какая копия соответствует какой оставленной) и `sources_dedupe_20261210`. Загрузчик уже защищён от повторения (цикл в `load-programs.mjs`).
+- `MIN_PROGRAMMES` 100 → 50 (`src/lib/seo/index-gate.ts`, `scripts/sql/study-fields.sql`); `index-gate.json` пересобран: закрытых 4 692 → 4 648 (открылись 48 вузов, закрылись 4: Chapman, Concordia Irvine, Grand Canyon, Tuskegee), страницы «Учёба по направлению» +2 (au/023, au/101).
+- Живой сайт: Charles Sturt в картах сайта, `seo-qa.mjs` прошёл, у Harvard 41 программа вместо 82.
+- Если при пересборке `build-index-gate.mjs` ответ базы «statement timeout» после больших удалений, помогает `vacuum analyze public.programs; vacuum analyze public.sources;`.
+- Осталось: размер базы в панели Supabase обновится после автоочистки (место освободится не сразу); счётчики в `src/lib/about/data-sources.ts` не пересчитаны.
