@@ -5,8 +5,8 @@
 -- The offered institutions are counted with the rules of src/lib/seo/institution-index.ts written in SQL: published programmes,
 -- not thin (a price for students from abroad, a free programme or an upcoming deadline), and not low value (index-gate.ts:
 -- unranked schools, vocational and language schools and foundation providers, "Pty" colleges, unranked colleges without an upcoming
--- deadline, unranked US and Australian universities without a price and at least 100 programmes). A protected page counts.
--- Keep the list of protected slugs and the number 100 in step with protected-slugs.ts and MIN_PROGRAMMES in index-gate.ts.
+-- deadline, unranked US and Australian universities without a price and at least 50 programmes). A protected page counts.
+-- Keep the list of protected slugs and the number 50 in step with protected-slugs.ts and MIN_PROGRAMMES in index-gate.ts.
 --
 -- When to run: after build-index-gate.mjs. How: Supabase -> SQL Editor -> paste -> Run (about 40 seconds, reads only), then put the
 -- single value of the "fields" column into "studyFields" of data/generated/index-gate.json.
@@ -44,7 +44,7 @@ with facts as (
       type not in ('school', 'vocational', 'language_school', 'foundation')
       and not (type = 'college' and en ~* '\mpty\M')
       and not (type = 'college' and not has_dl)
-      and not (type = 'university' and country in ('US', 'AU') and not (has_price and n >= 100))
+      and not (type = 'university' and country in ('US', 'AU') and not (has_price and n >= 50))
     ))
   )
 ), per_field as (

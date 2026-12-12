@@ -15,11 +15,11 @@ export const STRICT_COUNTRIES: readonly string[] = ['US', 'AU'];
 /**
  * How many programmes an unranked US or Australian university needs (with a known price) to be offered. College Scorecard lists
  * tens of programmes for almost every US institution, so 5 kept about 1 820 of them (about 5 000 sitemap addresses) and 60 about 820
- * (about 3 000 addresses). The owner chose 100 on 01.12.2026 (about 70 of them, about 1 400 addresses) so that Google re-judges a small
+ * (about 3 000 addresses). The owner chose 100 on 01.12.2026, and 50 on 12.12.2026 when the exact copies of programmes were removed from the database (an institution of the US has at most about 65 different programmes, so 100 could not be reached any more) (about 70 of them, about 1 400 addresses) so that Google re-judges a small
  * strong core first; the plan is to lower it to 60, then 20, once Search Console shows 70-80% of the sitemaps indexed. Change it here
  * only, then run scripts/build-index-gate.mjs and scripts/sql/study-fields.sql (the number is written there too).
  */
-export const MIN_PROGRAMMES = 100;
+export const MIN_PROGRAMMES = 50;
 
 export interface GateFacts {
   /** country code (any case) */
