@@ -8,7 +8,8 @@ import { PageShell } from '@/components/PageShell';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { AUTHOR_PATH, contactEmail } from '@/lib/about/author';
-import { ABOUT_DATA_AS_OF, ABOUT_OFFICIAL_SITES_PROGRAMMES, ABOUT_RANKED_INSTITUTIONS, ABOUT_SOURCES, ABOUT_TOTAL_INSTITUTIONS, ABOUT_TOTAL_PROGRAMMES } from '@/lib/about/data-sources';
+import { getMapCounts } from '@/lib/institutions/summaries';
+import { ABOUT_DATA_AS_OF, ABOUT_OFFICIAL_SITES_PROGRAMMES, ABOUT_RANKED_INSTITUTIONS, ABOUT_SOURCES, ABOUT_TOTAL_PROGRAMMES } from '@/lib/about/data-sources';
 import { seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { aboutPageLd, organizationLd, personLd, topLevelCrumbs } from '@/lib/seo/structured';
 
@@ -93,7 +94,7 @@ export default async function AboutPage({ params }: { params: Params }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-base">{t('totals', { institutions: num.format(ABOUT_TOTAL_INSTITUTIONS), programmes: num.format(ABOUT_TOTAL_PROGRAMMES), date })}</p>
+        <p className="mt-3 text-base">{t('totals', { institutions: num.format((await getMapCounts()).total), programmes: num.format(ABOUT_TOTAL_PROGRAMMES), date })}</p>
         <p className="mt-3 text-base">{t('dataCheck')}</p>
         <p className="mt-3 text-base">
           <Link href="/methodology" className="font-semibold text-accent-text underline underline-offset-4">{t('methodologyLink')}</Link>

@@ -39,13 +39,18 @@ export interface BenchmarkResult {
   band: PriceBand;
 }
 
-export function compareWithCountry(country: string, price: { amount: number; currency: string } | null): BenchmarkResult | null {
+/**
+ * `hasFreeDegree`: the institution also has a free bachelor's or master's programme. Such an institution is never shown as one of
+ * the dearest of its country because of a few paid programmes (no comparison above the median is made).
+ */
+export function compareWithCountry(country: string, price: { amount: number; currency: string } | null, hasFreeDegree = false): BenchmarkResult | null {
   const b = benchmarkOf(country);
   if (!b || !price || price.currency !== b.currency || price.amount <= 0 || b.median <= 0) return null;
   const raw = price.amount / b.median;
   const direction = raw > 1.05 ? 'above' : raw < 0.95 ? 'below' : 'same';
   // below the median the page says "N times cheaper": median ÷ price
   const ratio = Math.round((direction === 'below' ? b.median / price.amount : raw) * 10) / 10;
+  if (hasFreeDegree && direction === 'above') return null;
   const band: PriceBand = price.amount >= b.p90 ? 'top10' : price.amount >= b.p75 ? 'top25' : price.amount <= b.p10 ? 'low10' : price.amount <= b.p25 ? 'low25' : 'middle';
   return { benchmark: b, ratio, direction, band };
 }

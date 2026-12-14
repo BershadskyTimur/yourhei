@@ -9,6 +9,16 @@
 /** Types that are never offered to search engines (schools for children, vocational and language schools, foundation providers). */
 export const CLOSED_TYPES: readonly string[] = ['school', 'vocational', 'language_school', 'foundation'];
 
+/**
+ * Unincorporated US territories (Puerto Rico, Guam, Northern Mariana Islands, American Samoa, US Virgin Islands). College
+ * Scorecard lists their schools as US institutions, but they are not offered: a page with a US price and no territory rules
+ * is a poor answer for a student from abroad. Closed whatever the ranking; only a protected slug stays open.
+ */
+export const EXCLUDED_COUNTRIES: readonly string[] = ['PR', 'GU', 'MP', 'AS', 'VI'];
+
+/** Research institutes without admission to ordinary degree programmes (the name in English). */
+export const RESEARCH_ONLY_NAME = /\b(max[- ]planck[- ]institute|fraunhofer[- ]institute|leibniz[- ]institute|helmholtz[- ]cent(?:re|er))\b/i;
+
 /** The countries whose unranked universities must show a price and at least MIN_PROGRAMMES programmes to be offered. */
 export const STRICT_COUNTRIES: readonly string[] = ['US', 'AU'];
 
@@ -36,10 +46,12 @@ export interface GateFacts {
   ranked: boolean;
 }
 
-export type LowValueReason = 'type' | 'pty' | 'college' | 'university';
+export type LowValueReason = 'territory' | 'research' | 'type' | 'pty' | 'college' | 'university';
 
 /** Why the page is kept out as low value, or null when this rule does not close it. */
 export function lowValueReason(f: GateFacts): LowValueReason | null {
+  if (EXCLUDED_COUNTRIES.includes(f.country.toUpperCase())) return 'territory';
+  if (RESEARCH_ONLY_NAME.test(f.nameEn ?? '')) return 'research';
   if (f.ranked) return null;
   if (CLOSED_TYPES.includes(f.type)) return 'type';
   if (f.type === 'college' && /\bpty\b/i.test(f.nameEn ?? '')) return 'pty';

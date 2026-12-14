@@ -29,7 +29,8 @@ export const revalidate = 86400;
 // Pages with "noindex" are never listed: thin, school and low-value institutions (institution-index.ts), pages 2, 3 … of the
 // lists, study pages of a field with too few indexed institutions, and the hubs of offered-pages.ts. <lastmod> is the day of the
 // last change a visitor would see (lastmod.ts); the database dates are those of the data load and are not used.
-const STATIC_PAGES = ['', '/catalog', '/scholarships', '/countries', '/for-institutions', '/methodology', '/about', AUTHOR_PATH, '/contact', '/privacy', '/terms'];
+// (not /catalog, which carries "noindex", nor the utility and legal pages /contact, /privacy, /terms: decision of 14.12.2026)
+const STATIC_PAGES = ['', '/scholarships', '/countries', '/for-institutions', '/methodology', '/about', AUTHOR_PATH];
 
 export async function generateSitemaps() {
   return Object.values(SITEMAP_IDS).map((id) => ({ id }));

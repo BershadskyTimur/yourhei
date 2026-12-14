@@ -28,7 +28,7 @@ const withPrograms = new Set(points.map(([s, c]) => `${c.toLowerCase()}/${s}`));
 // every published institution, a thousand at a time (the most one answer gives)
 const institutions = [];
 for (let from = 0; ; from += 1000) {
-  const { data, error } = await db.from('institutions').select('id, slug, country, type, en:names->>en').eq('status', 'published').order('id').range(from, from + 999);
+  const { data, error } = await db.from('institutions').select('id, slug, country, type, en:names->>en, original:names->>original').eq('status', 'published').order('id').range(from, from + 999);
   if (error) throw error;
   institutions.push(...data);
   if (data.length < 1000) break;
@@ -66,7 +66,7 @@ for (const i of candidates) {
   const reason = lowValueReason({
     country: i.country,
     type: i.type,
-    nameEn: i.en,
+    nameEn: i.en ?? i.original,
     programCount: programCount.get(i.id) ?? 0,
     // for these institutions a page that is not thin has a price (none of them has a deadline, and free programmes are not counted)
     hasPrice: !thin.has(id(i)),
@@ -86,7 +86,7 @@ const file = {
   count,
   minProgrammes: MIN_PROGRAMMES,
   reasons,
-  rule: 'Published institutions with programmes closed by lowValueReason (src/lib/seo/index-gate.ts): unranked schools, vocational and language schools and foundation providers, "Pty" colleges, unranked colleges without an upcoming deadline, unranked US and Australian universities without a price and enough programmes. Protected slugs are never listed. Their pages carry noindex, follow and are left out of the sitemap. Regenerate with scripts/build-index-gate.mjs after loading data.',
+  rule: 'Published institutions with programmes closed by lowValueReason (src/lib/seo/index-gate.ts): institutions in US territories (PR, GU, MP, AS, VI) and research-only institutes (Max Planck and similar), unranked schools, vocational and language schools and foundation providers, "Pty" colleges, unranked colleges without an upcoming deadline, unranked US and Australian universities without a price and enough programmes. Protected slugs are never listed. Their pages carry noindex, follow and are left out of the sitemap. Regenerate with scripts/build-index-gate.mjs after loading data.',
   studyFieldMin: old.studyFieldMin ?? 10,
   studyFields: old.studyFields ?? [],
   items,

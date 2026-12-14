@@ -35,6 +35,7 @@ const index = await get('/sitemap.xml');
 ok(index.res.status === 200 && (index.body.match(/<sitemap>/g) ?? []).length === 3, `/sitemap.xml answers ${index.res.status} with an index of 3 sitemaps`);
 
 const urls = [];
+const maps = {};
 for (const id of [0, 1, 2]) {
   const map = await get(`/sitemap/${id}.xml`);
   const locs = [...map.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -43,6 +44,7 @@ for (const id of [0, 1, 2]) {
   const dates = [...map.body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1].slice(0, 10));
   ok(dates.every((d) => d <= today && (id === 0 || d >= '2026-12-01')), `/sitemap/${id}.xml: ${dates.length} <lastmod>, none ahead of today and no load date for institutions`);
   urls.push(...locs);
+  maps[id] = { locs, dates };
 }
 ok(urls.length >= 1000 && urls.length <= 3500, `${urls.length} addresses in all (the strong core is about 1 500-3 500)`);
 const paths = urls.map((u) => new URL(u).pathname);
@@ -93,6 +95,51 @@ ok(about.body.includes('support@yourhei.com') && !about.body.includes('gmail.com
 ok(about.body.includes('/authors/timur-bershadsky'), '/ru/about links to the author page');
 const article = await get('/ru/blog/stipendium-hungaricum-how-to-apply');
 ok(/"author":\{"@type":"Person"/.test(article.body), 'articles carry the author as a Person (JSON-LD)');
+
+// 5. the checks of 14.12.2026 (docs/seo/EXPERT_REPORT_2026-12-14.md): English without Russian, no FAQ, no territories, clean sitemaps
+const textOf = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const mainText = (html) => textOf(/<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? html);
+const titleOf = (html) => /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '';
+const CYR = /[А-Яа-яЁё]/;
+for (const path of ['/en/institutions/de', '/en/institutions/de/hwr-berlin-berlin-school-of-economics-and-law-de', '/en/study/de/041-business-and-administration', '/en/study/de/071-engineering-and-engineering-trades']) {
+  const page = await get(path);
+  const text = mainText(page.body);
+  ok(page.res.status === 200 && !CYR.test(titleOf(page.body)) && !CYR.test(text), `${path}: no Cyrillic in <title> and <main>${CYR.test(text) ? ` (${text.match(/[А-Яа-яЁё]+(?:\s+[А-Яа-яЁё]+){0,2}/g)?.slice(0, 3).join(' | ')})` : ''}`);
+}
+
+const messages = (l) => JSON.parse(readFileSync(`messages/${l}.json`, 'utf8'));
+const placeholders = ['en', 'ru'].flatMap((l) => [messages(l).Institution.answerUnknown, messages(l).Institution.noRequirements, messages(l).Reviews.none]);
+for (const path of ['/en/institutions/us/harvard-university', '/ru/institutions/us/harvard-university', '/en/institutions/de/technical-university-of-munich']) {
+  const page = await get(path);
+  ok(!page.body.includes('"@type":"FAQPage"'), `${path}: no FAQPage in the JSON-LD`);
+  const text = mainText(page.body);
+  const found = placeholders.filter((x) => x && text.includes(x));
+  ok(found.length === 0, `${path}: no placeholder text${found.length ? ` (${found.join(' | ')})` : ''}`);
+  ok(!page.body.includes('data-ad-column'), `${path}: no empty ad column in the HTML`);
+}
+const tum = mainText((await get('/en/institutions/de/technical-university-of-munich')).body);
+ok(!/most expensive|top 10%|top 25%/i.test(tum), 'Technical University of Munich is not shown among the most expensive institutions of Germany');
+
+const TERRITORY = /\/institutions\/(pr|gu|mp|as|vi)(\/|$)/;
+for (const id of [0, 1, 2]) ok(!maps[id].locs.some((u) => TERRITORY.test(new URL(u).pathname)), `/sitemap/${id}.xml: no institution or list of Puerto Rico, Guam, the Marianas, American Samoa or the Virgin Islands`);
+for (const id of [1, 2]) ok(!maps[id].locs.some((u) => /max-planck-institute/.test(u)), `/sitemap/${id}.xml: no Max Planck institute`);
+ok(!maps[0].locs.some((u) => /\/(catalog|privacy|terms|contact)$/.test(new URL(u).pathname)), '/sitemap/0.xml: no /catalog, /privacy, /terms, /contact');
+await closed('/en/catalog', 'noindex, follow');
+await closed('/ru/catalog', 'noindex, follow');
+for (const id of [1, 2]) {
+  const { locs, dates } = maps[id];
+  const top = Math.max(0, ...Object.values(dates.reduce((m, d) => ({ ...m, [d]: (m[d] ?? 0) + 1 }), {})));
+  ok(locs.length === 0 || top <= locs.length / 2, `/sitemap/${id}.xml: no single <lastmod> date on more than half of the institutions (${dates.length} dated, most common ${top} of ${locs.length})`);
+}
+
+const KEPT_RU_FIELDS = /^\/ru\/study\/(au\/042|cz\/031)-/;
+for (const path of ['/ru/study/de', '/ru/institutions/us/harvard-university']) {
+  const page = await get(path);
+  const closedLinks = [...page.body.matchAll(/href="(\/ru\/study\/[a-z]{2}\/\d{3}-[^"]*)"/g)].map((m) => m[1]).filter((h) => !KEPT_RU_FIELDS.test(h));
+  ok(closedLinks.length === 0, `${path}: no link to a closed Russian study-field page${closedLinks.length ? ` (${closedLinks.length}: ${closedLinks[0]})` : ''}`);
+}
+const field = await get('/en/study/de/041-business-and-administration');
+ok(!field.body.includes('href="/ru/study/de/041'), '/en/study/de/041-…: no footer link to the closed Russian version');
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);

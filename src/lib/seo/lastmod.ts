@@ -1,8 +1,7 @@
-import { GUIDE_ACCESSED, livingMinimum } from '@/lib/countries-guide/guides';
+import { GUIDE_ACCESSED } from '@/lib/countries-guide/guides';
 import { DEADLINES_BUILT } from '@/lib/deadlines/deadlines';
-import { benchmarkOf } from '@/lib/institutions/cost-modules';
 import { DEADLINE_STUDY_PATH, DEADLINE_STUDY_PUBLISHED } from '@/lib/research/deadlines-2027';
-import { RESEARCH_PATH, RESEARCH_PUBLISHED, TUITION_BUILT } from '@/lib/research/study-cost';
+import { RESEARCH_PATH, RESEARCH_PUBLISHED } from '@/lib/research/study-cost';
 import { COMBOS_BUILT } from '@/lib/study/combos';
 
 // <lastmod> of the sitemap: only the day on which something a visitor can see on the page last changed. A page we cannot date
@@ -24,8 +23,8 @@ export function lastmodOf(path: string): string | undefined {
   if (path.startsWith('/study/')) return COMBOS_BUILT;
   if (path === '/deadlines' || path.startsWith('/deadlines/')) return DEADLINES_BUILT;
   if (/^\/countries\/[a-z]{2}$/.test(path)) return GUIDE_ACCESSED;
-  // an institution: the comparison of its price with the country and the budget for a year, where the country has the figures
-  const country = /^\/institutions\/([a-z]{2})\/[^/]+$/.exec(path)?.[1];
-  if (country) return benchmarkOf(country) || livingMinimum(country) ? TUITION_BUILT : undefined;
+  // an institution page gets no date: the one honest date, the day its own data changed, is not read from the database (a read of every
+  // institution costs more traffic than the free plan has), and a date shared by 600 pages (the day the benchmarks were built) says
+  // nothing about any of them (14.12.2026). Google then judges the page by its own crawl.
   return undefined;
 }

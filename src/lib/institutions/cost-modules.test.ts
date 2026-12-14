@@ -57,3 +57,11 @@ describe('yearBudget for a free institution', () => {
     expect(yearBudget('US', 'Boston', null, true)).toBeNull();
   });
 });
+
+describe('compareWithCountry for an institution with free degree programmes', () => {
+  it('never calls it one of the dearest', () => {
+    expect(compareWithCountry('DE', { amount: 21450, currency: 'EUR' })!.band).toBe('top10');
+    expect(compareWithCountry('DE', { amount: 21450, currency: 'EUR' }, true)).toBeNull();
+    expect(compareWithCountry('DE', { amount: 3000, currency: 'EUR' }, true)!.direction).toBe('below');
+  });
+});

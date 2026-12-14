@@ -11,7 +11,13 @@ interface Item {
   durationYears: number | null;
   /** the academic year the prices are for ("2025/2026", "2026"); optional for callers that only need the range */
   academicYear?: string | null;
+  /** the programme names in each language; only typicalYearly reads them (to leave out executive and MBA programmes) */
+  names?: Partial<Record<string, string>>;
 }
+
+/** Executive and MBA programmes: paid, expensive and few, so they are not the typical price of an institution. */
+const EXECUTIVE = /\b(executive|emba|mba)\b|master of business administration/i;
+const isExecutive = (p: Item): boolean => Object.values(p.names ?? {}).some((n) => typeof n === 'string' && EXECUTIVE.test(n));
 
 /** An amount in the way the language of the page writes money ("8 000 €", "€8,000"). */
 function formatMoney(locale: string, amount: number, currency: string): string {
@@ -51,10 +57,13 @@ export function tuitionRange(programs: readonly Item[]): TuitionRange | null {
 /**
  * The typical yearly price of an institution for a student from abroad: the median of its programmes' yearly prices (one line per
  * programme, the currency most programmes use), rounded. The same rule as the country benchmarks (migration 0045), so the two can be
- * compared. Null when nothing is known.
+ * compared. Executive and MBA programmes are left out (two Executive MBAs at 21 450 € made Technical University of Munich, which is
+ * free for most students, "among the most expensive in Germany"); when nothing else is priced they are used after all. Null when
+ * nothing is known.
  */
 export function typicalYearly(programs: readonly Item[]): { amount: number; currency: string } | null {
-  const best = pricedLines(programs);
+  const ordinary = programs.filter((p) => !isExecutive(p));
+  const best = pricedLines(ordinary) ?? pricedLines(programs);
   if (!best) return null;
   const v = best.lines.map((l) => l.yearly).sort((a, b) => a - b);
   const mid = Math.floor(v.length / 2);

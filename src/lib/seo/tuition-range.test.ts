@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatTuitionForTitle, formatTuitionRange, shortAcademicYear, tuitionRange, tuitionYear } from './tuition-range';
+import { formatTuitionForTitle, formatTuitionRange, shortAcademicYear, tuitionRange, tuitionYear, typicalYearly } from './tuition-range';
 
 describe('formatTuitionForTitle', () => {
   const from = (price: string) => `from ${price}`;
@@ -63,5 +63,16 @@ describe('shortAcademicYear', () => {
     expect(shortAcademicYear('2025/2026')).toBe('2025/26');
     expect(shortAcademicYear('2026-2027')).toBe('2026/27');
     expect(shortAcademicYear('2026')).toBe('2026');
+  });
+});
+
+describe('typicalYearly leaves executive programmes out', () => {
+  const paid = (amount: number, name: string) => ({ tuition: [{ amount, currency: 'EUR', period: 'year' as const, appliesTo: 'international' as const }], durationYears: 2, names: { en: name } });
+  it('is not pulled up by two Executive MBAs', () => {
+    const programs = [paid(3000, 'Computer Science'), paid(3500, 'Physics'), paid(21450, 'Executive MBA'), paid(21450, 'EMBA in Management')];
+    expect(typicalYearly(programs)).toEqual({ amount: 3250, currency: 'EUR' });
+  });
+  it('uses them when nothing else is priced', () => {
+    expect(typicalYearly([paid(21450, 'Executive MBA')])).toEqual({ amount: 21450, currency: 'EUR' });
   });
 });

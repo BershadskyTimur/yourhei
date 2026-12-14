@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { dateBeforeStop } from '@/lib/date-text';
 import { FavoriteButton } from '@/components/FavoriteButton';
-import { ProgramCard, ProgramLine, ProgramSourceLine, examLabel, hasRequirements, sourceKey } from '@/components/ProgramCard';
+import { ProgramSourceLine, ProgramTable, sourceKey } from '@/components/ProgramCard';
 import { ReportError } from '@/components/ReportError';
 import { ReviewForm } from '@/components/ReviewForm';
 import { TrackedLink } from '@/components/TrackedLink';
@@ -32,9 +32,10 @@ import { ConvertedYearly } from '@/components/ConvertedYearly';
 import { composeDescription, institutionTitleCandidates } from '@/lib/seo/institution-meta';
 import { groupPrograms } from '@/lib/institutions/program-list';
 import { isPlainProgram, withoutLevelSuffix } from '@/lib/institutions/plain-programs';
+import { isOfferedStudyField } from '@/lib/seo/offered-pages';
 import { isIndexableInstitution } from '@/lib/seo/institution-index';
 import { isRanked } from '@/lib/institutions/ranked';
-import { faqPageLd, institutionLd, type FaqEntry } from '@/lib/seo/structured';
+import { institutionLd } from '@/lib/seo/structured';
 import { comboOf, fieldSlug, studyCountries } from '@/lib/study/combos';
 import { iscedEntry, labelFor } from '@/lib/survey/references';
 import { ClientMessages } from '@/i18n/ClientMessages';
@@ -51,7 +52,8 @@ export function generateStaticParams() {
 
 type Params = Promise<{ locale: string; country: string; slug: string }>;
 
-const LEVEL_ORDER = ['school', 'college', 'foundation', 'bachelor', 'master', 'phd', 'language_course'];
+// degrees first: a Harvard page opens with its bachelor's and master's programmes, not with "College" or "School"
+const LEVEL_ORDER = ['bachelor', 'master', 'phd', 'foundation', 'college', 'school', 'language_course'];
 const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 const BAND_KEYS: Record<PriceBand, 'bandTop10' | 'bandTop25' | 'bandMiddle' | 'bandLow25' | 'bandLow10'> = { top10: 'bandTop10', top25: 'bandTop25', middle: 'bandMiddle', low25: 'bandLow25', low10: 'bandLow10' };
 
@@ -120,7 +122,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       ranked: isRanked(country, slug),
       country: institution.country,
       slug: institution.slug,
-      nameEn: institution.names.en,
+      nameEn: institution.names.en ?? institution.names.original,
     }),
   });
 }
@@ -143,7 +145,6 @@ export default async function InstitutionPage({ params }: { params: Params }) {
   const similarInstitutions = getSimilarInstitutions(institution.country, institution.type, institution.slug, locale);
 
   const t = await getTranslations('Institution');
-  const tFaq = await getTranslations('Institution.faq');
   const tTypes = await getTranslations('Types');
   const tReviews = await getTranslations('Reviews');
   const tCardApply = await getTranslations('Matches.card');
@@ -158,7 +159,6 @@ export default async function InstitutionPage({ params }: { params: Params }) {
   // instead of the same lines under each card
   const sharedSource = institution.programs.length > 1 && new Set(institution.programs.map(sourceKey)).size === 1;
   const sharedYear = sharedSource && new Set(institution.programs.map((p) => p.academicYear ?? '')).size === 1;
-  const noneHasRequirements = institution.programs.length > 0 && !institution.programs.some(hasRequirements);
   const byLevel = groupPrograms(institution.programs, LEVEL_ORDER, new Date().toISOString().slice(0, 10));
   const unlisted = byLevel.reduce((sum, g) => sum + g.unlisted, 0);
   const checked = institution.verifiedAt
@@ -179,32 +179,6 @@ export default async function InstitutionPage({ params }: { params: Params }) {
   const numberText = new Intl.NumberFormat(locale);
   const dateText = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
   const langNames = new Intl.DisplayNames([locale], { type: 'language' });
-  // Only the questions whose answer is known; the same texts go to the structured data.
-  const faq: FaqEntry[] = [];
-  if (info.tuition) {
-    faq.push({ question: tFaq('tuitionQ', { name }), answer: [tFaq('tuitionA', { range: formatTuitionRange(locale, info.tuition) }), info.freeCount > 0 ? tFaq('freeNote', { count: info.freeCount }) : ''].filter(Boolean).join(' ') });
-  } else if (info.programCount > 0 && info.freeCount === info.programCount) {
-    faq.push({ question: tFaq('tuitionQ', { name }), answer: tFaq('allFree') });
-  }
-  if (info.deadlines.length > 0) {
-    faq.push({ question: tFaq('deadlinesQ', { name }), answer: tFaq('deadlinesA', { dates: info.deadlines.map((d) => dateText.format(new Date(`${d}T00:00:00Z`))).join(', ') }) });
-  }
-  if (info.programCount > 0) {
-    faq.push({ question: tFaq('programsQ', { name }), answer: tFaq('programsA', { programs: t('programsCount', { count: info.programCount }), levels: info.levels.map(levelLabel).join(', ') }) });
-  }
-  if (info.languages.length > 0) {
-    faq.push({ question: tFaq('languagesQ', { name }), answer: tFaq('languagesA', { languages: info.languages.map((l) => langNames.of(l) ?? l).join(', ') }) });
-  }
-  if (info.scores.length > 0) {
-    const scores = info.scores.map((s) => (s.min === s.max ? tFaq('scoreOne', { exam: examLabel(s.exam, locale), min: numberText.format(s.min) }) : tFaq('scoreRange', { exam: examLabel(s.exam, locale), min: numberText.format(s.min), max: numberText.format(s.max) })));
-    faq.push({ question: tFaq('scoresQ', { name }), answer: tFaq('scoresA', { scores: scores.join('; ') }) });
-  }
-  if (institution.dormitory !== null) {
-    faq.push({ question: tFaq('dormitoryQ', { name }), answer: institution.dormitory ? tFaq('dormitoryYes') : tFaq('dormitoryNo') });
-  }
-  // One question alone only repeats the programme list: the block needs at least two.
-  const showFaq = faq.length >= 2;
-
   // The fields this institution teaches that have a page "Study <field> in <country>": a way on to the other institutions
   // of the country (and for search engines a link from every institution page to the field pages).
   const fieldCount = new Map<string, number>();
@@ -212,7 +186,8 @@ export default async function InstitutionPage({ params }: { params: Params }) {
     const code = p.iscedF?.slice(0, 3);
     if (code && comboOf(institution.country, code) && iscedEntry(code)) fieldCount.set(code, (fieldCount.get(code) ?? 0) + 1);
   }
-  const fieldLinks = [...fieldCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  // only the field pages that are offered to search engines in this language (no link to a page that carries "noindex")
+  const fieldLinks = [...fieldCount.entries()].filter(([code]) => isOfferedStudyField(institution.country, code, locale)).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const hasGuide = guideOf(institution.country) !== null;
   // the list of all institutions of the country (only countries with enough institutions have one)
   const hasList = (await listCountries).some((c) => c.country === institution.country.toUpperCase());
@@ -246,15 +221,19 @@ export default async function InstitutionPage({ params }: { params: Params }) {
   const tCost = await getTranslations('InstitutionCost');
   const tCatalog = await getTranslations('Catalog');
   const typical = typicalYearly(institution.programs);
-  const bench = compareWithCountry(institution.country, typical);
-  const budget = yearBudget(institution.country, institution.city.en, typical, typical === null && info.programCount > 0 && info.freeCount === info.programCount);
+  // Free bachelor's or master's programmes: the institution is not "one of the dearest" because of a few paid programmes, and when more
+  // of its degree programmes are free than priced, the budget starts from a free education (Technical University of Munich).
+  const degrees = institution.programs.filter((p) => p.level === 'bachelor' || p.level === 'master');
+  const freeDegrees = degrees.filter((p) => p.free).length;
+  const pricedDegrees = degrees.filter((p) => !p.free && p.tuition.some((x) => x.amount !== null)).length;
+  const bench = compareWithCountry(institution.country, typical, freeDegrees > 0);
+  const budget = yearBudget(institution.country, institution.city.en, typical, freeDegrees > pricedDegrees || (typical === null && info.programCount > 0 && info.freeCount === info.programCount));
   const money = (amount: number, currency: string) => formatTuitionRange(locale, { min: amount, max: amount, currency });
 
   return (
     <ClientMessages namespaces={['Institution', 'Catalog', 'ReportError', 'Reviews', 'Cabinet.claim', 'Register.errors']}>
       <SideAds>
         <JsonLd data={structured} />
-        {showFaq && <JsonLd data={faqPageLd(faq)} />}
         <article className="mx-auto max-w-3xl py-12">
           <Breadcrumbs
             locale={locale}
@@ -298,9 +277,11 @@ export default async function InstitutionPage({ params }: { params: Params }) {
             <section className="mt-8" aria-labelledby="answer-title">
               <h2 id="answer-title" className="text-xl font-semibold text-text">{t('answerTitle')}</h2>
               <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+                {/* a fact that is not known gets no card (no "not confirmed yet") */}
+                {(info.tuition || allFree) && (
                 <div className="rounded-lg border border-line bg-surface px-4 py-3">
                   <dt className="text-sm text-muted">{t('answerTuition')}</dt>
-                  <dd className="font-medium">{info.tuition ? formatTuitionRange(locale, info.tuition) : allFree ? t('free') : t('answerUnknown')}</dd>
+                  <dd className="font-medium">{info.tuition ? formatTuitionRange(locale, info.tuition) : t('free')}</dd>
                   {info.tuition && year && <dd className="text-sm text-muted">{t('dataYear', { year })}</dd>}
                   {info.tuition && priceSource && (
                     <dd className="text-sm text-muted">
@@ -312,9 +293,11 @@ export default async function InstitutionPage({ params }: { params: Params }) {
                     </dd>
                   )}
                 </div>
+                )}
+                {nextDeadline && (
                 <div className="rounded-lg border border-line bg-surface px-4 py-3">
                   <dt className="text-sm text-muted">{t('answerDeadline')}</dt>
-                  <dd className="font-medium">{nextDeadline ? dateText.format(new Date(`${nextDeadline}T00:00:00Z`)) : t('answerUnknown')}</dd>
+                  <dd className="font-medium">{dateText.format(new Date(`${nextDeadline}T00:00:00Z`))}</dd>
                   {deadlineMonth ? (
                     <dd className="text-sm">
                       <Link href={`/deadlines/${cc}/${deadlineMonth}`} className="text-accent-text underline underline-offset-4">{t('answerDeadlineMonth')}</Link>
@@ -327,6 +310,7 @@ export default async function InstitutionPage({ params }: { params: Params }) {
                     )
                   )}
                 </div>
+                )}
                 <div className="rounded-lg border border-line bg-surface px-4 py-3">
                   <dt className="text-sm text-muted">{t('programsTitle')}</dt>
                   <dd className="font-medium">{t('programsCount', { count: info.programCount })}</dd>
@@ -463,19 +447,11 @@ export default async function InstitutionPage({ params }: { params: Params }) {
                     </>
                   ) : (
                     <>
-                  <ul className="mt-2 space-y-4">
-                        {g.cards.map((p) => (
-                          <ProgramCard key={p.id} program={p} country={institution.country} slug={institution.slug} city={institution.city} sharedSource={sharedSource} sharedYear={sharedYear} />
-                        ))}
-                      </ul>
+                      <ProgramTable programs={g.cards} country={institution.country} slug={institution.slug} website={institution.website} />
                       {g.lines.length > 0 && (
                         <details className="mt-3">
                           <summary className="cursor-pointer py-1 text-sm font-medium text-accent-text">{t('morePrograms', { count: g.lines.length })}</summary>
-                          <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
-                            {g.lines.map((p) => (
-                              <ProgramLine key={p.id} program={p} country={institution.country} slug={institution.slug} sharedSource={sharedSource} sharedYear={sharedYear} />
-                            ))}
-                          </ul>
+                          <ProgramTable programs={g.lines} country={institution.country} slug={institution.slug} website={institution.website} />
                         </details>
                       )}
                     </>
@@ -484,27 +460,12 @@ export default async function InstitutionPage({ params }: { params: Params }) {
               ))
             )}
             {unlisted > 0 && <p className="mt-4 text-sm text-muted">{t('unlistedPrograms', { count: unlisted })}</p>}
-            {(noneHasRequirements || sharedSource) && (
+            {sharedSource && (
               <div className="mt-4 space-y-1 text-sm text-muted">
-                {noneHasRequirements && <p>{t('noRequirements')}</p>}
-                {sharedSource && <ProgramSourceLine program={institution.programs[0]} year={sharedYear} className="text-xs" />}
+                <ProgramSourceLine program={institution.programs[0]} year={sharedYear} className="text-xs" />
               </div>
             )}
           </section>
-
-          {showFaq && (
-            <section className="mt-10" aria-labelledby="faq-title">
-              <h2 id="faq-title" className="text-xl font-semibold text-text">{tFaq('title')}</h2>
-              <div className="mt-3 space-y-4">
-                {faq.map((e) => (
-                  <div key={e.question}>
-                    <h3 className="text-lg font-semibold text-text">{e.question}</h3>
-                    <p className="mt-1">{e.answer}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
 
           {(fieldLinks.length > 0 || hasGuide || hasList || hasDeadlines || articles.length > 0) && (
             <section className="mt-10" aria-labelledby="more-title">
@@ -616,9 +577,7 @@ export default async function InstitutionPage({ params }: { params: Params }) {
                 <span className="ms-2 text-base font-normal text-muted">{tReviews('summary', { rating: institution.reviewSummary.rating.toFixed(1), count: institution.reviewSummary.count })}</span>
               )}
             </h2>
-            {institution.reviews.length === 0 ? (
-              <p className="mt-3 text-muted">{tReviews('none')}</p>
-            ) : (
+            {institution.reviews.length > 0 && (
               <ul className="mt-3 space-y-3">
                 {institution.reviews.map((r, i) => (
                   <li key={i} className="rounded-lg border border-line bg-surface p-4">

@@ -19,6 +19,8 @@ import { getMapCounts } from '@/lib/institutions/summaries';
 import { pickLocalized } from '@/lib/institutions/localized';
 import { RANKED, mixed } from '@/lib/institutions/ranked';
 import { getListCountries } from '@/lib/institutions/country-list';
+import { ADS_CONNECTED } from '@/config/ads';
+import { EXCLUDED_COUNTRIES } from '@/lib/seo/index-gate';
 import { mainCountries } from '@/lib/countries-guide/main-countries';
 import { RESEARCH_PATH } from '@/lib/research/study-cost';
 import { ClientMessages } from '@/i18n/ClientMessages';
@@ -61,7 +63,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   // Institutions per country, biggest first, for the "where you can study" chips.
   const regionNames = new Intl.DisplayNames([locale], { type: 'region' });
-  const countries = Object.entries(counts.countries).sort((a, b) => b[1] - a[1]);
+  const countries = Object.entries(counts.countries).filter(([code]) => !EXCLUDED_COUNTRIES.includes(code.toUpperCase())).sort((a, b) => b[1] - a[1]);
 
   const steps = [
     { title: t('how.step1Title'), text: t('how.step1Text') },
@@ -134,17 +136,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         {/* On wide screens the map takes the middle three fifths and an ad column stands on each side. */}
         <div className="map-stage">
           <div className="ads-home-grid mx-auto grid max-w-[1800px] gap-6 px-4">
-            <div data-ad-column className="hidden xl:block">
-              <div className="sticky top-24 pt-16"><AdSlot kind="rail" /></div>
-            </div>
+            {ADS_CONNECTED && (
+              <div data-ad-column className="hidden xl:block">
+                <div className="sticky top-24 pt-16"><AdSlot kind="rail" /></div>
+              </div>
+            )}
             <InstitutionExplorer typeCounts={counts.types} loadError={error} />
-            <div data-ad-column className="hidden xl:block">
-              <div className="sticky top-24 pt-16"><AdSlot kind="rail" /></div>
+            {ADS_CONNECTED && (
+              <div data-ad-column className="hidden xl:block">
+                <div className="sticky top-24 pt-16"><AdSlot kind="rail" /></div>
+              </div>
+            )}
+          </div>
+          {ADS_CONNECTED && (
+            <div data-ad-column className="mx-auto max-w-[1500px] px-4 pb-8 pt-6 xl:hidden">
+              <AdSlot kind="banner" />
             </div>
-          </div>
-          <div data-ad-column className="mx-auto max-w-[1500px] px-4 pb-8 pt-6 xl:hidden">
-            <AdSlot kind="banner" />
-          </div>
+          )}
         </div>
 
         <section aria-labelledby="why-title" className="mx-auto mt-24 max-w-[1500px] px-4">

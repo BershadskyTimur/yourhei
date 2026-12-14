@@ -1036,3 +1036,11 @@
 - Живой сайт: Charles Sturt в картах сайта, `seo-qa.mjs` прошёл, у Harvard 41 программа вместо 82.
 - Если при пересборке `build-index-gate.mjs` ответ базы «statement timeout» после больших удалений, помогает `vacuum analyze public.programs; vacuum analyze public.sources;`.
 - Осталось: размер базы в панели Supabase обновится после автоочистки (место освободится не сразу); счётчики в `src/lib/about/data-sources.ts` не пересчитаны.
+
+## 14.12.2026 — пакет правок по аудиту (ветка seo-pilot-dec14, не выложено)
+- /en больше не показывает кириллицу: `pickText` для английского пропускает значения с кириллицей и не берёт русский (в базе `names.en` с кириллицей нет: проблема была в запасном ходу en → ru). `scripts/audit-en-cyrillic.mjs`, `scripts/sql/fix-en-cyrillic.sql` (на сегодня 0 строк).
+- Индекс: закрыты территории США (PR, GU, MP, AS, VI) и научные институты (Max Planck, Fraunhofer, Leibniz Institute, Helmholtz Centre) — `index-gate.ts`, `index-gate.json` пересобран (4 648 → 4 727); в картах вузов 665 → 593 на язык. Главная без территорий в чипах стран. Диагностика закрытых вузов GB: `docs/seo/RANKED_GB_BLOCKED_2026-12-14.md` (`scripts/diag-ranked-thin.mjs`).
+- Карточка вуза: таблица программ вместо карточек, без FAQ/FAQPage и без заглушек «Уточняется» / «нет требований» / «нет отзывов»; порядок уровней bachelor → master → phd; типичная цена без Executive/MBA, вуз с бесплатными bachelor/master не «в топ-10% по цене».
+- Карты сайта: нет /catalog, /privacy, /terms, /contact; /catalog — noindex; у вузов нет `<lastmod>`; ссылки на закрытые `/ru/study/...` и подвальная ссылка на закрытую версию убраны; пустые рекламные колонки не выводятся (`src/config/ads.ts`); число вузов на главной и в «О проекте» одно (`getMapCounts().total`).
+- `seo-qa.mjs` расширен (кириллица, FAQ, заглушки, территории, лишние адреса, lastmod, закрытые ссылки).
+- Осталось владельцу: `scripts/sql/study-fields.sql` (список полей без PR), правило Cloudflare для yourhei.com → www (см. отчёт), выкладка.

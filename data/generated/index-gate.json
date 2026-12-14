@@ -1,14 +1,16 @@
 {
- "generated": "2026-12-12",
- "count": 4648,
+ "generated": "2026-12-14",
+ "count": 4726,
  "minProgrammes": 50,
  "reasons": {
   "type": 874,
-  "college": 1448,
+  "college": 1443,
   "university": 2151,
+  "research": 21,
+  "territory": 62,
   "pty": 175
  },
- "rule": "Published institutions with programmes closed by lowValueReason (src/lib/seo/index-gate.ts): unranked schools, vocational and language schools and foundation providers, \"Pty\" colleges, unranked colleges without an upcoming deadline, unranked US and Australian universities without a price and enough programmes. Protected slugs are never listed. Their pages carry noindex, follow and are left out of the sitemap. Regenerate with scripts/build-index-gate.mjs after loading data.",
+ "rule": "Published institutions with programmes closed by lowValueReason (src/lib/seo/index-gate.ts): institutions in US territories (PR, GU, MP, AS, VI) and research-only institutes (Max Planck and similar), unranked schools, vocational and language schools and foundation providers, \"Pty\" colleges, unranked colleges without an upcoming deadline, unranked US and Australian universities without a price and enough programmes. Protected slugs are never listed. Their pages carry noindex, follow and are left out of the sitemap. Regenerate with scripts/build-index-gate.mjs after loading data.",
  "studyFieldMin": 10,
  "studyFields": [
   "au/011",
@@ -4775,6 +4777,93 @@
    "yuba-college",
    "zane-state-college"
   ],
+  "de": [
+   "hamm-lippstadt-university-of-applied-sciences",
+   "helmholtz-centre-for-environmental-research-ufz-de",
+   "leibniz-institute-for-natural-product-research-and-infection-de",
+   "leibniz-institute-of-ecological-urban-and-regional-developme-de",
+   "max-planck-institute-for-biogeochemistry-de",
+   "max-planck-institute-for-biological-intelligence-de",
+   "max-planck-institute-for-chemical-physics-of-solids-de",
+   "max-planck-institute-for-extraterrestrial-physics-de",
+   "max-planck-institute-for-heart-and-lung-research-de",
+   "max-planck-institute-for-human-cognitive-and-brain-sciences-de",
+   "max-planck-institute-for-informatics-de",
+   "max-planck-institute-for-marine-microbiology-de",
+   "max-planck-institute-for-mathematics-de",
+   "max-planck-institute-for-meteorology-de",
+   "max-planck-institute-for-molecular-genetics-de",
+   "max-planck-institute-for-the-physics-of-complex-systems-de",
+   "max-planck-institute-for-the-science-of-light-de",
+   "max-planck-institute-of-biochemistry-de",
+   "max-planck-institute-of-immunobiology-and-epigenetics-de",
+   "max-planck-institute-of-microstructure-physics-de",
+   "max-planck-institute-of-molecular-plant-physiology-de",
+   "the-max-planck-institute-for-neurobiology-of-behavior-caesar-de"
+  ],
+  "gu": [
+   "guam-community-college",
+   "pacific-islands-university",
+   "university-of-guam"
+  ],
+  "pr": [
+   "albizu-university-san-juan",
+   "american-educational-college",
+   "atenas-university",
+   "atlantic-university",
+   "caribbean-university-bayamon",
+   "cem-college-san-juan",
+   "center-for-advanced-studies-on-puerto-rico-and-the-caribbean",
+   "colegio-de-cinematografia-artes-y-television",
+   "colegio-universitario-de-san-juan",
+   "edp-university-of-puerto-rico-inc-san-juan",
+   "escuela-de-artes-plasticas-y-diseno-de-puerto-rico",
+   "huertas-college",
+   "humacao-community-college",
+   "icpr-junior-college",
+   "inter-american-university-of-puerto-rico-aguadilla",
+   "inter-american-university-of-puerto-rico-arecibo",
+   "inter-american-university-of-puerto-rico-barranquitas",
+   "inter-american-university-of-puerto-rico-bayamon",
+   "inter-american-university-of-puerto-rico-fajardo",
+   "inter-american-university-of-puerto-rico-guayama",
+   "inter-american-university-of-puerto-rico-metro",
+   "inter-american-university-of-puerto-rico-ponce",
+   "inter-american-university-of-puerto-rico-san-german",
+   "inter-american-university-of-puerto-rico-school-of-law",
+   "inter-american-university-of-puerto-rico-school-of-optometry",
+   "mech-tech-college",
+   "nova-college-de-puerto-rico",
+   "nuc-university",
+   "ponce-health-sciences-university",
+   "pontifical-catholic-university-of-puerto-rico-ponce",
+   "professional-university-dr-carlos-j-borrero-rios",
+   "puerto-rico-conservatory-of-music",
+   "san-juan-bautista-school-of-medicine",
+   "seminario-evangelico-de-puerto-rico",
+   "universal-technology-college-of-puerto-rico",
+   "universidad-adventista-de-las-antillas",
+   "universidad-ana-g-mendez-carolina-campus",
+   "universidad-ana-g-mendez-cupey-campus",
+   "universidad-ana-g-mendez-gurabo-campus",
+   "universidad-central-de-bayamon",
+   "universidad-central-del-caribe",
+   "universidad-del-sagrado-corazon",
+   "universidad-pentecostal-mizpa",
+   "universidad-politecnica-de-puerto-rico",
+   "universidad-teologica-del-caribe",
+   "university-of-puerto-rico",
+   "university-of-puerto-rico-aguadilla",
+   "university-of-puerto-rico-arecibo",
+   "university-of-puerto-rico-at-cayey",
+   "university-of-puerto-rico-at-ponce",
+   "university-of-puerto-rico-carolina",
+   "university-of-puerto-rico-humacao",
+   "university-of-puerto-rico-mayaguez",
+   "university-of-puerto-rico-medical-sciences",
+   "university-of-puerto-rico-rio-piedras",
+   "university-of-puerto-rico-utuado"
+  ],
   "gb": [
    "leeds-college-of-music",
    "newbold-college",
@@ -4786,15 +4875,14 @@
    "the-city-of-liverpool-college",
    "trinity-laban-conservatoire-of-music-and-dance"
   ],
-  "de": [
-   "hamm-lippstadt-university-of-applied-sciences"
+  "mp": [
+   "northern-marianas-college"
   ],
-  "pr": [
-   "american-educational-college",
-   "colegio-de-cinematografia-artes-y-television",
-   "icpr-junior-college",
-   "mech-tech-college",
-   "nova-college-de-puerto-rico"
+  "as": [
+   "american-samoa-community-college"
+  ],
+  "vi": [
+   "university-of-the-virgin-islands"
   ]
  }
 }

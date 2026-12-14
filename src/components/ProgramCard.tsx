@@ -199,3 +199,68 @@ export async function ProgramLine({ program, country, slug, sharedSource = false
     </li>
   );
 }
+
+/** An address without scheme, "www." and a closing slash, to tell whether two links lead to the same page. */
+const plainUrl = (u: string): string => u.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+
+/**
+ * Programmes of one level as a table: programme, duration, language, yearly tuition, next deadline and the link to apply. A link is
+ * written only when the programme has its own address: forty rows that all lead to the home page of the university are one link
+ * (the "Official website" button of the page), not forty. Requirements are not repeated here: the table shows what is known for every row.
+ */
+export async function ProgramTable({ programs, country, slug, website }: { programs: readonly ProgramDetail[]; country: string; slug: string; website: string | null }) {
+  const locale = await getLocale();
+  const t = await getTranslations('Institution');
+  const tCard = await getTranslations('Matches.card');
+  const langNames = new Intl.DisplayNames([locale], { type: 'language' });
+  const dateText = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+  const today = new Date().toISOString().slice(0, 10);
+  const own = (p: ProgramDetail): string | null => (p.applicationUrl && (!website || plainUrl(p.applicationUrl) !== plainUrl(website)) ? p.applicationUrl : null);
+  const hasLinks = programs.some((p) => own(p) !== null);
+  const th = 'border-b border-line p-3 text-start font-semibold text-text';
+  const td = 'border-b border-line p-3 align-top';
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <table className="w-full min-w-[36rem] border-collapse text-sm">
+        <thead>
+          <tr>
+            <th scope="col" className={th}>{t('programsTitle')}</th>
+            <th scope="col" className={th}>{t('duration')}</th>
+            <th scope="col" className={th}>{tCard('languages')}</th>
+            <th scope="col" className={th}>{t('tuitionTitle')}</th>
+            <th scope="col" className={th}>{t('deadline')}</th>
+            {hasLinks && <th scope="col" className={th}><span className="sr-only">{tCard('apply')}</span></th>}
+          </tr>
+        </thead>
+        <tbody>
+          {programs.map((p) => {
+            const price = mainPrice(p.tuition);
+            const next = visibleDeadlines(p.deadlines).find((d) => d.date! >= today);
+            const href = own(p);
+            return (
+              <tr key={p.id}>
+                <th scope="row" className={`${td} text-start font-medium text-text`}>
+                  {pickLocalized(p.names, locale).text}
+                  {p.byInstitution && <span className="block text-xs font-medium text-accent-text">{t('byInstitution')}</span>}
+                </th>
+                <td className={td}>{p.durationYears ? tCard('years', { count: p.durationYears }) : '—'}</td>
+                <td className={td}>{p.languages.length ? p.languages.map((l) => langNames.of(l) ?? l).join(', ') : '—'}</td>
+                <td className={td}>{p.free ? t('free') : price ? fmtPrice(price, locale, t as (key: string) => string) : '—'}</td>
+                <td className={td}>{next ? dateText.format(new Date(`${next.date}T00:00:00Z`)) : '—'}</td>
+                {hasLinks && (
+                  <td className={td}>
+                    {href && (
+                      <TrackedLink href={href} meta={{ kind: 'program', country, slug }} className="text-accent-text underline underline-offset-4">
+                        {tCard('apply')}
+                      </TrackedLink>
+                    )}
+                  </td>
+                )}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}

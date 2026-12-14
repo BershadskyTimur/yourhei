@@ -1,4 +1,6 @@
 import { LOCALE_CODES } from '@/config/locales';
+import { INDEXED_LOCALES, RU_STUDY_FIELDS_KEPT } from '@/config/seo';
+import { isIndexedStudyField } from './low-value-institutions';
 import { livingMinimum } from '@/lib/countries-guide/guides';
 import { countriesWithDeadlines } from '@/lib/deadlines/deadlines';
 import { benchmarkOf } from '@/lib/institutions/cost-modules';
@@ -10,15 +12,12 @@ import { isListedOutOfIndex } from './institution-index';
 // pages and left them out, so for the time being fewer and stronger pages are offered. The closed ones stay open to visitors
 // with "noindex, follow".
 
-/** Russian "Study <field> in <country>" pages that Google had in its index (URL Inspection, 10.12.2026): they stay offered. */
-const RU_FIELDS_KEPT: ReadonlySet<string> = new Set(['au/042', 'cz/031']);
-
 /**
  * The languages a field page may be offered in, when not all of its language versions are (undefined = all). The Russian
  * versions are closed: three quarters of their words are English programme names, and none brought a click in 90 days.
  */
 export function studyFieldLocales(country: string, code: string): readonly string[] | undefined {
-  if (RU_FIELDS_KEPT.has(`${country.toLowerCase()}/${code}`)) return undefined;
+  if (RU_STUDY_FIELDS_KEPT.has(`${country.toLowerCase()}/${code}`)) return undefined;
   return LOCALE_CODES.filter((l) => l !== 'ru');
 }
 
@@ -49,4 +48,14 @@ export function isOfferedStudyCountry(country: string, today: Date = new Date())
     ofCountry(RANKED, cc, MIN_RANKED).length >= MIN_RANKED,
   ];
   return has.filter(Boolean).length >= 2;
+}
+
+/**
+ * Whether a link from a page in `locale` to "Study <field> in <country>" leads to a page that is offered to search engines in that
+ * language. A page in a language search engines do not get anyway (the other languages) may link anywhere. The pages that are
+ * closed stay open to visitors (the list of fields on a hub shows them without a link).
+ */
+export function isOfferedStudyField(country: string, code: string, locale: string): boolean {
+  if (!INDEXED_LOCALES.includes(locale)) return true;
+  return isIndexedStudyField(country, code) && (studyFieldLocales(country, code)?.includes(locale) ?? true);
 }

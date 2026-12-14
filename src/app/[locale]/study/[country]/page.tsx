@@ -16,7 +16,7 @@ import { countryFacts } from '@/lib/study/country-facts';
 import { getListCountries } from '@/lib/institutions/country-list';
 import { pickLocalized } from '@/lib/institutions/localized';
 import { RESEARCH_PATH } from '@/lib/research/study-cost';
-import { isOfferedStudyCountry } from '@/lib/seo/offered-pages';
+import { isOfferedStudyCountry, isOfferedStudyField } from '@/lib/seo/offered-pages';
 import { faqPageLd, type FaqEntry } from '@/lib/seo/structured';
 import { iscedEntry, labelFor } from '@/lib/survey/references';
 
@@ -152,10 +152,18 @@ export default async function StudyCountryPage({ params }: { params: Params }) {
         <ul className="mt-3 grid gap-3 text-base sm:grid-cols-2">
           {fields.map((f) => (
             <li key={f.code}>
-              <Link href={`/study/${cc}/${fieldSlug(f.code)}`} className="block rounded-lg border border-line bg-surface px-4 py-3 hover:bg-surface-strong">
-                <span className="font-semibold text-text">{f.label}</span>
-                <span className="block text-sm text-muted">{t('programmesCount', { count: f.programmes })}</span>
-              </Link>
+              {/* a field page that is closed with "noindex" in this language is listed without a link */}
+              {isOfferedStudyField(code, f.code, locale) ? (
+                <Link href={`/study/${cc}/${fieldSlug(f.code)}`} className="block rounded-lg border border-line bg-surface px-4 py-3 hover:bg-surface-strong">
+                  <span className="font-semibold text-text">{f.label}</span>
+                  <span className="block text-sm text-muted">{t('programmesCount', { count: f.programmes })}</span>
+                </Link>
+              ) : (
+                <div className="block rounded-lg border border-line bg-surface px-4 py-3">
+                  <span className="font-semibold text-text">{f.label}</span>
+                  <span className="block text-sm text-muted">{t('programmesCount', { count: f.programmes })}</span>
+                </div>
+              )}
             </li>
           ))}
         </ul>

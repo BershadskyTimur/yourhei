@@ -27,5 +27,4 @@ export const ABOUT_SOURCES: AboutSourceRow[] = [
 export const ABOUT_OFFICIAL_SITES_PROGRAMMES = 667;
 /** Institutions with a QS, THE or ARWU place from Wikidata. */
 export const ABOUT_RANKED_INSTITUTIONS = 617;
-export const ABOUT_TOTAL_INSTITUTIONS = 5716;
 export const ABOUT_TOTAL_PROGRAMMES = 223095;
