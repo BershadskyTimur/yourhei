@@ -31,6 +31,7 @@ import { compareWithCountry, yearBudget, type PriceBand } from '@/lib/institutio
 import { ConvertedYearly } from '@/components/ConvertedYearly';
 import { composeDescription, institutionTitleCandidates } from '@/lib/seo/institution-meta';
 import { groupPrograms } from '@/lib/institutions/program-list';
+import { isPlainProgram, withoutLevelSuffix } from '@/lib/institutions/plain-programs';
 import { isIndexableInstitution } from '@/lib/seo/institution-index';
 import { isRanked } from '@/lib/institutions/ranked';
 import { faqPageLd, institutionLd, type FaqEntry } from '@/lib/seo/structured';
@@ -124,6 +125,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   });
 }
 
+/** A group of at least four programmes that differ only in the name. */
+const isPlainGroup = (items: readonly Parameters<typeof isPlainProgram>[0][]) => items.length >= 4 && items.every(isPlainProgram);
+
 export default async function InstitutionPage({ params }: { params: Params }) {
   const { locale, country, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -142,6 +146,7 @@ export default async function InstitutionPage({ params }: { params: Params }) {
   const tFaq = await getTranslations('Institution.faq');
   const tTypes = await getTranslations('Types');
   const tReviews = await getTranslations('Reviews');
+  const tCardApply = await getTranslations('Matches.card');
   const tSurvey = await getTranslations('Survey.q.level.options');
   const name = pickLocalized(institution.names, locale).text;
   const original = institution.names.original;
@@ -442,20 +447,38 @@ export default async function InstitutionPage({ params }: { params: Params }) {
               byLevel.map((g) => (
                 <div key={g.level} className="mt-5">
                   <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{levelLabel(g.level)}</h3>
-                  <ul className="mt-2 space-y-4">
-                    {g.cards.map((p) => (
-                      <ProgramCard key={p.id} program={p} country={institution.country} slug={institution.slug} city={institution.city} sharedSource={sharedSource} sharedYear={sharedYear} />
-                    ))}
-                  </ul>
-                  {g.lines.length > 0 && (
-                    <details className="mt-3">
-                      <summary className="cursor-pointer py-1 text-sm font-medium text-accent-text">{t('morePrograms', { count: g.lines.length })}</summary>
-                      <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
-                        {g.lines.map((p) => (
-                          <ProgramLine key={p.id} program={p} country={institution.country} slug={institution.slug} sharedSource={sharedSource} sharedYear={sharedYear} />
+                  {isPlainGroup([...g.cards, ...g.lines]) ? (
+                    // Programmes that differ only in the name (College Scorecard): one plain list instead of cards that repeat the same price and button
+                    <>
+                      <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+                        {[...g.cards, ...g.lines].map((p) => (
+                          <li key={p.id} className="text-text">{withoutLevelSuffix(pickLocalized(p.names, locale).text)}</li>
                         ))}
                       </ul>
-                    </details>
+                      {[...g.cards, ...g.lines].find((p) => p.applicationUrl) && (
+                        <TrackedLink href={[...g.cards, ...g.lines].find((p) => p.applicationUrl)!.applicationUrl!} meta={{ kind: 'program', country: institution.country, slug: institution.slug }} className="mt-3 inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent hover:opacity-90">
+                          {tCardApply('apply')}
+                        </TrackedLink>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                  <ul className="mt-2 space-y-4">
+                        {g.cards.map((p) => (
+                          <ProgramCard key={p.id} program={p} country={institution.country} slug={institution.slug} city={institution.city} sharedSource={sharedSource} sharedYear={sharedYear} />
+                        ))}
+                      </ul>
+                      {g.lines.length > 0 && (
+                        <details className="mt-3">
+                          <summary className="cursor-pointer py-1 text-sm font-medium text-accent-text">{t('morePrograms', { count: g.lines.length })}</summary>
+                          <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
+                            {g.lines.map((p) => (
+                              <ProgramLine key={p.id} program={p} country={institution.country} slug={institution.slug} sharedSource={sharedSource} sharedYear={sharedYear} />
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </>
                   )}
                 </div>
               ))

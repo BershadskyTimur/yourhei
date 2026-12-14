@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { publicReadOptions } from '@/lib/supabase/read-options';
 import { safeHttpUrl } from '../safe-url';
 import { getMapInstitutions } from './get';
+import { withoutBorrowedGraduatePrice } from './plain-programs';
 import { arr, num, oneOf, rec, str, texts, toProgramDetail, type ProgramDetail, type Row } from './program-detail';
 import { uniquePrograms } from './program-list';
 import { isInstitutionType, type InstitutionType, type LocalizedText } from './types';
@@ -82,7 +83,8 @@ export async function getInstitutionDetail(country: string, slug: string): Promi
       ])
     : [null, null];
   const published = (rows: unknown) => arr(rows).map(rec).filter((x) => x.status === undefined || x.status === 'published');
-  const rows = published(r.programs).flatMap((p) => toProgramDetail(p) ?? []);
+  // the Scorecard price is the undergraduate one: not shown for its master's and doctoral programmes (plain-programs.ts)
+  const rows = withoutBorrowedGraduatePrice(published(r.programs).flatMap((p) => toProgramDetail(p) ?? []));
   return {
     id: str(r.id),
     slug,
