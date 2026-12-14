@@ -5,7 +5,8 @@
 -- The offered institutions are counted with the rules of src/lib/seo/institution-index.ts written in SQL: published programmes,
 -- not thin (a price for students from abroad, a free programme or an upcoming deadline), and not low value (index-gate.ts:
 -- unranked schools, vocational and language schools and foundation providers, "Pty" colleges, unranked colleges without an upcoming
--- deadline, unranked US and Australian universities without a price and at least 50 programmes). A protected page counts.
+-- deadline, unranked US and Australian universities without a price and at least 50 programmes, institutions of the US territories
+-- PR, GU, MP, AS, VI and research institutes: Max Planck and the like). A protected page counts.
 -- Keep the list of protected slugs and the number 50 in step with protected-slugs.ts and MIN_PROGRAMMES in index-gate.ts.
 --
 -- When to run: after build-index-gate.mjs. How: Supabase -> SQL Editor -> paste -> Run (about 40 seconds, reads only), then put the
@@ -25,7 +26,7 @@ with facts as (
       where coalesce(d->>'intake', '') <> '' and coalesce(d->>'date', '') >= to_char(current_date, 'YYYY-MM-DD'))) as has_dl
   from public.programs p where p.status = 'published' group by p.institution_id
 ), inst as (
-  select i.id, i.country, i.type, i.slug, i.names->>'en' as en, f.*,
+  select i.id, i.country, i.type, i.slug, coalesce(i.names->>'en', i.names->>'original') as en, f.*,
     exists (select 1 from public.rankings r where r.institution_id = i.id and r.scope = 'world' and r.position ~ '^[0-9]') as ranked,
     i.slug in ('duke-university','harvard-university','university-of-gothenburg','university-of-twente','bentley-university',
       'technical-university-of-munich','karolinska-institutet','sodertorn-university','american-university-of-armenia','bilkent-university',
@@ -39,7 +40,9 @@ with facts as (
 ), offered as (
   select id, country from inst
   where protected or (
-    (has_price or has_free or has_dl)
+    country not in ('PR', 'GU', 'MP', 'AS', 'VI')
+    and en !~* '\m(max[- ]planck[- ]institute|fraunhofer[- ]institute|leibniz[- ]institute|helmholtz[- ]cent(re|er))\M'
+    and (has_price or has_free or has_dl)
     and (ranked or (
       type not in ('school', 'vocational', 'language_school', 'foundation')
       and not (type = 'college' and en ~* '\mpty\M')
