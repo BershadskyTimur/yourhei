@@ -1523,9 +1523,9 @@
     "aboutLink": "YourHEI жобасы туралы"
   },
   "Research": {
-    "seoTitle": "Cost of studying and living abroad 2026/27: 18 countries",
-    "title": "What a year of study abroad costs: tuition and living in 18 countries (2026/27)",
-    "description": "The median tuition for international students across YourHEI institutions and the living money a student visa requires, in 18 countries. Table, method, CSV.",
+    "seoTitle": "Cost of studying and living abroad 2026/27: 17 countries",
+    "title": "What a year of study abroad costs: tuition and living in 17 countries (2026/27)",
+    "description": "The median tuition for international students across YourHEI institutions and the living money a student visa requires, in 17 countries. Table, method, CSV.",
     "byline": "<author>{name}</author> · published {date}",
     "onlyRuEn": "This study is available in Russian and English for now. You are reading the English version.",
     "findingsTitle": "Key findings",
@@ -1534,8 +1534,8 @@
     "findingLiving": "The visa living minimum ranges from {low} a month ({lowCountry}) to {high} ({highCountry}).",
     "findingUs": "The US student visa has no single living amount: each institution sets its own, so the table has no full year for the US.",
     "yearTitle": "A full year: tuition + living",
-    "yearIntro": "Only the 5 countries where both figures are known, from the cheapest year to the dearest. In the country’s currency, with US dollars below.",
-    "allTitle": "All 18 countries",
+    "yearIntro": "Only the 6 countries where both figures are known, from the cheapest year to the dearest. In the country’s currency, with US dollars below.",
+    "allTitle": "All 17 countries",
     "allIntro": "Where a figure is missing, the table says so. We do not fill in estimates.",
     "colCountry": "Country",
     "colTuition": "Tuition, median per year",
@@ -1572,7 +1572,7 @@
     "authorTitle": "Author",
     "authorText": "<author>{name}</author>, founder of YourHEI. Questions and corrections: see the contact page.",
     "contact": "Contact us",
-    "hubLink": "What a year of study and living costs in 18 countries: comparison table",
+    "hubLink": "What a year of study and living costs in 17 countries: comparison table",
     "fewInstitutions": "too few data"
   },
   "DeadlineStudy": {

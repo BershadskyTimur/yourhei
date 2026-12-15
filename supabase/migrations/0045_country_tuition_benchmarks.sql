@@ -65,6 +65,7 @@ begin
     from line l
     join inst_currency c on c.institution_id = l.institution_id and c.currency = l.currency
     join public.institutions i on i.id = l.institution_id and i.status = 'published'
+    where i.country not in ('PR', 'GU', 'MP', 'AS', 'VI')
     group by i.id, i.country, l.currency
   ), country_currency as (
     select distinct on (country) country, currency from inst group by country, currency order by country, count(*) desc, currency

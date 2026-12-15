@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-15",
  "count": 249,
  "rule": "Published institutions with published programmes and a position in the QS, THE or Shanghai (ARWU) world ranking (Wikidata CC0); best = the best position. Regenerate with scripts/build-ranked.mjs.",
  "items": [

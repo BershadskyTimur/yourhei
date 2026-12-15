@@ -1534,7 +1534,7 @@
     "findingLiving": "The visa living minimum ranges from {low} a month ({lowCountry}) to {high} ({highCountry}).",
     "findingUs": "The US student visa has no single living amount: each institution sets its own, so the table has no full year for the US.",
     "yearTitle": "A full year: tuition + living",
-    "yearIntro": "Only the 5 countries where both figures are known, from the cheapest year to the dearest. In the country’s currency, with US dollars below.",
+    "yearIntro": "Only the 6 countries where both figures are known, from the cheapest year to the dearest. In the country’s currency, with US dollars below.",
     "allTitle": "All 17 countries",
     "allIntro": "Where a figure is missing, the table says so. We do not fill in estimates.",
     "colCountry": "Country",

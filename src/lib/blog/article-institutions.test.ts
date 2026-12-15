@@ -10,10 +10,13 @@ describe('rankedBlocks (ranked universities under a country article)', () => {
     expect(us.items.length).toBe(RANKED_BLOCK_MAX);
     expect(us.items.every((i) => i.c === 'us')).toBe(true);
     expect(rankedBlocks('germany-how-to-apply-uni-assist', countriesOfArticle('germany-how-to-apply-uni-assist'), RANKED)[0].country).toBe('DE');
+    const [gb] = rankedBlocks('ucas-how-to-apply-uk-universities', ['GB'], RANKED);
+    expect(gb.country).toBe('GB');
+    expect(gb.items.length).toBe(RANKED_BLOCK_MAX);
   });
   it('leaves out the country an article already lists, countries with too few ranked ones, and general articles', () => {
     expect(rankedBlocks('common-app-how-to-apply-us-universities', [], RANKED)).toEqual([]);
-    expect(rankedBlocks('ucas-how-to-apply-uk-universities', ['GB'], RANKED)).toEqual([]);
+    expect(rankedBlocks('spain-how-to-apply', ['ES'], RANKED)).toEqual([]);
     expect(rankedBlocks('how-to-choose-a-country-to-study', [], RANKED)).toEqual([]);
   });
 });

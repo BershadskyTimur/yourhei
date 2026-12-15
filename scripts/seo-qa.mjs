@@ -28,9 +28,10 @@ const PROTECTED = new Set([...readFileSync('src/lib/seo/protected-slugs.ts', 'ut
 const robots = await get('/robots.txt');
 ok(robots.res.status === 200, `robots.txt answers ${robots.res.status}`);
 ok([0, 1, 2].every((i) => robots.body.includes(`/sitemap/${i}.xml`)), 'robots.txt names /sitemap/0.xml, 1.xml and 2.xml');
-// the group of all crawlers ("User-Agent: *") runs to the next blank line; it must not say "Disallow: /"
-const everyone = /User-Agent:\s*\*\s*\n([\s\S]*?)(?:\n\s*\n|$)/i.exec(robots.body)?.[1] ?? '';
-ok(everyone !== '' && !/^Disallow:\s*\/\s*$/im.test(everyone), 'robots.txt does not close the site for every crawler');
+// every "User-Agent: *" group (Cloudflare AI Crawl Control may prepend its own before ours) must stay open to crawlers
+const everyoneGroups = [...robots.body.matchAll(/User-Agent:\s*\*\s*\r?\n([\s\S]*?)(?:\r?\n\s*\r?\n|$)/gi)].map((m) => m[1]);
+ok(everyoneGroups.length > 0 && everyoneGroups.every((g) => !/^Disallow:\s*\/\s*$/im.test(g)), `robots.txt does not close the site for every crawler (${everyoneGroups.length} wildcard group(s))`);
+ok(everyoneGroups.some((g) => /^Disallow:\s*\/api\//im.test(g)), 'robots.txt keeps our Disallow: /api/ rules');
 const index = await get('/sitemap.xml');
 ok(index.res.status === 200 && (index.body.match(/<sitemap>/g) ?? []).length === 3, `/sitemap.xml answers ${index.res.status} with an index of 3 sitemaps`);
 
@@ -79,10 +80,14 @@ if (k12) await closed(`/en/institutions/${k12}`, 'noindex, follow');
 const harvard = await get('/ru/institutions/us/harvard-university');
 ok(!robotsOf(harvard.body).includes('noindex') && !/href="[^"]*\/login\?next=/.test(harvard.body), 'Harvard is open and has no <a href=".../login?next=..."> link');
 
-// the hubs closed on 10.12.2026 (src/lib/seo/offered-pages.ts)
-await closed('/ru/institutions/gb', 'noindex, follow');
-await closed('/ru/study/gb', 'noindex, follow');
+// the hubs closed on 10.12.2026 (src/lib/seo/offered-pages.ts); GB opened on 15.12.2026 with 18 priced ranked universities
+await closed('/ru/institutions/pl', 'noindex, follow');
+await closed('/ru/study/tr', 'noindex, follow');
 await closed('/ru/study/de/061-information-and-communication-technologies', 'noindex, follow');
+for (const openPath of ['/ru/institutions/gb', '/en/study/gb', '/en/institutions/gb/university-of-cambridge']) {
+  const p = await get(openPath);
+  ok(p.res.status === 200 && !robotsOf(p.body).includes('noindex'), `${openPath}: ${p.res.status}, robots "${robotsOf(p.body)}" (open)`);
+}
 
 // the other offered language is a plain link, and a page two levels deep shows its trail
 const deep = await get('/ru/institutions/us/harvard-university');

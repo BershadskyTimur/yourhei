@@ -37,10 +37,9 @@ describe('lists of a country', () => {
 describe('the page "Study in <country>"', () => {
   const day = new Date('2026-12-10T00:00:00Z');
   it('is offered where the site has prices, visa money, dates or rankings', () => {
-    for (const cc of ['AU', 'DE', 'FI', 'NL', 'SE', 'US', 'CZ']) expect(isOfferedStudyCountry(cc, day), cc).toBe(true);
+    for (const cc of ['AU', 'DE', 'FI', 'GB', 'NL', 'SE', 'US', 'CZ']) expect(isOfferedStudyCountry(cc, day), cc).toBe(true);
   });
   it('is closed where it has almost nothing but the list of fields', () => {
-    // GB: its ranked universities have no page offered to search (no price, no date), so only the visa money is left
-    for (const cc of ['GB', 'GU', 'PR', 'TR']) expect(isOfferedStudyCountry(cc, day), cc).toBe(false);
+    for (const cc of ['GU', 'PR', 'TR']) expect(isOfferedStudyCountry(cc, day), cc).toBe(false);
   });
 });

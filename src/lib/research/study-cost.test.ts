@@ -15,8 +15,11 @@ describe('study cost research', () => {
   it('adds a year only where both figures are known: tuition + 12 × the visa minimum', () => {
     const de = by('DE')!;
     expect(de.year!.total).toBe(de.tuition!.median + Math.round(de.living!.cities[0].amount * 12));
+    const gb = by('GB')!;
+    expect(gb.tuition!.institutions).toBeGreaterThanOrEqual(BENCHMARK_MIN_INSTITUTIONS);
+    expect(gb.year!.total).toBe(gb.tuition!.median + Math.round(gb.living!.cities[0].amount * 12));
     expect(by('US')!.year).toBeNull(); // no fixed visa minimum in the data
-    expect(by('GB')!.tuition).toBeNull(); // no priced institutions
+    expect(by('ES')!.tuition).toBeNull(); // no priced institutions
   });
 
   it('shows no median for too few institutions, and lists every country once', () => {

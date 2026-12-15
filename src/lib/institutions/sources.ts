@@ -16,6 +16,7 @@ export const SOURCES: Record<string, DataSource> = {
   universityadmissions: { name: 'University Admissions in Sweden (UHR)', url: 'https://www.universityadmissions.se/', countries: ['SE'] },
   daad: { name: 'DAAD, International Programmes in Germany', url: 'https://www2.daad.de/deutschland/studienangebote/international-programmes/en/', countries: ['DE'] },
   discoveruni: { name: 'Discover Uni, HESA (CC BY 4.0)', url: 'https://discoveruni.gov.uk/', countries: ['GB'] },
+  discoveruni_uk_sites: { name: "Discover Uni & universities' official websites", url: 'https://discoveruni.gov.uk/', countries: ['GB'] },
   tr_university_sites: { name: "The universities' own websites", url: '', countries: ['TR'] },
   official_university_sites_region: { name: "The universities' own websites", url: '', countries: ['KZ', 'AM', 'KG', 'UZ'] },
   institution: { name: 'The institution itself', url: '', countries: [] },
