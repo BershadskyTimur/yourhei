@@ -1,6 +1,6 @@
 import { visibleDeadlines } from '../institutions/deadlines';
 import type { TuitionLine } from '../institutions/program-detail';
-import { tuitionRange, type TuitionRange } from './tuition-range';
+import { isExecutiveProgram, tuitionRange, type TuitionRange } from './tuition-range';
 
 // The facts for the question-and-answer block and the price table of an institution page. Everything comes from the programmes the
 // page has already read (no extra database reads); a fact that is not known is left out, and the page then asks no such question.
@@ -13,6 +13,7 @@ export interface ProgramFacts {
   languages: string[];
   minScores: { exam: string; min: number }[];
   deadlines: { intake?: string | null; appliesTo?: string | null; date: string | null }[];
+  names?: Partial<Record<string, string>>;
 }
 
 export interface ScoreSpan {
@@ -82,11 +83,14 @@ export interface LevelRow {
   free: boolean;
 }
 
-/** One row per level for the price table. */
+/** One row per level for the price table. Executive/MBA outliers are left out when ordinary programmes exist at that level. */
 export function levelRows(programs: readonly ProgramFacts[], levelOrder: readonly string[]): LevelRow[] {
   return levelOrder.flatMap((level) => {
     const items = programs.filter((p) => p.level === level);
-    return items.length === 0 ? [] : [{ level, programs: items.length, tuition: tuitionRange(items), free: items.every((p) => p.free) }];
+    if (items.length === 0) return [];
+    const ordinary = items.filter((p) => !isExecutiveProgram(p));
+    const basis = ordinary.length > 0 ? ordinary : items;
+    return [{ level, programs: items.length, tuition: tuitionRange(basis), free: basis.every((p) => p.free) }];
   });
 }
 

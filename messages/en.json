@@ -261,7 +261,7 @@
       "who": "My name is Timur Bershadsky (Тимур Бершадский). I am the founder of YourHEI and I am responsible for everything published on the site. I work on the site on my own. I write the code and collect the data with the help of AI tools, and I check the result and decide what gets published.",
       "authorLink": "Author page and articles",
       "dataTitle": "Where the data comes from",
-      "dataIntro": "We take data only from official sources and from the institutions themselves. If something is not in the source, the page says so: “not specified”. We do not guess.",
+      "dataIntro": "We take data only from official sources and from the institutions themselves. If a figure is not in the source, we leave it out instead of guessing.",
       "colSource": "Source",
       "colCountry": "Country",
       "colProgrammes": "Programmes on the site",
@@ -276,7 +276,7 @@
       "errors": "Fees and deadlines change every year, so always check the university’s official website before you apply. If you find an error, click “Report an error on this page” on the institution’s page or write to <mail>{email}</mail>. We fix confirmed errors.",
       "errorsCabinet": "Institutions can update their own data in the institution account; such data is marked “Entered by the institution”.",
       "moneyTitle": "How the site makes money",
-      "money": "The site is free for applicants and will stay free. The plan is to pay for it with advertising: the pages already have reserved ad spaces (at the sides of the page and between sections). No ads are connected yet, so the site earns nothing right now. When ads appear, they will always be labelled “Advertisement”. Ad spaces never change the order of institutions in the matches and lists, nor their prices, deadlines or other data: a place cannot be bought, and matches are built only from your answers and the programme data.",
+      "money": "The site is free for applicants and will stay free. The plan is to pay for it with advertising once the site grows. No ads are connected yet, so the site earns nothing right now. When ads appear, they will always be labelled “Advertisement”. Advertising will never change the order of institutions in the matches and lists, nor their prices, deadlines or other data: a place cannot be bought, and matches are built only from your answers and the programme data.",
       "contactTitle": "Contact",
       "contactEmail": "Email: <mail>{email}</mail>",
       "contactPage": "Contact page",
@@ -1523,9 +1523,9 @@
     "aboutLink": "About YourHEI"
   },
   "Research": {
-    "seoTitle": "Cost of studying and living abroad 2026/27: 18 countries",
-    "title": "What a year of study abroad costs: tuition and living in 18 countries (2026/27)",
-    "description": "The median tuition for international students across YourHEI institutions and the living money a student visa requires, in 18 countries. Table, method, CSV.",
+    "seoTitle": "Cost of studying and living abroad 2026/27: 17 countries",
+    "title": "What a year of study abroad costs: tuition and living in 17 countries (2026/27)",
+    "description": "The median tuition for international students across YourHEI institutions and the living money a student visa requires, in 17 countries. Table, method, CSV.",
     "byline": "<author>{name}</author> · published {date}",
     "onlyRuEn": "This study is available in Russian and English for now. You are reading the English version.",
     "findingsTitle": "Key findings",
@@ -1535,7 +1535,7 @@
     "findingUs": "The US student visa has no single living amount: each institution sets its own, so the table has no full year for the US.",
     "yearTitle": "A full year: tuition + living",
     "yearIntro": "Only the 5 countries where both figures are known, from the cheapest year to the dearest. In the country’s currency, with US dollars below.",
-    "allTitle": "All 18 countries",
+    "allTitle": "All 17 countries",
     "allIntro": "Where a figure is missing, the table says so. We do not fill in estimates.",
     "colCountry": "Country",
     "colTuition": "Tuition, median per year",
@@ -1572,7 +1572,7 @@
     "authorTitle": "Author",
     "authorText": "<author>{name}</author>, founder of YourHEI. Questions and corrections: see the contact page.",
     "contact": "Contact us",
-    "hubLink": "What a year of study and living costs in 18 countries: comparison table",
+    "hubLink": "What a year of study and living costs in 17 countries: comparison table",
     "fewInstitutions": "too few data"
   },
   "DeadlineStudy": {

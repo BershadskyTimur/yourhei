@@ -23,7 +23,8 @@ describe('study cost research', () => {
     for (const r of rows) if (r.tuition) expect(r.tuition.institutions).toBeGreaterThanOrEqual(BENCHMARK_MIN_INSTITUTIONS);
     expect(by('GE')).toMatchObject({ tuition: null, living: null, year: null });
     expect(by('GE')!.fewInstitutions).toBeLessThan(BENCHMARK_MIN_INSTITUTIONS);
-    expect(rows).toHaveLength(18);
+    expect(by('PR')).toBeUndefined();
+    expect(rows).toHaveLength(17);
     expect(new Set(rows.map((r) => r.country)).size).toBe(rows.length);
   });
 

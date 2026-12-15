@@ -1,5 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
+import { isListedOutOfIndex } from '@/lib/seo/institution-index';
 import { publicReadOptions } from '@/lib/supabase/read-options';
+import { pickLocalized } from './localized';
 import { str, type Row } from './program-detail';
 import { RANKED, type RankedInstitution } from './ranked';
 
@@ -69,6 +71,9 @@ export function pickNeighbours<T extends { slug: string }>(after: readonly T[], 
 /** The language field of the names to read: the page language when it is a plain code. */
 const field = (locale: string) => (/^[a-z]{2}$/.test(locale) ? locale : 'en');
 
+/** How many alphabetical rows to read so countries where most pages are closed (US) still yield enough indexed neighbours. */
+const NEIGHBOUR_FETCH_LIMIT = 80;
+
 export async function getSimilarInstitutions(country: string, type: string, slug: string, locale: string): Promise<SimilarInstitution[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -78,18 +83,27 @@ export async function getSimilarInstitutions(country: string, type: string, slug
   const columns = `slug, n:names->>${lang}, en:names->>en, o:names->>original, c:city->>${lang}, ce:city->>en`;
   const base = () => supabase.from('institutions').select(columns).eq('country', country.toUpperCase()).eq('type', type).eq('status', 'published');
   try {
-    const after = await base().gt('slug', slug).order('slug').limit(SIMILAR_COUNT);
+    const after = await base().gt('slug', slug).order('slug').limit(NEIGHBOUR_FETCH_LIMIT);
     if (after.error) return [];
-    const rows = (after.data ?? []) as unknown as Row[];
-    const fromStart = rows.length < SIMILAR_COUNT ? await base().lt('slug', slug).order('slug').limit(SIMILAR_COUNT) : null;
     const toItem = (r: Row): SimilarInstitution | null => {
       const s = str(r.slug);
-      // a name that is a list of several schools shows its first one (the full list is on the page itself)
-      const name = (str(r.n) ?? str(r.en) ?? str(r.o))?.split(';')[0].trim();
-      return s && name && !/^n\/?a$/i.test(name) ? { slug: s, name, city: str(r.c) ?? str(r.ce) } : null;
+      if (!s || isListedOutOfIndex(country, s)) return null;
+      const names: Record<string, string> = {};
+      if (str(r.n)) names[lang] = str(r.n)!;
+      if (str(r.en)) names.en = str(r.en)!;
+      if (str(r.o)) names.original = str(r.o)!;
+      const name = pickLocalized(names, locale).text;
+      if (!name || /^n\/?a$/i.test(name)) return null;
+      const cities: Record<string, string> = {};
+      if (str(r.c)) cities[lang] = str(r.c)!;
+      if (str(r.ce)) cities.en = str(r.ce)!;
+      const city = pickLocalized(cities, locale).text || null;
+      return { slug: s, name, city };
     };
     const list = (data: unknown) => ((data ?? []) as Row[]).map(toItem).filter((x): x is SimilarInstitution => x !== null);
-    const neighbours = pickNeighbours(list(rows), list(fromStart?.data), slug);
+    const afterOpen = list(after.data);
+    const fromStart = afterOpen.length < SIMILAR_COUNT ? await base().lt('slug', slug).order('slug').limit(NEIGHBOUR_FETCH_LIMIT) : null;
+    const neighbours = pickNeighbours(afterOpen, list(fromStart?.data), slug);
     return mergeSimilar(rankedOf(country, slug, locale), neighbours);
   } catch {
     return rankedOf(country, slug, locale);
@@ -98,5 +112,5 @@ export async function getSimilarInstitutions(country: string, type: string, slug
 
 /** The ranked institutions of the hybrid list with their names in the language of the page (no city: the file does not have it). */
 function rankedOf(country: string, slug: string, locale: string): SimilarInstitution[] {
-  return pickRanked(RANKED, country, slug).map((i) => ({ slug: i.s, name: (i.names[locale] ?? i.names.en ?? i.names.original ?? i.s).split(';')[0].trim(), city: null }));
+  return pickRanked(RANKED, country, slug).map((i) => ({ slug: i.s, name: pickLocalized(i.names, locale).text || i.s, city: null }));
 }

@@ -120,9 +120,13 @@ for (const path of ['/en/institutions/us/harvard-university', '/ru/institutions/
 const tum = mainText((await get('/en/institutions/de/technical-university-of-munich')).body);
 ok(!/most expensive|top 10%|top 25%/i.test(tum), 'Technical University of Munich is not shown among the most expensive institutions of Germany');
 
-const TERRITORY = /\/institutions\/(pr|gu|mp|as|vi)(\/|$)/;
-for (const id of [0, 1, 2]) ok(!maps[id].locs.some((u) => TERRITORY.test(new URL(u).pathname)), `/sitemap/${id}.xml: no institution or list of Puerto Rico, Guam, the Marianas, American Samoa or the Virgin Islands`);
-for (const id of [1, 2]) ok(!maps[id].locs.some((u) => /max-planck-institute/.test(u)), `/sitemap/${id}.xml: no Max Planck institute`);
+const TERRITORY = /\/(institutions|study|research)\/(pr|gu|mp|as|vi)(\/|$)/;
+for (const id of [0, 1, 2]) ok(!maps[id].locs.some((u) => TERRITORY.test(new URL(u).pathname)), `/sitemap/${id}.xml: no institution, study or research page of Puerto Rico, Guam, the Marianas, American Samoa or the Virgin Islands`);
+const RESEARCH_INST = /max-planck-(institute|zentrum|school)|fraunhofer-institute|leibniz-institute|helmholtz-(cent(re|er)|zentrum)|deutsches-elektronen-synchrotron|dkfz|german-cancer-research|diw-berlin|german-institute-for-economic-research|institute-of-molecular-biology/;
+for (const id of [1, 2]) {
+  const hits = maps[id].locs.filter((u) => RESEARCH_INST.test(u));
+  ok(hits.length === 0, `/sitemap/${id}.xml: no German research institutes${hits.length ? ` (${hits.slice(0, 3).join(', ')})` : ''}`);
+}
 ok(!maps[0].locs.some((u) => /\/(catalog|privacy|terms|contact)$/.test(new URL(u).pathname)), '/sitemap/0.xml: no /catalog, /privacy, /terms, /contact');
 await closed('/en/catalog', 'noindex, follow');
 await closed('/ru/catalog', 'noindex, follow');
@@ -140,6 +144,13 @@ for (const path of ['/ru/study/de', '/ru/institutions/us/harvard-university']) {
 }
 const field = await get('/en/study/de/041-business-and-administration');
 ok(!field.body.includes('href="/ru/study/de/041'), '/en/study/de/041-…: no footer link to the closed Russian version');
+
+// 6. the checks of 15.12.2026: no noindex links in Similar institutions, no Puerto Rico in research
+const harvardSimilar = /<section[^>]*aria-labelledby="similar-title"[^>]*>([\s\S]*?)<\/section>/.exec(harvard.body)?.[1] ?? '';
+const similarNoindex = [...harvardSimilar.matchAll(/href="\/(?:ru|en)\/institutions\/([a-z]{2})\/([^"?#]+)"/g)].map((m) => `${m[1]}/${m[2]}`).filter((id) => OUT.has(id) && !PROTECTED.has(id.split('/')[1]));
+ok(similarNoindex.length === 0, `/ru/institutions/us/harvard-university: 0 links to noindex institutions in Similar${similarNoindex.length ? ` (${similarNoindex.join(', ')})` : ''}`);
+const researchEn = await get('/en/research/study-and-living-costs');
+ok(researchEn.res.status === 200 && !/Puerto Rico|\/institutions\/pr\b/i.test(researchEn.body), '/en/research/study-and-living-costs: no Puerto Rico or /institutions/pr link');
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);

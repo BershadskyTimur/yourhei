@@ -20,13 +20,13 @@ import { getSimilarInstitutions } from '@/lib/institutions/similar';
 import { sourceOf } from '@/lib/institutions/sources';
 import { countriesWithDeadlines, monthsOfCountry } from '@/lib/deadlines/deadlines';
 import { bodyOf, getArticle } from '@/lib/blog/posts';
-import { pickLocalized, pickText } from '@/lib/institutions/localized';
+import { hasCyrillic, pickLocalized, pickText } from '@/lib/institutions/localized';
 import { JsonLd } from '@/components/JsonLd';
 import { fitTitle, seoMetadata, trimDescription } from '@/lib/seo/metadata';
 import { hasPrices, institutionFacts, levelRows } from '@/lib/seo/institution-faq';
 import { countryLabel, placeIn, seoCity } from '@/lib/seo/place';
 import { getListCountries } from '@/lib/institutions/country-list';
-import { formatTuitionForTitle, formatTuitionRange, tuitionYear, typicalYearly } from '@/lib/seo/tuition-range';
+import { formatTuitionForTitle, formatTuitionRange, isExecutiveProgram, tuitionYear, typicalYearly } from '@/lib/seo/tuition-range';
 import { compareWithCountry, yearBudget, type PriceBand } from '@/lib/institutions/cost-modules';
 import { ConvertedYearly } from '@/components/ConvertedYearly';
 import { composeDescription, institutionTitleCandidates } from '@/lib/seo/institution-meta';
@@ -224,10 +224,13 @@ export default async function InstitutionPage({ params }: { params: Params }) {
   // Free bachelor's or master's programmes: the institution is not "one of the dearest" because of a few paid programmes, and when more
   // of its degree programmes are free than priced, the budget starts from a free education (Technical University of Munich).
   const degrees = institution.programs.filter((p) => p.level === 'bachelor' || p.level === 'master');
+  const ordinaryDegrees = degrees.filter((p) => !isExecutiveProgram(p));
   const freeDegrees = degrees.filter((p) => p.free).length;
   const pricedDegrees = degrees.filter((p) => !p.free && p.tuition.some((x) => x.amount !== null)).length;
+  const hasPricedOrdinaryDegree = ordinaryDegrees.some((p) => !p.free && p.tuition.some((x) => x.appliesTo !== 'eu' && x.appliesTo !== 'domestic' && x.amount !== null && x.amount > 0));
   const bench = compareWithCountry(institution.country, typical, freeDegrees > 0);
-  const budget = yearBudget(institution.country, institution.city.en, typical, freeDegrees > pricedDegrees || (typical === null && info.programCount > 0 && info.freeCount === info.programCount));
+  const budgetIsFree = !hasPricedOrdinaryDegree && (freeDegrees > pricedDegrees || (typical === null && info.programCount > 0 && info.freeCount === info.programCount));
+  const budget = yearBudget(institution.country, institution.city.en, typical, budgetIsFree);
   const money = (amount: number, currency: string) => formatTuitionRange(locale, { min: amount, max: amount, currency });
 
   return (
@@ -253,7 +256,7 @@ export default async function InstitutionPage({ params }: { params: Params }) {
             {tTypes(institution.type)}
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-text">{name}</h1>
-          {original && original !== name && <p className="mt-1 text-lg text-muted">{original}</p>}
+          {original && original !== name && !(locale === 'en' && hasCyrillic(original)) && <p className="mt-1 text-lg text-muted">{original}</p>}
           <p className="mt-3 text-lg">{[city, countryName].filter(Boolean).join(', ')}</p>
           {guideOf(institution.country) && (
             <p className="mt-1 text-sm">

@@ -1,4 +1,5 @@
 import data from '../../../data/generated/deadlines.json';
+import { isListedOutOfIndex } from '@/lib/seo/institution-index';
 
 // The public calendar of application deadlines (/deadlines). The rows are built by scripts/build-deadlines.mjs from the same
 // programme data that is loaded into the database; one row = one institution, one date, one intake, who it applies to.
@@ -22,7 +23,7 @@ export interface DeadlineRow {
   p: number;
 }
 
-export const ROWS: DeadlineRow[] = (data as unknown as { rows: DeadlineRow[] }).rows;
+export const ROWS: DeadlineRow[] = (data as unknown as { rows: DeadlineRow[] }).rows.filter((r) => !isListedOutOfIndex(r.c, r.s));
 export const DEADLINES_BUILT: string = (data as unknown as { built: string }).built;
 
 export const isoDay = (date: Date): string => date.toISOString().slice(0, 10);

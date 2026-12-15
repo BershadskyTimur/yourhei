@@ -16,8 +16,8 @@ export const CLOSED_TYPES: readonly string[] = ['school', 'vocational', 'languag
  */
 export const EXCLUDED_COUNTRIES: readonly string[] = ['PR', 'GU', 'MP', 'AS', 'VI'];
 
-/** Research institutes without admission to ordinary degree programmes (the name in English). */
-export const RESEARCH_ONLY_NAME = /\b(max[- ]planck[- ]institute|fraunhofer[- ]institute|leibniz[- ]institute|helmholtz[- ]cent(?:re|er))\b/i;
+/** Research institutes without admission to ordinary degree programmes (the name in English or original). */
+export const RESEARCH_ONLY_NAME = /\b(max[- ]planck[- ](?:institute|zentrum|school)|fraunhofer[- ]institute|leibniz[- ]institute|helmholtz[- ](?:cent(?:re|er)|zentrum)|deutsches[- ]elektronen[- ]synchrotron|dkfz|german[- ]cancer[- ]research|diw[- ]berlin|german[- ]institute[- ]for[- ]economic[- ]research|institute[- ]of[- ]molecular[- ]biology)\b/i;
 
 /** The countries whose unranked universities must show a price and at least MIN_PROGRAMMES programmes to be offered. */
 export const STRICT_COUNTRIES: readonly string[] = ['US', 'AU'];

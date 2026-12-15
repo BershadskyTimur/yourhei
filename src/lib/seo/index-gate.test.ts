@@ -11,9 +11,21 @@ describe('the low-value rule', () => {
     }
   });
   it('closes research institutes, which have no ordinary admission', () => {
-    expect(lowValueReason({ ...base, country: 'DE', nameEn: 'Max Planck Institute for Mathematics' })).toBe('research');
-    expect(lowValueReason({ ...base, country: 'DE', nameEn: 'Fraunhofer Institute for Solar Energy Systems' })).toBe('research');
+    for (const nameEn of [
+      'Max Planck Institute for Mathematics',
+      'Max-Planck-Zentrum für Physik und Medizin',
+      'Max Planck School of Cognition',
+      'Fraunhofer Institute for Solar Energy Systems',
+      'Helmholtz-Zentrum Dresden-Rossendorf',
+      'Deutsches Elektronen-Synchrotron (DESY)',
+      'German Cancer Research Center (DKFZ)',
+      'German Institute for Economic Research (DIW Berlin)',
+      'Institute of Molecular Biology (IMB)',
+    ]) {
+      expect(lowValueReason({ ...base, country: 'DE', nameEn }), nameEn).toBe('research');
+    }
     expect(lowValueReason({ ...base, country: 'DE', nameEn: 'Leibniz University Hannover' })).toBeNull();
+    expect(lowValueReason({ ...base, country: 'DE', nameEn: 'Karlsruhe Institute of Technology' })).toBeNull();
   });
   it('leaves a strong US university open', () => {
     expect(lowValueReason(base)).toBeNull();

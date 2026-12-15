@@ -46,15 +46,21 @@ for (let k = 0; k < colleges.length; k += 40) {
   for (const r of data) if (Array.isArray(r.deadlines) && r.deadlines.some((d) => d && d.intake && (d.date ?? '') >= today)) withDeadline.add(r.institution_id);
 }
 
-// the number of programmes of each unranked US or Australian university that has a price (not on the thin list); a thin one is out anyway
+// the number of programmes (and whether any has tuition) of each unranked US or Australian university that is not thin
 const programCount = new Map();
+const withPrice = new Set();
 const strict = candidates.filter((i) => i.type === 'university' && STRICT_COUNTRIES.includes(i.country.toUpperCase()) && !ranked.has(id(i)) && !thin.has(id(i)));
 for (let k = 0; k < strict.length; k += 10) {
   await Promise.all(
     strict.slice(k, k + 10).map(async (i) => {
-      const { count, error } = await db.from('programs').select('id', { count: 'exact', head: true }).eq('status', 'published').eq('institution_id', i.id);
-      if (error) throw error;
-      programCount.set(i.id, count ?? 0);
+      const [all, priced] = await Promise.all([
+        db.from('programs').select('id', { count: 'exact', head: true }).eq('status', 'published').eq('institution_id', i.id),
+        db.from('programs').select('id', { count: 'exact', head: true }).eq('status', 'published').eq('institution_id', i.id).not('tuition', 'is', null).not('tuition', 'eq', '[]'),
+      ]);
+      if (all.error) throw all.error;
+      if (priced.error) throw priced.error;
+      programCount.set(i.id, all.count ?? 0);
+      if ((priced.count ?? 0) > 0) withPrice.add(i.id);
     }),
   );
 }
@@ -68,8 +74,7 @@ for (const i of candidates) {
     type: i.type,
     nameEn: i.en ?? i.original,
     programCount: programCount.get(i.id) ?? 0,
-    // for these institutions a page that is not thin has a price (none of them has a deadline, and free programmes are not counted)
-    hasPrice: !thin.has(id(i)),
+    hasPrice: STRICT_COUNTRIES.includes(i.country.toUpperCase()) && i.type === 'university' && !ranked.has(id(i)) ? withPrice.has(i.id) : !thin.has(id(i)),
     hasDeadline: withDeadline.has(i.id),
     ranked: ranked.has(id(i)),
   });

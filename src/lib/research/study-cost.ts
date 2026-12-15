@@ -2,6 +2,7 @@ import rates from '../../../data/reference/ecb-rates.json';
 import living from '../../../data/reference/living-costs.json';
 import benchmarks from '../../../data/generated/tuition-benchmarks.json';
 import { BENCHMARK_MIN_INSTITUTIONS, benchmarkOf, yearBudget, type CountryBenchmark } from '@/lib/institutions/cost-modules';
+import { EXCLUDED_COUNTRIES } from '@/lib/seo/index-gate';
 
 // The study cost research page (/research/study-and-living-costs): one table of what a year abroad costs, put together only from
 // data the site already has, with nothing estimated:
@@ -51,7 +52,11 @@ export function toUsd(amount: number, currency: string): number | null {
 /** The rows of the table, cheapest first: full years, then countries with the living figure only, then tuition only. */
 export function studyCostRows(): StudyCostRow[] {
   const items = living.items as LivingItem[];
-  const countries = new Set([...items.map((i) => i.country), ...(benchmarks.items as CountryBenchmark[]).map((b) => b.country)]);
+  const countries = new Set(
+    [...items.map((i) => i.country), ...(benchmarks.items as CountryBenchmark[]).map((b) => b.country)].filter(
+      (c) => !EXCLUDED_COUNTRIES.includes(c.toUpperCase()),
+    ),
+  );
   const rows: StudyCostRow[] = [];
   for (const country of countries) {
     const b = benchmarkOf(country);

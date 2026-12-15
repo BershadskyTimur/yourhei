@@ -93,4 +93,17 @@ describe('levelRows', () => {
     expect(hasPrices(levelRows([program({}), program({ level: 'master' })], ORDER))).toBe(false);
     expect(hasPrices([])).toBe(false);
   });
+
+  it('leaves Executive/MBA outliers out of a level row when ordinary programmes exist', () => {
+    const tumLike = [
+      program({ level: 'master', free: true, names: { en: 'Computer Science' } }),
+      program({ level: 'master', free: true, names: { en: 'Data Engineering' } }),
+      program({ level: 'master', tuition: [year(21450)], names: { en: 'Executive MBA' } }),
+    ];
+    const [row] = levelRows(tumLike, ORDER);
+    expect(row).toEqual({ level: 'master', programs: 3, tuition: null, free: true });
+    // when a level has only Executive/MBA programmes, their price is still shown
+    const onlyMba = levelRows([program({ level: 'master', tuition: [year(21450)], names: { en: 'Executive MBA' } })], ORDER);
+    expect(onlyMba[0].tuition).toEqual({ min: 21450, max: 21450, currency: 'EUR' });
+  });
 });

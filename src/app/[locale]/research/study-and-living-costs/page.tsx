@@ -206,7 +206,6 @@ export default async function StudyCostPage({ params }: { params: Params }) {
           <ul className="mt-3 list-disc space-y-2 ps-6">
             <li>{t('limit1')}</li>
             <li>{t('limit2')}</li>
-            <li>{t('limit3')}</li>
             <li>{t('limit4')}</li>
           </ul>
         </section>

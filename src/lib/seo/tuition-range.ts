@@ -17,7 +17,7 @@ interface Item {
 
 /** Executive and MBA programmes: paid, expensive and few, so they are not the typical price of an institution. */
 const EXECUTIVE = /\b(executive|emba|mba)\b|master of business administration/i;
-const isExecutive = (p: Item): boolean => Object.values(p.names ?? {}).some((n) => typeof n === 'string' && EXECUTIVE.test(n));
+export const isExecutiveProgram = (p: Pick<Item, 'names'>): boolean => Object.values(p.names ?? {}).some((n) => typeof n === 'string' && EXECUTIVE.test(n));
 
 /** An amount in the way the language of the page writes money ("8 000 €", "€8,000"). */
 function formatMoney(locale: string, amount: number, currency: string): string {
@@ -62,7 +62,7 @@ export function tuitionRange(programs: readonly Item[]): TuitionRange | null {
  * nothing is known.
  */
 export function typicalYearly(programs: readonly Item[]): { amount: number; currency: string } | null {
-  const ordinary = programs.filter((p) => !isExecutive(p));
+  const ordinary = programs.filter((p) => !isExecutiveProgram(p));
   const best = pricedLines(ordinary) ?? pricedLines(programs);
   if (!best) return null;
   const v = best.lines.map((l) => l.yearly).sort((a, b) => a - b);

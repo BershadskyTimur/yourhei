@@ -1,6 +1,6 @@
 {
   "_note": "Monthly living money that a country officially requires a foreign student to prove for the study visa or residence permit. It is a minimum set by the authorities, NOT an average of real spending: real costs are usually higher, especially in capitals. Tuition is not included. Amounts change every year; check the official page.",
-  "accessed": "2026-10-08",
+  "accessed": "2026-12-14",
   "kind": "visa_minimum",
   "items": [
     {
@@ -40,7 +40,7 @@
       "cities": [
         {
           "en": "Outside London",
-          "amount": 1171,
+          "amount": 1203,
           "ru": "Вне Лондона",
           "tr": {
             "zh": "伦敦以外",
@@ -61,7 +61,7 @@
         },
         {
           "en": "London",
-          "amount": 1529,
+          "amount": 1570,
           "ru": "Лондон",
           "tr": {
             "zh": "伦敦",
@@ -83,8 +83,8 @@
       ],
       "year": "2026",
       "url": "https://www.gov.uk/student-visa/money",
-      "note": "Up to 9 months; rises to GBP 1,203 and GBP 1,570 for applications from 30 November 2026.",
-      "noteRu": "До 9 месяцев; для заявок с 30 ноября 2026 года вырастет до 1 203 и 1 570 фунтов.",
+      "note": "Up to 9 months; in force for applications from 30 November 2026.",
+      "noteRu": "До 9 месяцев; действует для заявок с 30 ноября 2026 года.",
       "noteTr": {
         "zh": "最长 9 个月；对于 2026 年 11 月 30 日起的申请，将上调至 1,203 英镑和 1,570 英镑。",
         "es": "Hasta 9 meses; sube a 1 203 GBP y 1 570 GBP para las solicitudes a partir del 30 de noviembre de 2026.",

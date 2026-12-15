@@ -8,7 +8,6 @@
   { "country": "FI", "currency": "EUR", "institutions": 29, "p10": 9500, "p25": 10000, "median": 12000, "p75": 12000, "p90": 15000 },
   { "country": "GE", "currency": "USD", "institutions": 7, "p10": 3500, "p25": 3750, "median": 4000, "p75": 4700, "p90": 5040 },
   { "country": "NL", "currency": "EUR", "institutions": 15, "p10": 12481, "p25": 17162, "median": 19906, "p75": 22850, "p90": 25340 },
-  { "country": "PR", "currency": "USD", "institutions": 50, "p10": 5354, "p25": 5780, "median": 6655, "p75": 8300, "p90": 9046 },
   { "country": "SE", "currency": "SEK", "institutions": 31, "p10": 110000, "p25": 135000, "median": 144000, "p75": 157000, "p90": 175000 },
   { "country": "US", "currency": "USD", "institutions": 3024, "p10": 6799, "p25": 10124, "median": 17736, "p75": 33568, "p90": 47708 }
  ]

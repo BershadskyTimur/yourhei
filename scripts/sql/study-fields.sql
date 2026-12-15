@@ -41,7 +41,7 @@ with facts as (
   select id, country from inst
   where protected or (
     country not in ('PR', 'GU', 'MP', 'AS', 'VI')
-    and en !~* '\m(max[- ]planck[- ]institute|fraunhofer[- ]institute|leibniz[- ]institute|helmholtz[- ]cent(re|er))\M'
+    and en !~* '\m(max[- ]planck[- ](institute|zentrum|school)|fraunhofer[- ]institute|leibniz[- ]institute|helmholtz[- ](cent(re|er)|zentrum)|deutsches[- ]elektronen[- ]synchrotron|dkfz|german[- ]cancer[- ]research|diw[- ]berlin|german[- ]institute[- ]for[- ]economic[- ]research|institute[- ]of[- ]molecular[- ]biology)\M'
     and (has_price or has_free or has_dl)
     and (ranked or (
       type not in ('school', 'vocational', 'language_school', 'foundation')

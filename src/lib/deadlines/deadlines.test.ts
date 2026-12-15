@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { isListedOutOfIndex } from '@/lib/seo/institution-index';
 import { MONTH_PAGE_MIN, ROWS, isIndexedMonth, byMonth, closingSoon, countriesWithDeadlines, monthsOfCountry, nextDeadlineOf, nextPerInstitution, ofCountry, ofMonth, upcoming, yearsOf, type DeadlineRow } from './deadlines';
 
 const row = (c: string, d: string, s = 'x'): DeadlineRow => ({ c, s, n: s, d, i: null, a: 'all', l: ['master'], p: 1 });
@@ -55,6 +56,9 @@ describe('the built data', () => {
   it('is in date order', () => {
     const dates = ROWS.map((r) => r.d);
     expect(dates).toEqual([...dates].sort());
+  });
+  it('excludes noindex institutions', () => {
+    expect(ROWS.some((r) => isListedOutOfIndex(r.c, r.s))).toBe(false);
   });
 });
 

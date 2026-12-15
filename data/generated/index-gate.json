@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-14",
- "count": 4726,
+ "generated": "2026-12-15",
+ "count": 4733,
  "minProgrammes": 50,
  "reasons": {
   "type": 874,
   "college": 1443,
   "university": 2151,
-  "research": 21,
+  "research": 28,
   "territory": 62,
   "pty": 175
  },
@@ -4764,8 +4764,13 @@
    "zane-state-college"
   ],
   "de": [
+   "deutsches-elektronen-synchrotron-desy-de",
+   "german-cancer-research-center-dkfz-heidelberg-de",
+   "german-institute-for-economic-research-diw-berlin-de",
    "hamm-lippstadt-university-of-applied-sciences",
    "helmholtz-centre-for-environmental-research-ufz-de",
+   "helmholtz-zentrum-dresden-rossendorf-de",
+   "institute-of-molecular-biology-imb-de",
    "leibniz-institute-for-natural-product-research-and-infection-de",
    "leibniz-institute-of-ecological-urban-and-regional-developme-de",
    "max-planck-institute-for-biogeochemistry-de",
@@ -4785,6 +4790,8 @@
    "max-planck-institute-of-immunobiology-and-epigenetics-de",
    "max-planck-institute-of-microstructure-physics-de",
    "max-planck-institute-of-molecular-plant-physiology-de",
+   "max-planck-school-of-cognition-de",
+   "max-planck-zentrum-fur-physik-und-medizin-de",
    "the-max-planck-institute-for-neurobiology-of-behavior-caesar-de"
   ],
   "gu": [
