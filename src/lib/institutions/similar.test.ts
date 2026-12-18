@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isListedOutOfIndex } from '@/lib/seo/institution-index';
 import { RANKED } from './ranked';
-import { NEIGHBOUR_COUNT, RANKED_COUNT, mergeSimilar, pickNeighbours, pickRanked } from './similar';
+import { NEIGHBOUR_COUNT, RANKED_COUNT, mergeSimilar, pickNeighbours, pickRanked, splitAround } from './similar';
 
 const items = (...slugs: string[]) => slugs.map((slug) => ({ slug }));
 
@@ -12,6 +12,24 @@ describe('pickNeighbours', () => {
   it('never the institution itself, no repeats, at most the count', () => {
     expect(pickNeighbours(items('c', 'd'), items('d', 'a', 'b'), 'c', 2).map((i) => i.slug)).toEqual(['d', 'a']);
     expect(pickNeighbours([], [], 'c')).toEqual([]);
+  });
+});
+
+describe('splitAround (one shared list read since 18.12.2026)', () => {
+  const slugs = (xs: { slug: string }[]) => xs.map((i) => i.slug);
+  it('gives the rows after the institution and the rows before it', () => {
+    const { after, fromStart } = splitAround(items('a', 'b', 'c', 'd', 'e'), 'c');
+    expect(slugs(after)).toEqual(['d', 'e']);
+    expect(slugs(fromStart)).toEqual(['a', 'b']);
+  });
+  it('gives the same neighbours as the old reads after and from the start', () => {
+    const { after, fromStart } = splitAround(items('a', 'b', 'c', 'd'), 'c');
+    expect(pickNeighbours(after, fromStart, 'c', 3).map((i) => i.slug)).toEqual(['d', 'a', 'b']);
+  });
+  it('when the institution is not in the list, takes the later addresses and the whole list as the start', () => {
+    const { after, fromStart } = splitAround(items('a', 'b', 'd'), 'c');
+    expect(slugs(after)).toEqual(['d']);
+    expect(slugs(fromStart)).toEqual(['a', 'b', 'd']);
   });
 });
 
